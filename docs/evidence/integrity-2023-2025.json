@@ -1,0 +1,18 @@
+{
+  "run_id": "90370d170cad49e5830ff1867a45ab37",
+  "checks": {
+    "raw_sha256_verified": 4174,
+    "target_unit_filter_mismatch": 0,
+    "target_purchase_id_filter_mismatch": 0,
+    "references_checked": 283120,
+    "reference_catmat_filter_mismatch": 0,
+    "reference_sphere_filter_mismatch": 0,
+    "reference_purchase_date_missing": 0,
+    "reference_date_filter_mismatch": 0,
+    "parquet_row_counts_verified": 13,
+    "complete_queries": 3997,
+    "incomplete_queries": 0,
+    "query_count_mismatches": 0
+  },
+  "status": "verified"
+}

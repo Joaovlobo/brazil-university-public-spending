@@ -1,0 +1,4597 @@
+{
+  "analysis_run_id": "d82a373884804e19820b0249d43f048d",
+  "extraction_run_id": "90370d170cad49e5830ff1867a45ab37",
+  "finished_at": "2026-11-11T02:37:10.577108+00:00",
+  "state": "complete",
+  "rule_version": "comparability-0.1.0",
+  "analysis_manifest_sha256": "497e64e1dd8582a7395cbff616a8c4361ed4215c68937bd8773413c826ab2bd3",
+  "inputs_unchanged": true,
+  "code": {
+    "git_head": null,
+    "files_sha256": {
+      "src/public_spending/__init__.py": "da5791dbc278ae876bbce7423bf53e301acd311e618cb3bf6c1c719c66bf34c0",
+      "src/public_spending/analysis/__init__.py": "8a80151868f875095451d87e057514e92a91f5e1dd44599a2268971783828db2",
+      "src/public_spending/analysis/matching.py": "0100d6af8855d4800d46c4490e742e54b8e3ad5c4365fb6f09e2c9c2e168aa7a",
+      "src/public_spending/analysis/report.py": "c447c615bcf932c3e6b6b250f396e47c30ace0a1a9438443670306c7fcf33f2e",
+      "src/public_spending/analysis/rules.py": "ed825a891853f67eb32a49115a1bbc6c3b81eecfcd6c23f466a4a8b321d1beae",
+      "src/public_spending/analysis/run.py": "c27e140a75520418be65c8c659223fcb5b93d3757fb7f14a4c00d95b5b34cc73",
+      "src/public_spending/analysis/tables.py": "7e058184614fa34c92dac096ae18bebca591c5ba8c18d782ec789f785c01c53d",
+      "src/public_spending/cli.py": "783f2920950db9ac6c5743f50897632c9e6773c5f83a3fdab2d475d61971e631",
+      "src/public_spending/clients/compras.py": "bc412c8ad5e138de728eb4b157b82f7fffd334841e9210ce96ef088f4537d38f",
+      "src/public_spending/clients/http.py": "c8d89420ef2718221de3c2006303252b07fb1651184e6482b002b7b55cdad9c2",
+      "src/public_spending/config.py": "a8d300b9f6179f6d82e26e2be6c824f83a0079aa90e42db49a823d0d453092ce",
+      "src/public_spending/pipeline/collect.py": "9554b2730fe68338a650cf9e0fbbb5c14123de5089f758732ae0bc8ed6802432",
+      "src/public_spending/pipeline/normalize.py": "5baa75fd00a59a44438a2346e17be8b81a04cb2d984b67c998f37b679b7e4232",
+      "src/public_spending/pipeline/prepare.py": "e5b344c60b0694968fe2bf4f7dc5ea544626006b6c40a2bf1de50c327a6a27c9",
+      "src/public_spending/pipeline/validate.py": "d8acd20395dbc2170e7c9f94f5ab2315628a1b2691fa24cf0a02fb6dfe146d79",
+      "src/public_spending/storage.py": "cdff122bb85dd414a0810adc83f0cfc1cb3b6f5d64db20661d26df1b34ec39bb",
+      "pyproject.toml": "0d8ef4a51051347810cd9b1f359e8c9c3465162e53d9013f4080c01ffdb21ed5",
+      "uv.lock": "7d2beecbb401010634d3b87bb42576605aefcd4889eb7449651f99330be1437c"
+    },
+    "code_sha256": "ed0cb8a129922efcfbc03003f6b47acb8f79ea443f24c62760cac21274f7d855"
+  },
+  "parameters": {
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "uasg": "153045",
+    "cadastro_orgao": "26233",
+    "pilot_limit": 5,
+    "time_design": "retrospective_same_calendar_year",
+    "price_types": "separate; mixed pairs need methodological review",
+    "automatic_acceptance": false,
+    "pilot_selection": "classes 7010/7025 and equipment prefix; rank distinct priced items with university candidates, then candidate count, then CATMAT"
+  },
+  "inputs_sha256": {
+    "processed/90370d170cad49e5830ff1867a45ab37/catalog.parquet": "ee053784cc4547d2893ed426864b08c0635913b97409989671e7be6bfb1e706a",
+    "processed/90370d170cad49e5830ff1867a45ab37/direct_items.parquet": "f879d8f72f3a00637714392294a50581fa4dcd651ab5d28018b13aeeacc5c20f",
+    "processed/90370d170cad49e5830ff1867a45ab37/direct_purchases.parquet": "90d498ef4533e71c31637951be34e0957d3c40cec1e34ef9b5c6adc60c436e8b",
+    "processed/90370d170cad49e5830ff1867a45ab37/items.parquet": "dab85f47d75ab9c9ca2a34b9c4875cc6ad3d7c0e382f96ec7d5bd7e993d90ec7",
+    "processed/90370d170cad49e5830ff1867a45ab37/legacy_items.parquet": "bf8f243a7b5c2618b922b8c904f0516bf0aff614115baa8cb364fed3d551e0fd",
+    "processed/90370d170cad49e5830ff1867a45ab37/legacy_purchases.parquet": "4d08ab6a70891694779e54fffc4be59db2a7092a75b52924592e1b6a35b3fec3",
+    "processed/90370d170cad49e5830ff1867a45ab37/pncp.parquet": "cbc4d0c1b80c55cc5c621ca19f02a2dfc67cf1464254872e0e8735893b1876da",
+    "processed/90370d170cad49e5830ff1867a45ab37/purchases.parquet": "1ca3606aae35ba0062d1534522596a132207d71590726463073f9981ff5450c5",
+    "processed/90370d170cad49e5830ff1867a45ab37/references.parquet": "0b00d798b12a7e55a8f30adb0864dd53487131e989b4c4ce818e74ae82517d96",
+    "processed/90370d170cad49e5830ff1867a45ab37/results.parquet": "3836d178711603205df9fc0bd1732ee4b5a6043ea6939cbe1f030d53eab9fbe4",
+    "processed/90370d170cad49e5830ff1867a45ab37/source_links.parquet": "61bef7fb007a17cd37c6f2d57977a4331ab58709a66a1b3859614609cea5a973",
+    "processed/90370d170cad49e5830ff1867a45ab37/target_price_observations.parquet": "1503f36005fd8c6be6583b31d1370bd1407c381238c5140d8a0e4d8c105ba293",
+    "processed/90370d170cad49e5830ff1867a45ab37/uasg.parquet": "192edb4eee0b6998900f650ae5015547c2f06af0f3d38983290a288f860b4433",
+    "reports/90370d170cad49e5830ff1867a45ab37.json": "ec25aa86c8a010142c2a06da61dd4e93fef388c0fa4835448985e0d4936b662e",
+    "reports/90370d170cad49e5830ff1867a45ab37-integrity.json": "6f6ee07e73827528fbe8c5bb8ecc6e267d0d91d739bdee66b0075a0de30e090d",
+    "reports/90370d170cad49e5830ff1867a45ab37-readiness.json": "bd288b92e87a6b83791e86167a5ef4e6a85859826ec63b6d9b2f0f6437fd201d"
+  },
+  "outputs_sha256": {
+    "comparison_pairs.parquet": "6e83565fdff0356d2cc6f487d5d914cd2d78ec5b0f7f96ddb5ee6094e356fabc",
+    "coverage.json": "187945037f46d0f17709234ea7d045a200af9d6090027030da21ae7bdc4df748",
+    "eligibility.parquet": "106faf36478c46c8928c6ff9b2711f4e51a077b9a714e8720f5c0775183afe06",
+    "matching_quality.md": "1326dcc30d21a2bb538c0df68c260d3e6171a9ec6e0711393da0e0bffa26c729",
+    "normalized_attributes.parquet": "cfc8649882f064f02744be3bbcfaf8c2c30b11850f883987763b40541511bd90",
+    "reference_eligibility.parquet": "487cf8d0961ec209ac3da3fb1a10dfebaf62a540a06e767bdfb06fe7c3554873",
+    "review_sample.csv": "96e3c2942d871a51ff506b0fdf8d60643786b9f1c2524824482e2f286478184a",
+    "target_coverage.parquet": "943b1f3835d6bf65f77182e7a54bfc906201bc2a1b4f1f0079b749ebc4b0f7ea",
+    "unit_conversions.parquet": "18c35f020a73e6cf11663e7882d83a262d52f71dd9777cfe0c4c630ac049117b"
+  },
+  "coverage": {
+    "rule_version": "comparability-0.1.0",
+    "pilot_catmats": [
+      "469791",
+      "469792",
+      "469793",
+      "471901",
+      "485857"
+    ],
+    "target_items": 7194,
+    "target_observations": 7210,
+    "eligible_target_observations": 2966,
+    "eligible_target_items": 2953,
+    "target_exclusion_reasons": {
+      "missing_or_nonpositive_price": 3653,
+      "price_date_unknown": 3653,
+      "price_semantics_unknown": 3653,
+      "price_provenance_missing": 2620,
+      "unit_unknown": 761,
+      "cancelled_or_inactive": 30,
+      "outside_analysis_period": 288,
+      "not_material": 800,
+      "missing_catmat": 1033
+    },
+    "target_item_matching_status": {
+      "ineligible": 4241,
+      "outside_pilot": 2945,
+      "needs_review": 8
+    },
+    "baseline_university_candidate_items": 2548,
+    "baseline_university_candidate_fate": {
+      "outside_pilot": 2313,
+      "ineligible": 227,
+      "needs_review": 8
+    },
+    "pairs": 475,
+    "pair_decisions": {
+      "needs_review": 132,
+      "rejected": 343
+    },
+    "pair_reasons": {
+      "brand_field_requires_review": 127,
+      "catalog_description_does_not_prove_delivered_specification": 132,
+      "different_price_type": 132,
+      "documentary_product_and_supply_conditions_unverified": 132,
+      "outside_time_window": 329,
+      "same_institution": 14,
+      "same_purchase_or_item": 14,
+      "quantity_conditions_require_review": 127,
+      "institution_classification_requires_review": 26
+    },
+    "pairs_by_institutional_scope_and_decision": {
+      "other_federal_institution:needs_review": 106,
+      "other_university_candidate:rejected": 70,
+      "other_federal_institution:rejected": 254,
+      "target_institution:rejected": 14,
+      "other_university_candidate:needs_review": 16,
+      "hospital_or_ebserh:rejected": 5,
+      "hospital_or_ebserh:needs_review": 10
+    },
+    "coverage_by_year_class_price_type_status_eligibility": [
+      {
+        "year": "2023",
+        "catalog_class": "3510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "4110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "4140",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "4610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "5140",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "5805",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "5830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "5835",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "5965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 12
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6640",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6710",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6720",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6740",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6760",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 7
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6850",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "6940",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7060",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7095",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 7
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 39
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7125",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 17
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7195",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7220",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "7930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8905",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 23
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 14
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8915",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 53
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 23
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8925",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 10
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8945",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 8
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8950",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 47
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8955",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8955",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2023",
+        "catalog_class": "8965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2023",
+        "catalog_class": "9310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "9920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2023",
+        "catalog_class": "unknown",
+        "price_type": "praticado_pesquisa_preco",
+        "status_source": "unknown",
+        "eligible": false,
+        "observations": 85
+      },
+      {
+        "year": "2023",
+        "catalog_class": "unknown",
+        "price_type": "praticado_pesquisa_preco",
+        "status_source": "unknown",
+        "eligible": true,
+        "observations": 327
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3424",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3449",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3590",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3750",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "3820",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4020",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4220",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4230",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 29
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 21
+      },
+      {
+        "year": "2024",
+        "catalog_class": "4310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5133",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5340",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5345",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5365",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5805",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5835",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5836",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5935",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5962",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5985",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5995",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "5999",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6140",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 9
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6509",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6509",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 21
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6515",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6515",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 25
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 11
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 127
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6525",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 9
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6530",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6532",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6532",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 14
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6550",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 55
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6625",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6630",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6635",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6636",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6640",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6670",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6710",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6720",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6760",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 103
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6840",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6850",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "6910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7030",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7050",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7060",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7080",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7080",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7090",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7220",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 12
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "7930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8030",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8305",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8305",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8405",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 13
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8415",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 8
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8415",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 9
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8430",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 13
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8530",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8720",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2024",
+        "catalog_class": "8730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9140",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 16
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9330",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9620",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "9999",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2024",
+        "catalog_class": "unknown",
+        "price_type": "praticado_pesquisa_preco",
+        "status_source": "unknown",
+        "eligible": false,
+        "observations": 12
+      },
+      {
+        "year": "2024",
+        "catalog_class": "unknown",
+        "price_type": "praticado_pesquisa_preco",
+        "status_source": "unknown",
+        "eligible": true,
+        "observations": 54
+      },
+      {
+        "year": "2025",
+        "catalog_class": "2610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3415",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3416",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3424",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3438",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3590",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "3950",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4020",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4120",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 20
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 23
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4140",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 10
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4320",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4440",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4720",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "4820",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5120",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5220",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5340",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5345",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5935",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5963",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5975",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "5985",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6150",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6260",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 10
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 18
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6509",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6509",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6515",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6515",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 72
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 19
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 246
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6525",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 15
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6530",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 11
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6532",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6545",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6550",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 37
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6625",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6630",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6635",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 16
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6640",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 348
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6670",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6680",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6695",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6740",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6750",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 163
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6840",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6850",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6850",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "6910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 25
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7020",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7025",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7030",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7060",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7090",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 7
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 27
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7125",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 15
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7195",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 7
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7290",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7330",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7350",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 10
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7690",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 11
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 8
+      },
+      {
+        "year": "2025",
+        "catalog_class": "7930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8020",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8030",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 6
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8145",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8305",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8305",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8520",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8530",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8710",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8710",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 13
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 7
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8905",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8905",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 74
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 22
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8915",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8915",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 100
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 48
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8925",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8925",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 14
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8930",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8940",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8945",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 8
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8950",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8950",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 65
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8955",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8955",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 14
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8960",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8960",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "8965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 14
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9150",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9160",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 8
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9330",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9340",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9390",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9905",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9920",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 1
+      },
+      {
+        "year": "2025",
+        "catalog_class": "9999",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": true,
+        "observations": 3
+      },
+      {
+        "year": "2026",
+        "catalog_class": "3610",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2026",
+        "catalog_class": "4130",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 10
+      },
+      {
+        "year": "2026",
+        "catalog_class": "4240",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 19
+      },
+      {
+        "year": "2026",
+        "catalog_class": "5830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2026",
+        "catalog_class": "5835",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2026",
+        "catalog_class": "5836",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "5935",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "5965",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 8
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6110",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6145",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6210",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6505",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6508",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6510",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6515",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6525",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6530",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6532",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 17
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6720",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6730",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6760",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6810",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6830",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6850",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "6910",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "7040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "7060",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "2026",
+        "catalog_class": "7105",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "7690",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 159
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8010",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8040",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8135",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8415",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8430",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "2026",
+        "catalog_class": "8540",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "2026",
+        "catalog_class": "9310",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 13
+      },
+      {
+        "year": "2026",
+        "catalog_class": "9330",
+        "price_type": "homologado",
+        "status_source": "Informado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "1005",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "2610",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3413",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3417",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3422",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3432",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3438",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3460",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3590",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3605",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3730",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "3730",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4020",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4110",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 9
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4120",
+        "price_type": "unavailable",
+        "status_source": "Em andamento",
+        "eligible": false,
+        "observations": 24
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4120",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4130",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4140",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4220",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4240",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4240",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 32
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4430",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "4610",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5120",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5180",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5345",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5440",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5830",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5836",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5935",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5963",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5965",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5965",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5965",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "5985",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6110",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6117",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6130",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6145",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6210",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6240",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6310",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6350",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6505",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6505",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 17
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6505",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 13
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6508",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6509",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 42
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6509",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 15
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6510",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6510",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 9
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6515",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6515",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 26
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6515",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 52
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6520",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6520",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6520",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 75
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6525",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6525",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6530",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6532",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 22
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6550",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 49
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6550",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 16
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6625",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6635",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6640",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6640",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 21
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6640",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 62
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6670",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6685",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6695",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6710",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6730",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6740",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6760",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6760",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6810",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6810",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 13
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6810",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 34
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6840",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6840",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 21
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6850",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6850",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6910",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "6940",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7010",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7020",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7030",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7060",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7105",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7105",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7110",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7110",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 19
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7125",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7125",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 18
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7195",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7195",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 6
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7240",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7310",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7330",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7330",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7340",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7350",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7350",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7350",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 9
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7360",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7360",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7510",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7510",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 9
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7520",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7520",
+        "price_type": "unavailable",
+        "status_source": "Em andamento",
+        "eligible": false,
+        "observations": 12
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7520",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7610",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7690",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7690",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 46
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7710",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7730",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7810",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7830",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7920",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7920",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 6
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7930",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "7930",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8010",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8040",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8040",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8105",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8105",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8110",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8110",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 4
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8115",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8135",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8135",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8310",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8315",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8405",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8410",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8415",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8415",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8430",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8465",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8520",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8540",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8540",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8710",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8720",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 9
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8720",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8730",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 16
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8730",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 18
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8905",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8905",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 75
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8905",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 150
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8910",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 26
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8910",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 52
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8915",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 107
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8915",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 214
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8920",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 48
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8920",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 99
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8925",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 15
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8925",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 30
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8930",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8930",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 6
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8940",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8940",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 6
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8945",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 8
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8945",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 16
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8950",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 71
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8950",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 142
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8955",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 16
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8955",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 32
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8960",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8960",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 10
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8965",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 14
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "8965",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 28
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9150",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9160",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9160",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9310",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9310",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 6
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9330",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9330",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9390",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 3
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9620",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9920",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9920",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 2
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9999",
+        "price_type": "unavailable",
+        "status_source": "Deserto",
+        "eligible": false,
+        "observations": 1
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "9999",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 5
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "unknown",
+        "price_type": "unavailable",
+        "status_source": "Anulado/Revogado/Cancelado",
+        "eligible": false,
+        "observations": 17
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "unknown",
+        "price_type": "unavailable",
+        "status_source": "Em andamento",
+        "eligible": false,
+        "observations": 13
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "unknown",
+        "price_type": "unavailable",
+        "status_source": "Fracassado",
+        "eligible": false,
+        "observations": 7
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "unknown",
+        "price_type": "unavailable",
+        "status_source": "Homologado",
+        "eligible": false,
+        "observations": 778
+      },
+      {
+        "year": "unknown",
+        "catalog_class": "unknown",
+        "price_type": "unavailable",
+        "status_source": "unknown",
+        "eligible": false,
+        "observations": 662
+      }
+    ],
+    "human_review": {
+      "reviewed_pairs": 0,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": null,
+      "status": "pending_independent_documentary_review",
+      "expansion_quality_threshold": null
+    },
+    "stage_2_exit_gate": "pending_documentary_review_and_quality_policy",
+    "reference_eligibility": {
+      "total": 283084,
+      "eligible": 254607,
+      "ineligible": 28477
+    },
+    "reference_exclusion_reasons": {
+      "unit_unknown": 28476,
+      "missing_or_nonpositive_price": 1
+    },
+    "pilot_reference_rows": 298,
+    "pilot_reference_observations": 298,
+    "pilot_conflicting_duplicates": 0,
+    "review_sample_pairs": 55
+  }
+}

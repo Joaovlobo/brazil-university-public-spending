@@ -1,0 +1,628 @@
+{
+  "analysis_run_id": "15a331a4accc4334890c9f07ba477367",
+  "extraction_run_id": "90370d170cad49e5830ff1867a45ab37",
+  "rule_version": "comparability-0.2.0",
+  "original_parquet_hashes_unchanged": {
+    "processed/90370d170cad49e5830ff1867a45ab37/catalog.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/direct_items.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/direct_purchases.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/items.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/legacy_items.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/legacy_purchases.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/pncp.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/purchases.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/references.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/results.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/source_links.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/target_price_observations.parquet": true,
+    "processed/90370d170cad49e5830ff1867a45ab37/uasg.parquet": true
+  },
+  "before": {
+    "eligible_target_items": 2953,
+    "eligible_target_observations": 2966,
+    "eligible_references": 254607,
+    "priced_target_items_blocked_by_units": 303
+  },
+  "after": {
+    "eligible_target_items": 3233,
+    "eligible_target_observations": 3246,
+    "eligible_references": 277969,
+    "priced_target_items_blocked_by_units": 23
+  },
+  "eligible_targets_by_year": {
+    "2023": {
+      "eligible_observations": 750,
+      "eligible_items": 739,
+      "price_types": {
+        "praticado_pesquisa_preco": 410,
+        "homologado": 340
+      }
+    },
+    "2024": {
+      "eligible_observations": 748,
+      "eligible_items": 746,
+      "price_types": {
+        "praticado_pesquisa_preco": 66,
+        "homologado": 682
+      }
+    },
+    "2025": {
+      "eligible_observations": 1748,
+      "eligible_items": 1748,
+      "price_types": {
+        "homologado": 1748
+      }
+    }
+  },
+  "remaining_priced_unit_cases": {
+    "Frasco-ampola": 2,
+    "Conjunto": 5,
+    "Frasco-Ampola": 1,
+    "Cápsula": 1,
+    "Unidade 30 UN": 1,
+    "Unidade 1 L": 1,
+    "Molho": 11,
+    "Copo 200 G": 1
+  },
+  "target_observations_enriched_with_catalog_metadata": 922,
+  "eligible_target_observations_missing_catalog_class": 0,
+  "mart": {
+    "target_observations": 7210,
+    "target_eligible": 3246,
+    "reference_observations": 283084,
+    "reference_eligible": 277969,
+    "candidate_groups": 27696,
+    "unit_pending_by_role": {
+      "target": 308,
+      "reference": 5114
+    },
+    "target_observations_with_same_type_university_candidates": 349,
+    "target_observations_with_other_type_university_candidates": 2033,
+    "validated_benchmarks": 0,
+    "decimal_policy": "Decimal precision 50; numeric display columns quantized HALF_EVEN to 8 places; *_exact text preserves pre-quantization values",
+    "group_policy": "exact CATMAT/calendar year/dimension/base unit/container/content factor/price type/currency; institutional scopes separate; target institution excluded from external references"
+  },
+  "portal": {
+    "directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/portal/7689fbeb52ca4fde90b8ba19fbbb28e3",
+    "state": "partial",
+    "offline": true,
+    "record_count": 1529,
+    "linked_distinct_items": 814,
+    "archive_states": {
+      "complete": 33,
+      "not_announced_by_source": 20,
+      "failed": 19
+    },
+    "item_link_counts": {
+      "exact_item_and_purchase": 986,
+      "item_not_in_snapshot": 240
+    },
+    "target_coverage_counts": {
+      "not_found_in_available_portal_archives": 6380,
+      "linked": 814
+    },
+    "financial_execution": "not_collected",
+    "inputs_unchanged": true
+  },
+  "portal_archives": [
+    {
+      "dataset": "licitacoes",
+      "month": "202301",
+      "state": "complete",
+      "sha256": "b4ce4f7d1d5623c7fd491248a439de806b6b82f87ddd0c1adca54daf91e213ae",
+      "selected_rows": 75
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202302",
+      "state": "complete",
+      "sha256": "7236007db8061c9c4a438543296066f66b7c38ff696bff1103d731b3e2d45acd",
+      "selected_rows": 81
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202303",
+      "state": "complete",
+      "sha256": "451e81056b91adbf2041d48426fa31d18aff441492d54ffb4c7d9c757bf9f4ab",
+      "selected_rows": 58
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202304",
+      "state": "complete",
+      "sha256": "620af0396a368a21b0e1a60614d8be7d847ad1f5ff7f5347b3ebe293cfb5c58e",
+      "selected_rows": 71
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202305",
+      "state": "complete",
+      "sha256": "a95dec58da2069024698c0424eecead4523c8afc8bd88e27f69cfdd949d921c5",
+      "selected_rows": 47
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202306",
+      "state": "complete",
+      "sha256": "165b717df4550fb969f818ad42fa02eba7ae60cf869aacd057f4b8f292d0c807",
+      "selected_rows": 24
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202307",
+      "state": "complete",
+      "sha256": "02b11f0c17f78527cc45171a1f0eb82c584a31c81ba48c1e92252721921e9220",
+      "selected_rows": 35
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202308",
+      "state": "complete",
+      "sha256": "2dfd852766b431a8e6805daea9155a2a4b45d3577412e4091cd24e159d1a4e8c",
+      "selected_rows": 112
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202309",
+      "state": "complete",
+      "sha256": "f7477a5012bebd7f6f342bb32580bc33d940a547b74f8182013154c894274479",
+      "selected_rows": 158
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202310",
+      "state": "complete",
+      "sha256": "61f0ab8b5aeb1fcba57bb6997b215578bbdd1d0cfa926c42d9534d06e7df9726",
+      "selected_rows": 70
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202311",
+      "state": "complete",
+      "sha256": "6cdcc3826d937b0c81b28411378230d2fda3a21e71791772e5f473926debc4fa",
+      "selected_rows": 163
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202312",
+      "state": "complete",
+      "sha256": "2d14a3278ff3515fc55cddbda65606603a7f57c4f72e07cd4c184438e9c12705",
+      "selected_rows": 31
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202401",
+      "state": "complete",
+      "sha256": "14f57af8d9f0310598d5e3e468c4c084e6a37a2bfeae1be2d48687410ef66cea",
+      "selected_rows": 137
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202402",
+      "state": "complete",
+      "sha256": "9ab752262ccceab00893229c77c402f8c3b892314a41e07874e666f27a1ed45e",
+      "selected_rows": 47
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202403",
+      "state": "complete",
+      "sha256": "543f7df89d8c3489cfe0c321a9d046f9dbc5d8af4a2fb1d44b09b26734b35627",
+      "selected_rows": 24
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202404",
+      "state": "complete",
+      "sha256": "5090396018e2ab3a26bd8779373aab893f684a61b8c0f2df0e0a906f8383fcd7",
+      "selected_rows": 0
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202405",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202406",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202407",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202408",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202409",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202410",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202411",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202412",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202501",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202502",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202503",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202504",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202505",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202506",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202507",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202508",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202509",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202510",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202511",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "licitacoes",
+      "month": "202512",
+      "state": "not_announced_by_source",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202301",
+      "state": "complete",
+      "sha256": "c92fb7950da4872e00c4d9e5c3fd3d1d7f20cc18103b2f8b8a973de69341b7f0",
+      "selected_rows": 36
+    },
+    {
+      "dataset": "compras",
+      "month": "202302",
+      "state": "complete",
+      "sha256": "0e4e34be929a55288ffd87b9689bd1391a90d4d7dca1f3322ccc7419ab770888",
+      "selected_rows": 14
+    },
+    {
+      "dataset": "compras",
+      "month": "202303",
+      "state": "complete",
+      "sha256": "49dd5951422a7dfb7ed966fe3a76e21392b761bee8db76a75ab5c7a67d45625f",
+      "selected_rows": 25
+    },
+    {
+      "dataset": "compras",
+      "month": "202304",
+      "state": "complete",
+      "sha256": "31d000211655911b88a31313a0347e4d4af25088d8c7a836e262f52e73dc9b03",
+      "selected_rows": 26
+    },
+    {
+      "dataset": "compras",
+      "month": "202305",
+      "state": "complete",
+      "sha256": "44c1d55b25336bd7bcf3bf5b0fb1923358b1cb9ef8a839c2aea89e8a1223e935",
+      "selected_rows": 22
+    },
+    {
+      "dataset": "compras",
+      "month": "202306",
+      "state": "complete",
+      "sha256": "05c8944e59a119b69fb2003664b2555ca549dbdce5d90f6b18815f7c7a7b2193",
+      "selected_rows": 17
+    },
+    {
+      "dataset": "compras",
+      "month": "202307",
+      "state": "complete",
+      "sha256": "3afde171221fd49145f016af037353e5d613e3947e24a956d8594a25d9a0d024",
+      "selected_rows": 15
+    },
+    {
+      "dataset": "compras",
+      "month": "202308",
+      "state": "complete",
+      "sha256": "14bb0b5a4f8655535b6f4ceac58a79305b44cae233387dc70db2aad721655d07",
+      "selected_rows": 24
+    },
+    {
+      "dataset": "compras",
+      "month": "202309",
+      "state": "complete",
+      "sha256": "eead4c5764732f677caf9fc0aa57da3928cd46d9c10790062dea345ebef1397c",
+      "selected_rows": 17
+    },
+    {
+      "dataset": "compras",
+      "month": "202310",
+      "state": "complete",
+      "sha256": "1398f61868caf85ae76204042f820e059982c0544add5040a65f22c31ce332fc",
+      "selected_rows": 18
+    },
+    {
+      "dataset": "compras",
+      "month": "202311",
+      "state": "complete",
+      "sha256": "806f429bde543589fdb45c4868dbc71c011120ba4727253a4e34e407f3b0968e",
+      "selected_rows": 50
+    },
+    {
+      "dataset": "compras",
+      "month": "202312",
+      "state": "complete",
+      "sha256": "4087070a3e952e773c27cd36dbe543aa3bbac3d57ccaa6a1b23f43bbabc4b1c7",
+      "selected_rows": 13
+    },
+    {
+      "dataset": "compras",
+      "month": "202401",
+      "state": "complete",
+      "sha256": "1b75d8105f2e4ee583407a3bbd298629e8d0f835e60fad8170fe577a337e9d14",
+      "selected_rows": 40
+    },
+    {
+      "dataset": "compras",
+      "month": "202402",
+      "state": "complete",
+      "sha256": "1196cceb88c8731863304af8f54d156d55a131ca75411d06696344069ec88a15",
+      "selected_rows": 35
+    },
+    {
+      "dataset": "compras",
+      "month": "202403",
+      "state": "complete",
+      "sha256": "a85cb8c15f9cdc654c4f6424f640089673192ddc68da1ab18e420e71fcec1655",
+      "selected_rows": 18
+    },
+    {
+      "dataset": "compras",
+      "month": "202404",
+      "state": "complete",
+      "sha256": "e203cb72e69622108c8c8ed70890bb90787965a933ee4a69400a84813bebfc55",
+      "selected_rows": 14
+    },
+    {
+      "dataset": "compras",
+      "month": "202405",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202406",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202407",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202408",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202409",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202410",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202411",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202412",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202501",
+      "state": "complete",
+      "sha256": "d227de3cc33b5e9833880679d4d1bb7024da69504c8b57714e7b73806b1fee91",
+      "selected_rows": 12
+    },
+    {
+      "dataset": "compras",
+      "month": "202502",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202503",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202504",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202505",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202506",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202507",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202508",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202509",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202510",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202511",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    },
+    {
+      "dataset": "compras",
+      "month": "202512",
+      "state": "failed",
+      "sha256": null,
+      "selected_rows": null
+    }
+  ],
+  "portal_online_run_id": "9c87a3f17e4d455cac45fea9e900dc01",
+  "portal_access_limitation": "HTTP 405 Human Verification on automated downloads; 202501 compras imported from successful initial layout-validation download",
+  "portal_hashes_verified": {
+    "archives": 33,
+    "outputs": 6,
+    "inputs": 14
+  },
+  "validation": {
+    "pytest_passed": 65,
+    "pytest_skipped_live_opt_in": 1,
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "acquisition_status": "core_snapshot_complete_and_mart_delivered; Portal_complementary_partial",
+  "comparability_status": "pending_documentary_review_and_quality_policy"
+}

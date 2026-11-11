@@ -1,0 +1,1053 @@
+{
+  "run_id": "8e730e855df84d0e9336dd17021b1cc9",
+  "generated_at": "2026-11-09T21:58:55.669952+00:00",
+  "started": "2026-11-09T21:55:01.840031+00:00",
+  "finished": "2026-11-09T21:55:02.459804+00:00",
+  "state": "partial",
+  "effective_config": {
+    "uasg": "153045",
+    "orgao": "26233",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "keywords": [],
+    "output": "data/sample",
+    "timeout": 45.0,
+    "retries": 3,
+    "rate": 30.0,
+    "page_size": 100,
+    "modalities": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      20,
+      22,
+      33,
+      44,
+      99
+    ]
+  },
+  "errors": [],
+  "counts": {
+    "uasg": 1,
+    "purchases": 10,
+    "legacy_purchases": 10,
+    "direct_purchases": 3,
+    "items": 1049,
+    "pncp": 10,
+    "results": 129,
+    "catalog": 1,
+    "references": 10
+  },
+  "received_by_resource": {
+    "uasg": 1,
+    "purchases": 10,
+    "legacy_purchases": 10,
+    "direct_purchases": 3,
+    "items": 1050,
+    "results": 129,
+    "pncp": 10,
+    "legacy_items": 0,
+    "direct_items": 0,
+    "catalog": 1,
+    "references": 10
+  },
+  "source_links": 10,
+  "distinct_purchase_ids": 13,
+  "external_reference_observations": 9,
+  "pages": 49,
+  "endpoints": [
+    "https://dadosabertos.compras.gov.br/modulo-contratacoes/1_consultarContratacoes_PNCP_14133",
+    "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+    "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+    "https://dadosabertos.compras.gov.br/modulo-legado/1_consultarLicitacao",
+    "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+    "https://dadosabertos.compras.gov.br/modulo-legado/5_consultarComprasSemLicitacao",
+    "https://dadosabertos.compras.gov.br/modulo-legado/6.1_consultarItensComprasSemLicitacao_Id",
+    "https://dadosabertos.compras.gov.br/modulo-material/4_consultarItemMaterial",
+    "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial",
+    "https://dadosabertos.compras.gov.br/modulo-uasg/1_consultarUasg",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/191",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/192",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/193",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/194",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/1",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/10",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/2",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/3",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/4",
+    "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/9"
+  ],
+  "requests": [
+    {
+      "resource": "uasg",
+      "raw_path": "raw/f18162748e05c3f5d7d195811d6be195c062d85c9471196571946394aed76c01/1-45a7a218cf8523515b88d6d6daef3cfe30be2ebd7aa4440c6e6a182d579708bd.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-uasg/1_consultarUasg",
+      "parameters": {
+        "codigoUasg": "153045",
+        "pagina": 1,
+        "statusUasg": "true"
+      },
+      "fetched_at": "2026-11-09T21:51:10.716142+00:00",
+      "query_id": "f18162748e05c3f5d7d195811d6be195c062d85c9471196571946394aed76c01",
+      "page": 1
+    },
+    {
+      "resource": "purchases",
+      "raw_path": "raw/38dd27a0945b5acb361820d864e4d9389be226face018158be48d96cc91c8d69/1-9fa5ab24c235fb43a86a246bbc37443cfd47dd598f30741bac636c505a671ebd.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/1_consultarContratacoes_PNCP_14133",
+      "parameters": {
+        "codigoModalidade": 5,
+        "dataPublicacaoPncpFinal": "2025-12-31",
+        "dataPublicacaoPncpInicial": "2025-01-01",
+        "pagina": 1,
+        "tamanhoPagina": 10,
+        "unidadeOrgaoCodigoUnidade": "153045"
+      },
+      "fetched_at": "2026-11-09T21:51:12.675193+00:00",
+      "query_id": "38dd27a0945b5acb361820d864e4d9389be226face018158be48d96cc91c8d69",
+      "page": 1
+    },
+    {
+      "resource": "legacy_purchases",
+      "raw_path": "raw/cfbd6ed35f6f82ec5843f9804cd469f850f8d34aa8ee2b2f5788069aa4b35923/1-4d759c199bf9e5d35c235860c158f46ea640c9a1052da65704eeeeaa7486bd33.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/1_consultarLicitacao",
+      "parameters": {
+        "data_publicacao_final": "2025-12-31",
+        "data_publicacao_inicial": "2025-01-01",
+        "pagina": 1,
+        "tamanhoPagina": 10,
+        "uasg": "153045"
+      },
+      "fetched_at": "2026-11-09T21:51:15.331016+00:00",
+      "query_id": "cfbd6ed35f6f82ec5843f9804cd469f850f8d34aa8ee2b2f5788069aa4b35923",
+      "page": 1
+    },
+    {
+      "resource": "direct_purchases",
+      "raw_path": "raw/22791b04093c62a2c947d30de3989af328616a671e1e61d1844d201936383701/1-fe2064552e8bdafd8a5b9b2a349cfa578e92350bed543c145221af1219dba3a8.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/5_consultarComprasSemLicitacao",
+      "parameters": {
+        "co_uasg": "153045",
+        "dt_ano_aviso": 2025,
+        "pagina": 1,
+        "tamanhoPagina": 10
+      },
+      "fetched_at": "2026-11-09T21:51:16.705517+00:00",
+      "query_id": "22791b04093c62a2c947d30de3989af328616a671e1e61d1844d201936383701",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/cc029eb21f2415a879909d5ee64425b5f707e62c849b88b862ddaa1cb7dbdcec/1-bff8dd9ad405df7e8d658621bc5d0d02037a9049ce1e243637f216b319629257.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900492024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:18.922948+00:00",
+      "query_id": "cc029eb21f2415a879909d5ee64425b5f707e62c849b88b862ddaa1cb7dbdcec",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/6fe565d36b7f6a07159f7cbc98dbc86a1b57dda3e7f87cef12931dc76a6c9233/1-cdcf03a6c1a01cf872d34c16748f0850292e0b24fed460f73100562f98ada72c.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900492024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:20.581497+00:00",
+      "query_id": "6fe565d36b7f6a07159f7cbc98dbc86a1b57dda3e7f87cef12931dc76a6c9233",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/42afbe91aa8f8f23a550702d73fb812d4261c9d3c30a7212886bc799c738ca32/1-001bb18a691680221a4bfe216db923fe2874d5329033663281c8abb1564e2b3d.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/191",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:22.675501+00:00",
+      "query_id": "42afbe91aa8f8f23a550702d73fb812d4261c9d3c30a7212886bc799c738ca32",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/c509904ce0ef953531a7b8defda72ddc9e8ed09d1570b6a04507481fc3e85363/1-0d56575ad427d113616c5a64dcc01e7a4d87ade2164f786ab55380e9390d0240.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900472024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:24.538800+00:00",
+      "query_id": "c509904ce0ef953531a7b8defda72ddc9e8ed09d1570b6a04507481fc3e85363",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/2aee52941a2793f837c62410dd99dde995c48c83d2b372a39fc09f2b9ff14358/1-3be8fb206db182cdacacf9773a283cb09a7095e3bc932eb04d69315acf41d28b.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900472024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:27.208640+00:00",
+      "query_id": "2aee52941a2793f837c62410dd99dde995c48c83d2b372a39fc09f2b9ff14358",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/3fa2f16df10d8addab42cc6738ce8886751df0b1f5b3dde07cf5758906a37f7d/1-5084b1cf5d76297dea6d25d9814b804d9bbd466b507072ae11400e2ac91937e9.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/192",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:28.728212+00:00",
+      "query_id": "3fa2f16df10d8addab42cc6738ce8886751df0b1f5b3dde07cf5758906a37f7d",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/de4345a8f385c1d7661caaa6260c4d46b2abd612f5661e835871e53367dff1e4/1-0d72f22210500eb76c9aaac2a1d7f204612e92efbe380c30d2d2d8306b26f597.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900012025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:30.687598+00:00",
+      "query_id": "de4345a8f385c1d7661caaa6260c4d46b2abd612f5661e835871e53367dff1e4",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/dcba883bd6eff39c487b0e38ce5977679fca3861b1b212e71c53edb55364b1a3/1-f9bd87704ca7481115b72d873ecb1efce0085c41ff0a4598b3e9b713b0ab3fe9.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900012025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:32.670553+00:00",
+      "query_id": "dcba883bd6eff39c487b0e38ce5977679fca3861b1b212e71c53edb55364b1a3",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/b82a8ab21e354252099d67b01f207b1726f998685a4061b742d5053f2d4214e2/1-8ea2936f9496ed6dc159bbc5097c7afc8194e5ec3694ff4761165722e0f15c82.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/1",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:34.697118+00:00",
+      "query_id": "b82a8ab21e354252099d67b01f207b1726f998685a4061b742d5053f2d4214e2",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/6869c2e3f117471eef6ff5aabbb37755ea26baa0e7ae19e29616ef9428e366c0/1-745f92c1b3673ac04291007bd5e2cfe1217450f5258ef31411b9cb0d4fc15f89.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900512024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:36.592188+00:00",
+      "query_id": "6869c2e3f117471eef6ff5aabbb37755ea26baa0e7ae19e29616ef9428e366c0",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/99ec4eb4bc80a13d40c0db249e3207fc5af61ec75931e979a86185666939ad94/1-31b6760debe618b44b417186afaf415cb9d1585f2fe651a52d4bba0813271d69.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900512024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:38.637347+00:00",
+      "query_id": "99ec4eb4bc80a13d40c0db249e3207fc5af61ec75931e979a86185666939ad94",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/6a464cca5fc96a14757767ee502bd2ab7b7c229cee5fbfa26bbe1bcb6926b972/1-4478cc6aac4b26f88b5dcef12a993faca36c8b20102bc6dd884ce2a2353aef36.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/193",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:40.662080+00:00",
+      "query_id": "6a464cca5fc96a14757767ee502bd2ab7b7c229cee5fbfa26bbe1bcb6926b972",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/74fd6a4b572b9725f849718e9ae44162f5d44ff133e9dc13b44874056938a552/1-a057ea50e90a5ebe0f433926f7c74114fbf3eba49046e9a34f2f761652be1f0b.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900032025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:42.839097+00:00",
+      "query_id": "74fd6a4b572b9725f849718e9ae44162f5d44ff133e9dc13b44874056938a552",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/11935e9335266e00d5d21d8326800f89a37fc10511683a5d80b89ea874ee26a8/1-e319909f1f4d08a885b377d2a475996f237e571c0b2f4a496ff7c36994a9e724.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900032025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:44.642656+00:00",
+      "query_id": "11935e9335266e00d5d21d8326800f89a37fc10511683a5d80b89ea874ee26a8",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/7eb93977286a2b00b323ecc6752d6cf0550e4e3965dc31d1f74e924462d78917/1-8ebca079296bf8fd4c8d487738d58bafad52d985be0e0599126b0fabeb42e0db.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/2",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:46.658723+00:00",
+      "query_id": "7eb93977286a2b00b323ecc6752d6cf0550e4e3965dc31d1f74e924462d78917",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/3339dd59850a4e8b6bdd173433f141e6b36c54b7748e3cd239cbeeef94750ed1/1-d8c90119013f0c0af60277356e23114d6aad853bbc626974562b819fdced07d7.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900022025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:48.722909+00:00",
+      "query_id": "3339dd59850a4e8b6bdd173433f141e6b36c54b7748e3cd239cbeeef94750ed1",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/36b2dbf71193e89a5200bc494e46b08304c7b3de6e315d6811cd40c930adc368/1-71270e7b824d4234b2769f6d04f017fe95ae1159e8e85d487758e6f88507b513.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900022025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:50.989371+00:00",
+      "query_id": "36b2dbf71193e89a5200bc494e46b08304c7b3de6e315d6811cd40c930adc368",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/9736a8a8b3a2bd954f66f5b5ce83a63da8067f73858211012f6ea0971b78d5a0/1-e112413dfd61f3e6dbcec1f2ac37b85e22dc4624766d6dc41954cd2d678011e8.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/3",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:52.653111+00:00",
+      "query_id": "9736a8a8b3a2bd954f66f5b5ce83a63da8067f73858211012f6ea0971b78d5a0",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/d2e94260abe185665bd466cd2d348e192662b8f5767ec024569abb5b4303ecf5/1-dc5f597cb07299d3dd643cbfe77af7ad112bdbdad13b9408960c51a40c80bc44.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900042025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:54.621411+00:00",
+      "query_id": "d2e94260abe185665bd466cd2d348e192662b8f5767ec024569abb5b4303ecf5",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/bb3874b7a462de9b03a18d55717be934969d83e2c7975db7db9ebb51f80e7bbf/1-044d9650a056105c7951e37f3a38b34c40c1386632e83d795d473cd0e18f2816.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900042025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:51:56.704470+00:00",
+      "query_id": "bb3874b7a462de9b03a18d55717be934969d83e2c7975db7db9ebb51f80e7bbf",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/0ada407ee445ae744b0ea8d3c69530571abcc3a3ad71c059abe6bbb3c928660e/1-a6a9202f277db8f84dbc6a444c8c42d0fe3360614013da3d56f7c74a3e8c1197.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/4",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:51:58.655900+00:00",
+      "query_id": "0ada407ee445ae744b0ea8d3c69530571abcc3a3ad71c059abe6bbb3c928660e",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/4c75e2d6f3e0e039708737583947c65ae653be6b52328ba5a6017661e27e0c61/1-65dd713be6419a58c7f538bc7907f046979d07d2834b00a787aa0706c5564abf.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900052025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:00.826038+00:00",
+      "query_id": "4c75e2d6f3e0e039708737583947c65ae653be6b52328ba5a6017661e27e0c61",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/d92f7250d68d94a56913a368965696191bd8bab77b86860a1352eb218252431a/1-016103863bcb57a81747efc2b458f32eb490e36b54fe76829055f9c598e477cc.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900052025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:02.641136+00:00",
+      "query_id": "d92f7250d68d94a56913a368965696191bd8bab77b86860a1352eb218252431a",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/374a712047d50f0709c47502e2a9d1aedf3325f1d60809e3d21a3e0cdf055ef4/1-b2a8fad7d2c9fbe9d0608711e2ef995cced617bb22cadb57da2d940f3f578f91.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/9",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:52:04.650642+00:00",
+      "query_id": "374a712047d50f0709c47502e2a9d1aedf3325f1d60809e3d21a3e0cdf055ef4",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/7c39becdd498554b3f43bff66a72b7a1d72d45b13214bf9b1bca675494c6bf37/1-709813437f92083a93d9d9ddbc6602bef76ca2bf2a88861cd1d769cdca5a39c2.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900082025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:07.850560+00:00",
+      "query_id": "7c39becdd498554b3f43bff66a72b7a1d72d45b13214bf9b1bca675494c6bf37",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/4a6983d8a799fddbefaa3952b47e5898e67562c50c1ed562e825fa8408f8aed7/1-cdcf03a6c1a01cf872d34c16748f0850292e0b24fed460f73100562f98ada72c.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900082025",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:08.590594+00:00",
+      "query_id": "4a6983d8a799fddbefaa3952b47e5898e67562c50c1ed562e825fa8408f8aed7",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/ed9942c391467d84a0ee4be1e46330f1ef6e1e848790b4a107d6027d0df5f5b1/1-0ddd6d50ce6fe404ad8a389754042786b8e1132848ef79ae542f0eb122d2a12f.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2025/10",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:52:10.643354+00:00",
+      "query_id": "ed9942c391467d84a0ee4be1e46330f1ef6e1e848790b4a107d6027d0df5f5b1",
+      "page": 1
+    },
+    {
+      "resource": "items",
+      "raw_path": "raw/9321b8971111aa9abc168bbbb3fc0fef0b01e0f7ccf20d5f73eb9ad38c344a1c/1-86128aa3d3869e96e7d7e8841bb3c739c57ae314cb7a8354089c7f64fce74fb3.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900482024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:12.559013+00:00",
+      "query_id": "9321b8971111aa9abc168bbbb3fc0fef0b01e0f7ccf20d5f73eb9ad38c344a1c",
+      "page": 1
+    },
+    {
+      "resource": "results",
+      "raw_path": "raw/bf4f212d9fa3a7500ce4e08cfd4df8552343232d822b676660eadf40ef84024b/1-fbd882aada9101baf6c5f167f59b4b92f48d3ee2f3afe0af2d2834c4cb8f9612.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "parameters": {
+        "codigo": "15304505900482024",
+        "tipo": "idCompra"
+      },
+      "fetched_at": "2026-11-09T21:52:14.691372+00:00",
+      "query_id": "bf4f212d9fa3a7500ce4e08cfd4df8552343232d822b676660eadf40ef84024b",
+      "page": 1
+    },
+    {
+      "resource": "pncp",
+      "raw_path": "raw/45497e79e31a0beb77191d1b6d5569eadb8ddd720d8a188a5d0e3ab14459f546/1-b0fd71c90b0ab736d7f1d4d1643a703ba53b6a941741d750d8964612cbd22ca9.json",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/07272636000131/compras/2024/194",
+      "parameters": {},
+      "fetched_at": "2026-11-09T21:52:16.650036+00:00",
+      "query_id": "45497e79e31a0beb77191d1b6d5569eadb8ddd720d8a188a5d0e3ab14459f546",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/e01ca8138629f59223898c2d5e5e42acbba0e99abdb95214502c6f0295086528/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900492024"
+      },
+      "fetched_at": "2026-11-09T21:52:18.563636+00:00",
+      "query_id": "e01ca8138629f59223898c2d5e5e42acbba0e99abdb95214502c6f0295086528",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/42cd55fb27b9c2c9fc3e8b8369176de4b9961db9592f645caf06a046020cd787/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900472024"
+      },
+      "fetched_at": "2026-11-09T21:52:20.948431+00:00",
+      "query_id": "42cd55fb27b9c2c9fc3e8b8369176de4b9961db9592f645caf06a046020cd787",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/28e7a7b77519e1e12f61bb0af9cf50e8d0b4ce980bcf5ad19782171a5f61dfc8/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900012025"
+      },
+      "fetched_at": "2026-11-09T21:52:22.553077+00:00",
+      "query_id": "28e7a7b77519e1e12f61bb0af9cf50e8d0b4ce980bcf5ad19782171a5f61dfc8",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/9de598ea9bfd7d68acd1ac6dea192363299559eb99867a1e38f379283d1d70d1/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900512024"
+      },
+      "fetched_at": "2026-11-09T21:52:24.536862+00:00",
+      "query_id": "9de598ea9bfd7d68acd1ac6dea192363299559eb99867a1e38f379283d1d70d1",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/81d9f9df684f65487acb35558e0bdb7c3a11a77534a121aeee30bde42ec418aa/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900032025"
+      },
+      "fetched_at": "2026-11-09T21:52:26.601404+00:00",
+      "query_id": "81d9f9df684f65487acb35558e0bdb7c3a11a77534a121aeee30bde42ec418aa",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/2412151605cfe6a1ab7111451da68af9391c35647def3b8770997be4d0ab116c/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900022025"
+      },
+      "fetched_at": "2026-11-09T21:52:28.521271+00:00",
+      "query_id": "2412151605cfe6a1ab7111451da68af9391c35647def3b8770997be4d0ab116c",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/e22b2928d4396f1a6bbed49cc51983c1237edf847515ac2c8cdded98aa0445ef/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900042025"
+      },
+      "fetched_at": "2026-11-09T21:52:30.554581+00:00",
+      "query_id": "e22b2928d4396f1a6bbed49cc51983c1237edf847515ac2c8cdded98aa0445ef",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/16eb417f05863982458258b60225e9b3cdc4dccb2477209b36587a32fc3ea73a/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900052025"
+      },
+      "fetched_at": "2026-11-09T21:52:32.603057+00:00",
+      "query_id": "16eb417f05863982458258b60225e9b3cdc4dccb2477209b36587a32fc3ea73a",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/60b656a24658fd7db07158192f30076b1f45a5aa99f413bc6c14707f52fc84a0/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900082025"
+      },
+      "fetched_at": "2026-11-09T21:52:34.913213+00:00",
+      "query_id": "60b656a24658fd7db07158192f30076b1f45a5aa99f413bc6c14707f52fc84a0",
+      "page": 1
+    },
+    {
+      "resource": "legacy_items",
+      "raw_path": "raw/8e1c271b9e8b7b4c0c0627eb497e7aec7e5fb406e98c7a641e045018bea9ee6b/1-fad8d1ed87d1de2e24775019822af744196f862d577ac867978ab963e71b5e53.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/2.1_consultarItemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304505900482024"
+      },
+      "fetched_at": "2026-11-09T21:52:36.533979+00:00",
+      "query_id": "8e1c271b9e8b7b4c0c0627eb497e7aec7e5fb406e98c7a641e045018bea9ee6b",
+      "page": 1
+    },
+    {
+      "resource": "direct_items",
+      "raw_path": "raw/9a088a9268f5c2ac101bc8fa48cdcc5609fe3769fa5ffdebeb45c116a69c6117/1-cdcf03a6c1a01cf872d34c16748f0850292e0b24fed460f73100562f98ada72c.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/6.1_consultarItensComprasSemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304506900012025"
+      },
+      "fetched_at": "2026-11-09T21:52:38.585419+00:00",
+      "query_id": "9a088a9268f5c2ac101bc8fa48cdcc5609fe3769fa5ffdebeb45c116a69c6117",
+      "page": 1
+    },
+    {
+      "resource": "direct_items",
+      "raw_path": "raw/2f2ea6bd12688a0a48304cc1b8538575f9c036bacd7a64aac884541fbc911bb8/1-cdcf03a6c1a01cf872d34c16748f0850292e0b24fed460f73100562f98ada72c.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/6.1_consultarItensComprasSemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304506900022025"
+      },
+      "fetched_at": "2026-11-09T21:52:40.536136+00:00",
+      "query_id": "2f2ea6bd12688a0a48304cc1b8538575f9c036bacd7a64aac884541fbc911bb8",
+      "page": 1
+    },
+    {
+      "resource": "direct_items",
+      "raw_path": "raw/62316fa2b039993c0dbe81ec36acad6327dd5158fda7fa85b8a0d9d216fc0a42/1-cdcf03a6c1a01cf872d34c16748f0850292e0b24fed460f73100562f98ada72c.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-legado/6.1_consultarItensComprasSemLicitacao_Id",
+      "parameters": {
+        "id_compra": "15304506900032025"
+      },
+      "fetched_at": "2026-11-09T21:52:42.525734+00:00",
+      "query_id": "62316fa2b039993c0dbe81ec36acad6327dd5158fda7fa85b8a0d9d216fc0a42",
+      "page": 1
+    },
+    {
+      "resource": "catalog",
+      "raw_path": "raw/0a084ecf004b0a54b1e71ed7ecab4a6963458567b20796223d236b0936ce8609/1-5db341347390bb996d77ee37bf020a2c74ce213960cf455a777898cde250bfbf.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-material/4_consultarItemMaterial",
+      "parameters": {
+        "codigoItem": "17302",
+        "pagina": 1,
+        "tamanhoPagina": 10
+      },
+      "fetched_at": "2026-11-09T21:52:44.542518+00:00",
+      "query_id": "0a084ecf004b0a54b1e71ed7ecab4a6963458567b20796223d236b0936ce8609",
+      "page": 1
+    },
+    {
+      "resource": "references",
+      "raw_path": "raw/c09dd7721783cd5fbc69aa173dfd8561189247a5b2efbc405076385778be66ab/1-58fb5224bc9aa2d87c20400fe8f144595bac281bea00b80bb45a36db6f483fa4.json",
+      "url": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial",
+      "parameters": {
+        "codigo": "17302",
+        "dataCompraFim": "2025-12-31",
+        "dataCompraInicio": "2025-01-01",
+        "esfera": "F",
+        "pagina": 1,
+        "tamanhoPagina": 10,
+        "tipo": "codigoItemCatalogo"
+      },
+      "fetched_at": "2026-11-09T21:52:46.761898+00:00",
+      "query_id": "c09dd7721783cd5fbc69aa173dfd8561189247a5b2efbc405076385778be66ab",
+      "page": 1
+    }
+  ],
+  "records_by_year_source_resource": {
+    "compras.gov.br:uasg:unknown": 1,
+    "compras.gov.br:purchases:2025": 10,
+    "compras.gov.br:legacy_purchases:2025": 10,
+    "compras.gov.br:direct_purchases:unknown": 3,
+    "compras.gov.br:items:unknown": 921,
+    "compras.gov.br:items:2025": 128,
+    "pncp:pncp:2025": 10,
+    "compras.gov.br:results:2025": 129,
+    "compras.gov.br:catalog:unknown": 1,
+    "compras.gov.br:references:2025": 10
+  },
+  "coverage": {
+    "uasg": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      }
+    },
+    "purchases": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": 10,
+        "total": 10
+      }
+    },
+    "legacy_purchases": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": 10,
+        "total": 10
+      }
+    },
+    "direct_purchases": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": 3,
+        "total": 3
+      }
+    },
+    "items": {
+      "quantity": {
+        "present": 1049,
+        "total": 1049
+      },
+      "unit_original": {
+        "present": 1049,
+        "total": 1049
+      },
+      "estimated_unit_price": {
+        "present": 1049,
+        "total": 1049
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": 1040,
+        "total": 1049
+      },
+      "pdm": {
+        "present": 1040,
+        "total": 1049
+      },
+      "process_id": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      }
+    },
+    "pncp": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": 10,
+        "total": 10
+      }
+    },
+    "results": {
+      "quantity": {
+        "present": 129,
+        "total": 129
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": 129,
+        "total": 129
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "pdm": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "process_id": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      }
+    },
+    "catalog": {
+      "quantity": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "unit_original": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "catmat": {
+        "present": 1,
+        "total": 1
+      },
+      "pdm": {
+        "present": 1,
+        "total": 1
+      },
+      "process_id": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      }
+    },
+    "references": {
+      "quantity": {
+        "present": 10,
+        "total": 10
+      },
+      "unit_original": {
+        "present": 10,
+        "total": 10
+      },
+      "estimated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "homologated_unit_price": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      },
+      "reference_unit_price": {
+        "present": 10,
+        "total": 10
+      },
+      "catmat": {
+        "present": 10,
+        "total": 10
+      },
+      "pdm": {
+        "present": 10,
+        "total": 10
+      },
+      "process_id": {
+        "present": null,
+        "total": null,
+        "reason": "Campo não aplicável a este recurso; consultar recurso relacionado quando disponível"
+      }
+    }
+  },
+  "duplicates": {
+    "items": 1
+  },
+  "conflicting_versions": {},
+  "out_of_period_processed_exclusions": {},
+  "rejected": 0,
+  "warnings": {
+    "publication_missing_year_filter_only": 3
+  },
+  "incomplete": 3,
+  "accepted": 1220,
+  "purchases_without_pncp_match": 0,
+  "pncp_without_purchase_match": 0,
+  "financial": {
+    "state": "not_collected",
+    "reason": "Integração autenticada e vínculo financeiro ainda não validados"
+  },
+  "limitations": [
+    "Execução sample é parcial; não mede cobertura total do período.",
+    "Marca/modelo, especificações estruturadas e pagamentos não disponíveis uniformemente.",
+    "Preço legado ambíguo preservado no original_fields e bruto, sem inferência unitária.",
+    "Referências são candidatas por CATMAT/esfera federal, não equivalência comprovada.",
+    "Timestamps sem offset preservam timezone desconhecido.",
+    "Paginação sem snapshot do servidor pode mudar durante coleta; --refresh cria versões.",
+    "Categorias da fonte podem estar incorretas; não usadas para excluir ingestão.",
+    "Resultados podem estar cancelados: status_source e original_fields devem ser consultados."
+  ]
+}

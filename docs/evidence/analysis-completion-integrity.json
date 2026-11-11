@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "analysis_run_id": "15a331a4accc4334890c9f07ba477367",
+  "inputs_verified": 16,
+  "outputs_verified": 18,
+  "unique_observation_ids": 290294,
+  "candidate_groups": 27696,
+  "counts": {
+    "target": 7210,
+    "grouped_observations": 278231,
+    "reference": 283084
+  },
+  "external_groups_exclude_target_institution": true,
+  "validated_benchmarks": 0
+}
