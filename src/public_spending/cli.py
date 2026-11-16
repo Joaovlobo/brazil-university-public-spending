@@ -5,6 +5,8 @@ import json
 import logging
 from pathlib import Path
 
+from public_spending.analysis.enrichment import enrich_pilot
+from public_spending.analysis.reviews import incorporate
 from public_spending.analysis.run import analyze
 from public_spending.clients.compras import Compras
 from public_spending.clients.http import HttpClient
@@ -28,6 +30,8 @@ def main() -> None:
             "report",
             "analyze",
             "portal",
+            "review",
+            "enrich-pilot",
         ],
     )
     parser.add_argument(
@@ -37,15 +41,34 @@ def main() -> None:
     )
     parser.add_argument("--run-id", help="Normalizar/reportar uma execução específica")
     parser.add_argument("--analysis-output", type=Path, default=Path("data/analysis"))
+    parser.add_argument("--analysis-directory", type=Path)
+    parser.add_argument("--reviews", type=Path)
+    parser.add_argument(
+        "--enrichment-output", type=Path, default=Path("data/enrichment")
+    )
+    parser.add_argument(
+        "--enrichment-limit",
+        type=int,
+        default=0,
+        help="Máximo de referências; zero consulta todas",
+    )
+    parser.add_argument(
+        "--review-output", type=Path, default=Path("data/comparability")
+    )
     parser.add_argument("--portal-output", type=Path, default=Path("data/portal"))
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="Reprocessar Portal usando apenas listagens e ZIPs preservados",
+        help="Usar somente dados preservados no cache de portal ou enrich-pilot",
     )
     parser.add_argument(
         "--pilot-limit", type=int, default=5, help="Máximo de CATMATs no piloto"
     )
+    parser.add_argument(
+        "--pilot-strategy", choices=["informatics", "stratified"], default="informatics"
+    )
+    parser.add_argument("--pilot-per-stratum", type=int, default=1)
+    parser.add_argument("--references-per-target", type=int, default=2)
     parser.add_argument(
         "--stage",
         choices=["all", "target"],
@@ -53,10 +76,36 @@ def main() -> None:
         help="Coletar todas as fontes ou somente compras/itens/resultados UFC",
     )
     args = parser.parse_args()
-    if args.offline and args.command != "portal":
-        parser.error("--offline é uma opção do comando portal")
+    if args.offline and args.command not in {"portal", "enrich-pilot"}:
+        parser.error("--offline é uma opção de portal ou enrich-pilot")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "review":
+        if not args.analysis_directory or not args.reviews or args.refresh:
+            parser.error("review exige --analysis-directory e --reviews, sem --refresh")
+        try:
+            result = incorporate(
+                args.analysis_directory, args.reviews, args.review_output
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     config = Config.from_env()
+    if args.command == "enrich-pilot":
+        if not args.analysis_directory or args.refresh:
+            parser.error("enrich-pilot exige --analysis-directory, sem --refresh")
+        try:
+            result = enrich_pilot(
+                args.analysis_directory,
+                args.enrichment_output,
+                config,
+                limit=args.enrichment_limit,
+                offline=args.offline,
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if args.command == "portal":
         if not args.run_id or args.refresh:
             parser.error(
@@ -74,7 +123,13 @@ def main() -> None:
             parser.error("analyze é offline e não aceita --refresh")
         try:
             result = analyze(
-                config.output, args.run_id, args.analysis_output, args.pilot_limit
+                config.output,
+                args.run_id,
+                args.analysis_output,
+                args.pilot_limit,
+                pilot_strategy=args.pilot_strategy,
+                pilot_per_stratum=args.pilot_per_stratum,
+                references_per_target=args.references_per_target,
             )
         except (ValueError, FileNotFoundError) as exc:
             parser.error(str(exc))

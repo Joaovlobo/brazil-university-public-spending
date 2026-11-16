@@ -1,6 +1,6 @@
 # Próximos passos — da exploração de preços às comparações validadas
 
-**Atualização:** 11/11/2026, após a ampliação das unidades e a entrega das tabelas completas de preços. Este roteiro substitui o planejamento anterior à conclusão dessa entrega. O histórico está no [relatório de posição](report_11_nov.md), no [plano executado](acquisition_completion_plan.md) e no [resultado da aquisição](acquisition_completion.md).
+**Atualização:** 16/11/2026, após a execução do diagnóstico integral, do piloto ampliado dos três anos e dos fluxos de obtenção dirigida e validação. Os procedimentos estão em [obtenção e validação dos dados](data_validation.md), na [política de semântica](price_semantics_policy.md) e no [fluxo de revisões documentais](documentary_reviews.md). O histórico da aquisição está no [relatório de posição](report_11_nov.md), no [plano executado](acquisition_completion_plan.md) e no [resultado da aquisição](acquisition_completion.md).
 
 ## 1. Objetivo final e foco da próxima fase
 
@@ -8,7 +8,7 @@ O objetivo final é identificar **disparidades atípicas de preço unitário em 
 
 O recorte permanece **2023–2025, UASG 153045, órgão cadastral 26233**. A descoberta original usa publicação da compra e, em recursos diretos legados, ano do aviso. Não corresponde a todas as UASGs da UFC nem a um censo de todas as homologações desses anos. O ano analítico usa a data pertinente ao preço, separada da publicação e do pagamento.
 
-**A próxima fase é concluir a comparabilidade — etapa 2B.** Sua entrega principal será um conjunto de comparações justificadas documentalmente, acompanhado de cobertura, pendências e avaliação da qualidade do pareamento. A elegibilidade básica e os grupos exploratórios já disponíveis são os insumos dessa fase.
+**O trabalho em curso é concluir a obtenção e validação dos dados da etapa 2B antes de iniciar as análises estatísticas.** Já existem diagnóstico integral, piloto ampliado, obtenção dirigida de resultados e documentos oficiais e incorporação versionada de revisões com cobertura por alvo. Duas rejeições de controles foram conferidas nas fontes estruturadas e registradas como revisões automatizadas. Nenhum par foi aceito e ainda falta avaliação documental independente.
 
 Benchmark, sinais estatísticos e dashboard dependem dessa validação. A implementação imediata deve se concentrar na etapa 2B e no enriquecimento necessário aos grupos selecionados.
 
@@ -28,21 +28,35 @@ Benchmark, sinais estatísticos e dashboard dependem dessa validação. A implem
 | Observações-alvo com candidatos universitários do outro tipo de preço | 2.033 |
 | Itens com preço positivo no período ainda barrados por unidade | 23 |
 | Itens do snapshot com vínculo exato ao Portal | 814 |
-| Pares do piloto: em revisão / rejeitados / aprovados | 132 / 343 / 0 |
+| Observações-alvo selecionadas no piloto ampliado | 354 |
+| Alvos do piloto por ano: 2023 / 2024 / 2025 | 110 / 117 / 127 |
+| Pares do piloto ampliado: em revisão / rejeitados / aprovados pela triagem | 631 / 109 / 0 |
+| Revisões incorporadas / pares efetivamente revisados | 2 / 2 |
+| Referências do piloto: conferência estruturada concluída / pendente | 535 / 205 |
+| Anexos preservados / contratações com controle oficial consultadas | 652 / 563 |
+| Observações do piloto vinculadas a contratações com anexos / sem controle inequívoco | 832 / 262 |
 
 As contagens de candidatos do mesmo e do outro tipo de preço podem se sobrepor. Referências elegíveis incluem registros da própria instituição-alvo; os grupos externos já os excluem. Linhas, itens, compras e instituições são denominadores diferentes.
 
-Os 65 testes aprovados, Ruff, mypy e as verificações de integridade sustentam o funcionamento técnico. Ainda não há medida de acurácia documental do pareamento. Zero pares aprovados decorre também de a implementação atual não aprovar automaticamente comparações.
+Os estados dos 740 pares acima são os da triagem automática. As duas revisões automatizadas rejeitam controles com unidades incompatíveis e não alteram esses totais. O piloto anterior de informática (475 pares) continua preservado em sua análise de origem.
 
-Fontes: [evidência da entrega](evidence/acquisition-completion.json) e [verificação do mart](evidence/analysis-completion-integrity.json).
+Na validação desta fase, a nova análise preservou 290.294 IDs únicos, com 16 entradas e 23 saídas verificadas. A suíte passou a 97 testes aprovados e um teste live ignorado, com Ruff e mypy aprovados. Essas verificações sustentam o funcionamento técnico. As duas revisões automatizadas não medem acurácia independente nem autorizam extrapolar aprovação para outros pares.
+
+Fontes: [evidência consolidada desta fase](evidence/data-validation-20261116.json), [registro da validação](data_validation.md), [evidência da aquisição](evidence/acquisition-completion.json) e [verificação do mart anterior](evidence/analysis-completion-integrity.json).
 
 ## 3. Entradas e reprodução
 
 | Camada | Diretório de partida |
 |---|---|
 | Aquisição principal | `data/ufc-2023-2025/processed/90370d170cad49e5830ff1867a45ab37/` |
-| Análise | `data/analysis/15a331a4accc4334890c9f07ba477367/` |
+| Análise com diagnóstico e piloto ampliado | `data/analysis/9ebe8c97ed2a43029f05a6296c313b13/` |
+| Análise anterior, preservada | `data/analysis/15a331a4accc4334890c9f07ba477367/` |
 | Complemento do Portal | `data/portal/7689fbeb52ca4fde90b8ba19fbbb28e3/` |
+| Histórico das duas revisões de controles | `data/reviews/structured-unit-controls-20261116.json` |
+| Revisões e cobertura atuais | `data/comparability/fc5258671742407f8e5768df9ef10930/` |
+| Resultados oficiais e cadastros dos comparadores | `data/enrichment/0a1c9550d1b7451a968f95d21f628e38/` |
+| Anexos oficiais e fila de cobertura documental | `data/documents/22181a9883134615828d6c680355315d/` |
+| Conferência de integridade dos anexos e índice dos pacotes | `data/document-validation/a73f9de815ed407fa88f0ae90597504c/` |
 
 Preservar também os brutos, `state.sqlite`, relatórios e ZIPs de `data/portal/cache/`. Usar os manifestos para fixar a entrada de cada nova execução. Revisões, enriquecimentos e análises devem gerar novos diretórios e registrar hashes dos dados, código, documentos, parâmetros e regras. Os dados locais são ignorados pelo Git e precisam ser preservados junto aos manifestos.
 
@@ -50,10 +64,12 @@ Não repetir a coleta integral, usar `--refresh` ou regenerar a camada normaliza
 
 ```sh
 uv run python scripts/verify_analysis.py \
-  data/analysis/15a331a4accc4334890c9f07ba477367
+  data/analysis/9ebe8c97ed2a43029f05a6296c313b13
 ```
 
 Esse comando confere as entradas e saídas registradas sem regravar o snapshot. O verificador da coleta pode ser usado diante de suspeita de alteração, mas regenera o relatório de integridade; nesse caso, uma nova análise será necessária para registrar o novo hash desse relatório.
+
+O primeiro snapshot técnico de revisões, `bc642d5880094627a08a47135d1c93e4`, continua preservado com histórico vazio. A execução atual incorpora duas rejeições com método `automated`, evidência e autoria explícitas, e gera cobertura de todas as 7.210 observações-alvo. Seu manifesto mantém `stage_2_exit_gate=pending_quality_evaluation_and_documentary_coverage`: a conclusão da execução não é a conclusão da etapa 2B. Para acrescentar decisões, usar o histórico completo e o formato descritos na seção 5.4 e na [documentação do fluxo](documentary_reviews.md).
 
 ## 4. Tabelas disponíveis e seus limites
 
@@ -63,37 +79,44 @@ Esse comando confere as entradas e saídas registradas sem regravar o snapshot. 
 | `price_candidate_groups.parquet` / `.csv` | Localizar grupos com cobertura e inspecionar suas distribuições |
 | `price_candidate_coverage.parquet` / `.csv` | Selecionar alvos, distinguindo candidatos do mesmo e de outro tipo de preço |
 | `acquisition_gaps.parquet` / `.csv` | Priorizar lacunas de unidade e outros motivos de inelegibilidade |
-| `comparison_pairs.parquet`, `review_sample.csv` | Retomar a triagem e a amostra do piloto de informática |
+| `comparison_pairs.parquet`, `review_sample.csv` | Retomar a triagem e a amostra do piloto selecionado |
+| `review_decisions.parquet` / `.csv`, `reviewed_comparison_pairs.parquet` | Consultar o histórico, as evidências e as decisões automáticas, revisadas e finais; há duas rejeições automatizadas e nenhuma aceitação |
+| `comparability_manifest.json` | Rastrear análise de origem, histórico JSON, documentos, código, saídas e pendência da condição de saída da etapa 2B |
+| `coverage_diagnostic.*`, `pilot_selection.parquet` / `.csv` | Consultar os denominadores completos e a seleção reproduzível dos três anos, com partições por compra |
+| `price_semantics_checks.parquet` / `.csv`, `enrichment_queue.parquet` / `.csv` | Consultar resultados oficiais recuperados, cadastro institucional, conflitos e pendências por referência |
+| `document_inventory.parquet` / `.csv`, `document_acquisition_queue.parquet` / `.csv` | Localizar anexos preservados por controle PNCP e distinguir arquivos obtidos, falhas e ausência de controle oficial inequívoco |
+| `document_content_checks.parquet` / `.csv` | Consultar CRC dos ZIPs, nomes dos arquivos internos e verificação parcial dos PDFs; formatos não verificados continuam explícitos |
+| `comparability_coverage.parquet` / `.csv`, `matching_quality.json` | Consultar cobertura documental por observação e avaliação de qualidade ainda pendente |
 | `eligibility.parquet`, `reference_eligibility.parquet` | Recuperar motivos de inclusão/exclusão de todo o universo |
 | `normalized_attributes.parquet`, `unit_conversions.parquet` | Inspecionar atributos e conversões já produzidos; suas referências continuam restritas ao piloto |
 | `portal_records`, `portal_item_links`, `portal_target_coverage` | Localizar registros complementares, vínculos exatos e ausência nos arquivos disponíveis |
 
 O [dicionário e exemplo de consulta](price_tables.md) explica granularidade, campos e agrupamentos. `price_candidate_groups` possui medianas e quartis **exploratórios**, com `benchmark_validated=false`. Esses valores não devem ser promovidos diretamente a preço de referência validado.
 
-`comparison_pairs` ainda cobre apenas o piloto. Aumentar `--pilot-limit` altera o limite de CATMATs dentro da seleção atual de informática; não cria uma expansão geral de categorias nem garante representação de 2025.
+`comparison_pairs` ainda cobre apenas o piloto. A nova estratégia `--pilot-strategy stratified` seleciona por ano/classe/tipo de preço e inclui 2025; `--pilot-per-stratum` e `--references-per-target` controlam seus limites. `--pilot-limit` continua restrito à estratégia anterior de informática. O piloto ampliado não representa todo o universo nem garante cobertura de todas as apresentações de cada categoria.
 
 ## 5. Ordem de execução da próxima fase
 
-| Prioridade | Trabalho | Entrega verificável |
+| Prioridade | Trabalho | Situação e entrega verificável |
 |---|---|---|
-| P0 | Fixar entradas e caracterizar cobertura | Manifesto e diagnóstico por ano, categoria, unidade, tipo de preço e instituição |
-| P0 | Resolver a comparabilidade dos conceitos de preço | Política explícita e casos verificados por identidade oficial |
-| P0 | Selecionar um piloto ampliado com os três anos | Lista de alvos e critérios reproduzíveis de seleção |
-| P0 | Implementar registro e incorporação de revisões | Histórico de decisões com documentos, autoria e versão |
-| P0 | Revisar equivalência e medir erros do pareamento | Pares decididos e relatório de qualidade com limites explícitos |
-| P1 | Enriquecer lacunas relevantes ao piloto | Novos dados/documentos vinculados às observações afetadas |
+| Implementado e executado | Fixar entradas e caracterizar cobertura | Diagnóstico integral, manifestos e verificação dos denominadores; 4.756 estratos de cobertura |
+| P0 | Resolver a comparabilidade dos conceitos de preço | Política conservadora documentada e conferências oficiais implementadas; falta decisão documental sobre a relação entre eventos |
+| Implementado e executado | Selecionar um piloto ampliado com os três anos | 354 alvos, 740 pares e partições por compra; avaliar suficiência da composição por categoria/apresentação |
+| Implementado e executado | Registrar e incorporar revisões | Comando offline `review`, histórico versionado, validação de identidades/snapshots e evidências com hash; duas rejeições documentadas incorporadas |
+| P0 | Realizar revisões documentais e medir erros do pareamento | Duas rejeições automatizadas e cobertura revisada entregues; faltam aceitações fundamentadas, avaliação independente e limites de qualidade |
+| P0 | Resolver pendências dirigidas de resultados e documentos | Coletores e filas implementados e executados; completar evidência ausente e decidir conflitos, sem repetir a coleta nacional |
 | Após a condição de saída | Estimar referências e validar sinais | Tabelas de benchmarks e sinais rastreáveis |
 | Após estabilizar resultados | Construir a apresentação | Dashboard e casos documentados |
 
 ### 5.1. Caracterizar cobertura e escolher o piloto
 
-Produzir diagnóstico por ano, classe/CATMAT, unidade, apresentação, tipo de preço e escopo institucional. Contar observações, compras, instituições e fornecedores distintos. Mostrar casos sem preço, sem candidato e fora do piloto, preservando os denominadores.
+O diagnóstico integral foi produzido em `coverage_diagnostic.*`, com observações e itens, compras, instituições e fornecedores distintos. O piloto ampliado está registrado em `pilot_selection`, incluindo os três anos, candidatos de conceitos distintos e controles de unidade/apresentação. A seleção é dirigida e não usa diferenças de preço; o método completo está em [obtenção e validação](data_validation.md).
 
-Selecionar grupos com atributos verificáveis e documentos recuperáveis. Usar as 349 observações-alvo com candidatos universitários do mesmo tipo de preço como ponto de partida para uma parte do piloto, sem presumir equivalência.
+O próximo trabalho é avaliar a composição alcançada e ajustar os grupos com atributos verificáveis e documentos recuperáveis. As 349 observações-alvo com candidatos universitários do mesmo tipo de preço continuam sendo um conjunto útil para priorização, sem presumir equivalência.
 
-O piloto ampliado deve contemplar:
+Ao avaliar ou ampliar a seleção, conferir:
 
-- Os três anos, incluindo 2025, ausente do piloto atual de informática.
+- Os três anos, já presentes no piloto ampliado, com situação explícita dos estratos sem evidência.
 - Produtos com especificações verificáveis e apresentações recuperadas pelas novas regras de unidade.
 - Casos potencialmente equivalentes e controles semelhantes, mas incompatíveis por configuração, embalagem, unidade ou condição de fornecimento.
 - Rejeições atuais, para examinar possíveis falsos negativos, além de pares encaminhados à revisão.
@@ -103,6 +126,10 @@ Não selecionar somente diferenças grandes de preço nem somente pares fáceis.
 ### 5.2. Validar a semântica dos preços, especialmente para 2025
 
 **Todas as 1.748 observações-alvo elegíveis de 2025 são homologadas**, enquanto as referências atuais vêm da pesquisa de preços. Um cruzamento apenas entre tipos iguais não resolve a comparação de 2025 com essa entrada.
+
+A [política conservadora de semântica](price_semantics_policy.md) já está documentada. O comando `enrich-pilot` recupera itens, resultados homologados e cadastros das referências selecionadas, confere identidades e preserva conflitos. `price_semantics_checks` mantém a decisão semântica pendente mesmo quando o resultado oficial é recuperado. Esse resultado não substitui automaticamente a observação da pesquisa; a relação entre eventos precisa ser demonstrada ou uma nova observação homologada deverá ser incorporada em análise futura.
+
+As 740 referências do piloto foram processadas sem falhas de consulta na retomada final: 535 passaram pelas conferências estruturadas e 205 permanecem em revisão. Os motivos, que se sobrepõem, incluem 192 itens ausentes/ambíguos na rota consultada, 188 resultados ausentes/ambíguos, 11 datas fora do estrato, três resultados cancelados/inativos e uma divergência cadastral. Há 552 resultados oficiais identificados; em oito, o preço numérico difere do valor da pesquisa. Não generalizar equivalência a partir dos demais valores coincidentes.
 
 Para uma amostra identificada por ano e origem, conferir:
 
@@ -132,25 +159,41 @@ Manter as regras de unidades entregues: par permanece par, folha tem dimensão p
 
 Registrar por categoria quais atributos são obrigatórios, quais diferenças são impeditivas e quais exigem revisão contextual. Diferença de marca ou quantidade não é incompatibilidade universal; sua relevância depende do produto e das condições documentadas.
 
-### 5.4. Implementar a incorporação versionada das revisões
+### 5.4. Usar a incorporação versionada das revisões
 
-O CSV de amostra atual é um ponto de partida, mas falta um fluxo que valide e incorpore as decisões. Implementar essa capacidade antes de expandir o número de pares.
+O fluxo foi implementado e validado tecnicamente em 15/11/2026. O comando offline `review` recebe uma análise completa e um arquivo JSON com o histórico completo das revisões, valida as entradas e gera um novo diretório `data/comparability/<ID>/`. O CSV de amostra continua servindo à triagem; a incorporação usa o formato JSON descrito na [documentação das revisões](documentary_reviews.md).
 
-O registro de revisão deve conter, no mínimo:
+```sh
+uv run public-spending review \
+  --analysis-directory data/analysis/9ebe8c97ed2a43029f05a6296c313b13 \
+  --reviews caminho/reviews.json
+```
 
-| Campo proposto | Finalidade |
+O caminho de revisões deve apontar para um arquivo real, preenchido após a conferência documental. O comando não amplia o piloto nem recupera documentos pela rede.
+
+O registro implementado contém:
+
+| Campo | Finalidade |
 |---|---|
 | `review_id`, `pair_id` | Identidade da revisão e vínculo ao par |
-| IDs das observações-alvo e de referência | Conferência de identidade além da versão do par |
-| IDs dos snapshots e versão da regra | Fixar dados e decisão automática examinada |
-| `review_decision`, `review_justification`, motivos controlados | Decisão `accepted`, `rejected` ou `needs_review`, com fundamento |
+| `target_observation_id`, `reference_observation_id` | Conferência de identidade além da versão do par |
+| `analysis_run_id`, `extraction_run_id`, `rule_version` | Fixar dados e decisão automática examinada |
+| `review_decision`, `review_justification`, `reason_codes` | Decisão `accepted`, `rejected` ou `needs_review`, com fundamento e motivos controlados |
 | `reviewer`, `reviewed_at`, `review_method` | Autoria, data e distinção entre revisão humana, assistida ou automatizada |
-| Documentos, campos e trechos comprobatórios | Sustentar produto, unidade, condições e semântica do preço |
-| Revisão anterior substituída, quando houver | Preservar o histórico sem apagar decisões |
+| `evidence` | Arquivos com hash, origem, localização, trecho, dimensão e observação vinculada |
+| `supersedes_review_id` | Preservar o histórico sem apagar decisões |
 
-Manter decisão automática e revisada em campos separados. Validar pares inexistentes, duplicidades de decisão, documentos ausentes, contradições e revisão associada ao snapshot errado. Como a identidade do par depende da versão da regra, uma revisão antiga não pode ser reaplicada silenciosamente a pares de outra versão.
+Decisões automáticas e revisadas ficam em campos separados (`automatic_decision`, `review_decision`, `final_decision`), preservando também `decision` e `reasons`. O fluxo recusa pares inexistentes, IDs repetidos, substituições inválidas, datas sem fuso ou anteriores à revisão substituída, documentos ausentes ou com hash divergente, contradições entre decisão e motivos e vínculos ao snapshot ou à versão errados. Uma revisão antiga não é reaplicada silenciosamente a pares de outra versão.
 
-Pares aceitos precisam de evidência suficiente de produto, unidade/apresentação e conceito de preço. Informação essencial não demonstrada mantém `needs_review`. Decisões assistidas ou automatizadas não devem ser registradas como revisão humana efetivamente realizada.
+Cada execução exige o histórico completo em ordem de substituição; não importa automaticamente decisões de execuções anteriores. Preservar esse JSON e os documentos referenciados ao acrescentar revisões. A substituição deve apontar para a última revisão daquele par.
+
+Aceitação exige evidência das cinco dimensões — produto, unidade, condições, semântica de preço e identidade — para ambas as observações, além do motivo `equivalence_demonstrated`. Rejeição exige ao menos uma evidência; pendência pode ser registrada sem documento. Referências classificadas como UFC ou instituição desconhecida não podem ser aceitas.
+
+O programa valida a estrutura e os vínculos das evidências. Sua veracidade e suficiência dependem da revisão documental, assim como a confirmação institucional e de duplicações. Informação essencial não demonstrada mantém `needs_review`. Decisões assistidas ou automatizadas não devem ser registradas como revisão exclusivamente humana.
+
+O fluxo agora também gera `comparability_coverage.parquet` / `.csv` para todas as observações-alvo e `matching_quality.json`. Rejeições automáticas sem revisão permanecem pendentes de revisão documental. Há 337 alvos selecionados com pares ainda pendentes e 17 selecionados sem par na partição; os 2.892 elegíveis fora do piloto e 3.964 inelegíveis continuam visíveis.
+
+**Próximo trabalho:** ampliar a revisão para casos potencialmente equivalentes e controles adicionais, preservando documentos e autoria, e realizar avaliação independente. As duas rejeições registradas usam método `automated`, não representam revisão humana e não medem erro do pareamento. A política de qualidade continua pendente.
 
 ### 5.5. Confirmar instituições e dependência entre registros
 
@@ -178,8 +221,11 @@ Essas atividades podem acompanhar o piloto conforme a necessidade de cada grupo.
 | 5.114 referências com unidade desconhecida | Priorizar as que possam ampliar a cobertura dos grupos selecionados | Ganho de cobertura por grupo, sem refazer a extração nacional |
 | 19 arquivos anunciados do Portal sem download concluído | Retomar com acesso disponível ou importar ZIP oficial obtido manualmente | Mês, origem, hash e estado; respeitar a verificação humana da fonte |
 | 20 meses de licitações não anunciados no catálogo do Portal | Investigar outra via oficial se necessária aos casos selecionados | Distinguir indisponibilidade do arquivo de ausência de compra |
-| Semântica de preço ou especificação insuficiente | Recuperar documentos/resultados por identificadores oficiais | Vínculo exato, evidência e efeito na decisão do par |
-| Complemento PNCP suspenso após HTTP 429 | Retomar consultas pontuais quando necessárias à comprovação | Controle de taxa, resposta e vínculo oficial preservados |
+| 205 referências pendentes após a conferência oficial | Resolver ausências/ambiguidades, datas, situação e divergência cadastral; usar outra rota oficial quando necessário | Motivos sobrepostos por referência; ausência na rota não demonstra inexistência do resultado |
+| 262 observações do piloto sem controle PNCP inequívoco: 74 alvos e 188 referências | Buscar documentos/resultados no legado e em outras vias oficiais pelos identificadores preservados | Vínculo exato; não fabricar controle PNCP nem interpretar ausência de vínculo como ausência de documento |
+| Dois anexos em formatos não cobertos pela conferência ZIP/PDF | Conferir integridade e conteúdo do arquivo 7z e do RAR preservados | Resultado da conferência específica, ferramenta usada e hash do arquivo |
+| Semântica de preço ou especificação insuficiente | Conferir documentos e resultados já preservados e recuperar evidência complementar | Vínculo exato, evidência e efeito na decisão do par |
+| Anexos PNCP do piloto: recuperação concluída para os controles identificados | Reutilizar os 652 anexos; obter documentos adicionais conforme lacunas da revisão e dos 262 casos sem controle | Arquivo, origem, hash e vínculo às observações; consulta concluída não certifica equivalência |
 
 O Portal já tem coleta por downloads públicos sem chave. A API autenticada e a execução financeira continuam separadas. Empenho, liquidação e pagamento exigem estágio e vínculo comprovados; não são pré-requisitos para começar a comparação de preços homologados.
 
@@ -187,19 +233,21 @@ As instruções de retomada e importação de arquivos estão no [relatório de 
 
 ## 7. Entregáveis para concluir a etapa 2B
 
-Os nomes abaixo são **propostas de novos artefatos**. Não representam tabelas ou comandos já implementados.
+Os fluxos `analyze`, `enrich-pilot`, coleta documental e `review` já geram parte dos artefatos. Existem duas rejeições documentadas de controles, com método automatizado; as demais decisões e a avaliação independente permanecem pendentes.
 
-| Artefato proposto | Conteúdo mínimo |
+| Artefato | Situação e conteúdo |
 |---|---|
-| `comparability_manifest.json` | Entradas, código, parâmetros, regras, documentos e hashes |
-| `pilot_selection.parquet` / `.csv` | Alvos selecionados, ano, categoria e justificativa de inclusão |
-| `price_semantics_policy.md` | Relação entre fontes, conceitos de preço e alcance da evidência |
-| `price_semantics_checks.parquet` | Conferências de identidade, evento, data, unidade e valor |
-| `document_evidence.parquet` | Documentos e trechos vinculados a observações, atributos e revisões |
-| `review_decisions.parquet` / `.csv` | Histórico versionado das decisões de revisão |
-| `reviewed_comparison_pairs.parquet` | Decisões automáticas e revisadas, evidências e resultado final por par |
-| `comparability_coverage.parquet` / `.csv` | Todo o universo-alvo com aceitação, rejeição, pendência ou estado fora do piloto |
-| `matching_quality.md` e política de qualidade | Cobertura, casos avaliados, erros medidos, limites definidos e condição de saída |
+| `comparability_manifest.json` | Implementado: análise de origem, versão da política de revisão, histórico JSON, documentos, código e hashes das saídas; condição de saída ainda pendente |
+| `pilot_selection.parquet` / `.csv` | Entregue: 354 alvos, ano/classe/tipo de preço, justificativa, partição por compra e referências planejadas |
+| `price_semantics_policy.md` | Entregue como política conservadora; falta demonstrar documentalmente a relação entre eventos nos pares |
+| `price_semantics_checks.parquet` / `.csv` | Implementado e executado: identidades, resultado, item, cadastro, data, unidade, valor e conflitos; não aprova equivalência |
+| `document_inventory.parquet` / `.csv` | Entregue: 652 anexos de 563 contratações, com origem, hash e metadados; vínculo por controle oficial, sem certificar menção ao item no conteúdo |
+| `document_content_checks.parquet` / `.csv` | Entregue: 449 ZIPs com CRC válido, 201 PDFs com marcadores presentes e dois arquivos RAR/7z com conferência específica pendente; não certifica equivalência |
+| `document_evidence.parquet` | Proposto como tabela dedicada de trechos; as evidências das duas revisões já ficam no histórico e seus hashes no manifesto |
+| `review_decisions.parquet` / `.csv` | Entregue: duas rejeições de controles com método automatizado, identidade e evidências originais |
+| `reviewed_comparison_pairs.parquet` | Entregue: 740 pares com decisões automáticas, vínculo à revisão ativa e resultado final; nenhuma aceitação |
+| `comparability_coverage.parquet` / `.csv` | Entregue: todas as 7.210 observações-alvo, incluindo pendência, inelegibilidade, ausência de par e estado fora do piloto |
+| `matching_quality.json`, `matching_quality.md` e política de qualidade | Relatórios técnicos entregues; avaliação independente, erros medidos e limites de qualidade ainda pendentes |
 
 **Condição de saída da etapa 2B:** cada par aceito tem justificativa rastreável de equivalência e semântica de preço; os demais conservam motivo e estado; os três anos têm sua situação explicitada; instituições e duplicações foram verificadas; a avaliação do piloto e a política de qualidade estão registradas. Estratos sem evidência suficiente permanecem pendentes, sem aprovação generalizada por extrapolação.
 
@@ -237,14 +285,28 @@ Exibir cobertura, casos não avaliáveis e limitações do Portal, com acesso ao
 
 **Condição de conclusão do projeto:** tabelas finais e visualizações permitem analisar disparidades entre compras comparáveis, reproduzir cálculos, rastrear comparadores e reconhecer os casos sem evidência suficiente, dentro do recorte declarado.
 
-## 9. Primeiro ciclo de desenvolvimento recomendado
+## 9. Próximo ciclo de trabalho
 
-1. Verificar a análise de partida com o comando existente e registrar o manifesto da nova fase.
-2. Produzir o diagnóstico de cobertura e selecionar um piloto documentado com situação explícita dos três anos.
-3. Estabelecer e verificar a política de semântica dos preços, incluindo a estratégia de comparação para 2025.
-4. Implementar registro e incorporação das revisões, preservando decisões automáticas e histórico.
-5. Conferir documentos dos pares e enriquecer apenas as lacunas que impedem sua decisão.
+1. Retomar a análise ampliada e os snapshots de enriquecimento, documentos e revisões; conferir seus hashes com os verificadores somente de leitura, preservando os snapshots anteriores.
+2. Avaliar a composição dos 354 alvos e 740 pares, incluindo os 17 alvos sem par na partição e apresentações ainda sem exemplos suficientes. Expandir de forma justificada quando necessário.
+3. Resolver conflitos e ausências da obtenção dirigida, reutilizando o cache. Conferir a integridade dos anexos e localizar os documentos dentro dos ZIPs pelo índice gerado. Distinguir dados ausentes, rota sem resultado, falha de acesso e documento não localizado.
+4. Conferir produto, unidade, condições, identidade institucional e semântica nos documentos de ambos os lados. Incorporar decisões com autoria e método explícitos, preservando o histórico completo. Para novos pares ou referências homologadas próprias, gerar nova análise e manter a vinculação correta das revisões.
+5. Definir a política de qualidade, revisar os casos reservados para avaliação independente e resolver divergências. As duas rejeições automatizadas não substituem esse trabalho.
 6. Publicar pares revisados, cobertura, avaliação de erros e política de qualidade; conferir a condição de saída da etapa 2B.
 7. Avançar para benchmark e sinais somente nos subconjuntos que satisfizerem essa condição.
 
-**Primeira entrega esperada:** comparações defensáveis e rastreáveis, com cobertura e qualidade medidas. As tabelas exploratórias já entregues continuam disponíveis durante esse trabalho.
+**Próxima entrega esperada:** comparações documentalmente revisadas e rastreáveis, com cobertura e qualidade medidas. As tabelas exploratórias e a infraestrutura de incorporação já entregues continuam disponíveis durante esse trabalho.
+
+## 10. Incremento de implementação — 15/11/2026
+
+O [fluxo de incorporação de revisões](documentary_reviews.md) entregou a infraestrutura descrita na seção 5.4: comando offline `review`, histórico explícito de substituições, validação de identidades/snapshots, documentos com hash e decisões revisadas separadas da triagem automática. A análise de partida foi verificada sem alteração. A execução técnica com histórico vazio não representa revisão documental nem aprovação dos pares. Esse avanço está incorporado às prioridades, aos artefatos e ao próximo ciclo deste roteiro.
+
+Na entrega de 15/11, ainda faltavam diagnóstico e seleção ampliada, política de semântica comprovada, revisão documental efetiva, cobertura revisada e avaliação/política de qualidade. O diagnóstico, a seleção ampliada e a cobertura revisada foram entregues em 16/11; as pendências atuais estão nas seções 5 a 7. A etapa 2B permanece aberta; benchmarks e sinais continuam dependentes de sua condição de saída.
+
+## 11. Entrega de obtenção e validação — 16/11/2026
+
+O incremento foi implementado e executado sobre os snapshots preservados: diagnóstico integral, piloto dos três anos, recuperação de itens/resultados/cadastros oficiais, anexos por controle PNCP, conferência dos arquivos e cobertura documental versionada. A [evidência consolidada](evidence/data-validation-20261116.json) registra as execuções, os verificadores e seus denominadores.
+
+As consultas das 740 referências e das 563 contratações com controle identificado terminaram sem falhas na retomada final. Foram preservados 652 anexos, com 449 ZIPs conferidos por CRC, 201 PDFs com verificação parcial de marcadores e dois arquivos RAR/7z pendentes de conferência específica. As falhas transitórias anteriores permanecem nos manifestos históricos.
+
+**A etapa 2B ainda não está concluída.** Restam resolver as 205 referências com pendências estruturadas, obter evidência para as 262 observações sem controle inequívoco, revisar equivalência nos casos selecionados e realizar avaliação independente com política de qualidade definida. As duas rejeições automatizadas não constituem essa avaliação. A próxima entrega deve fechar essas condições nos subconjuntos documentados, mantendo os demais casos explicitamente insuficientes, antes de iniciar benchmarks ou sinais estatísticos.

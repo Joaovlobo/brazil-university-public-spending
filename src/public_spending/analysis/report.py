@@ -66,7 +66,8 @@ def write_quality(
         "CATMATs do piloto: "
         + (", ".join(summary["pilot_catmats"]) or "nenhum com cobertura suficiente"),
         "",
-        "Seleção: classes 7010/7025, descrição iniciada por computador/notebook/monitor, "
+        summary.get("pilot_selection_description")
+        or "Seleção: classes 7010/7025, descrição iniciada por computador/notebook/monitor, "
         "ordenadas por itens elegíveis com candidatos universitários, contagens de candidatos e CATMAT. "
         "Os demais itens permanecem no universo; fora do piloto não significa rejeitado.",
         "",
@@ -93,8 +94,13 @@ def write_quality(
         "",
         "## Regras e rastreabilidade",
         "",
-        "Pares incluem controles da própria instituição e de outros anos, sempre rejeitados. "
-        "O conjunto externo exige esfera F e identidade cadastral; nome de universidade é um indicador "
+        (
+            "O piloto estratificado usa o mesmo ano e referências externas; inclui controles de "
+            "unidade/apresentação quando disponíveis. "
+            if summary.get("pilot_strategy") == "stratified"
+            else "Pares incluem controles da própria instituição e de outros anos, sempre rejeitados. "
+        )
+        + "O conjunto externo exige esfera F e identidade cadastral; nome de universidade é um indicador "
         "sujeito a revisão. Hospitais/EBSERH ficam separados. Códigos PNCP não são usados como códigos cadastrais.",
         "",
         "CATMAT exato é candidatura. Tipos de preço distintos, descrições genéricas, campo marca ambíguo "

@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-16",
+  "scope": {
+    "uasg": "153045",
+    "cadastro_orgao": "26233",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "analysis": {
+    "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+    "target_items": 7194,
+    "target_observations": 7210,
+    "eligible_target_observations": 3246,
+    "diagnostic_strata": 4756,
+    "integrity": {
+      "status": "verified",
+      "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+      "inputs_verified": 16,
+      "outputs_verified": 23,
+      "unique_observation_ids": 290294,
+      "candidate_groups": 27696,
+      "counts": {
+        "target": 7210,
+        "grouped_observations": 278231,
+        "reference": 283084
+      },
+      "external_groups_exclude_target_institution": true,
+      "validated_benchmarks": 0
+    },
+    "pilot": {
+      "selected_target_observations": 354,
+      "pilot_by_year": {
+        "2023": 110,
+        "2024": 117,
+        "2025": 127
+      },
+      "pairs": 740,
+      "pair_decisions": {
+        "needs_review": 631,
+        "rejected": 109
+      }
+    },
+    "selection_integrity": {
+      "status": "verified",
+      "selected_targets": 354,
+      "distinct_classes": 175,
+      "distinct_catmats": 322,
+      "targets_by_partition": {
+        "evaluation": 48,
+        "development": 306
+      },
+      "purchases_including_references_by_partition": {
+        "evaluation": 91,
+        "development": 669
+      },
+      "purchase_overlap": 0
+    }
+  },
+  "official_enrichment": {
+    "directory": "data/enrichment/0a1c9550d1b7451a968f95d21f628e38",
+    "state": "complete",
+    "references_planned": 740,
+    "references_checked": 740,
+    "status_counts": {
+      "official_result_recovered": 535,
+      "needs_review": 205
+    },
+    "errors": [],
+    "responses_preserved": 1611,
+    "checks": {
+      "by_year_and_status": {
+        "2023:official_result_recovered": 75,
+        "2024:official_result_recovered": 204,
+        "2025:official_result_recovered": 256,
+        "2023:needs_review": 159,
+        "2025:needs_review": 16,
+        "2024:needs_review": 30
+      },
+      "issues": {
+        "item_missing_or_ambiguous": 192,
+        "result_missing_or_ambiguous": 188,
+        "official_unit_missing": 192,
+        "official_date_outside_stratum": 11,
+        "cancelled_or_inactive_result": 3,
+        "institution_code_conflict": 1
+      },
+      "institution_checks": {
+        "code_matches": 739,
+        "code_conflict": 1
+      },
+      "checks_with_official_result": 552,
+      "numeric_price_equal": 544,
+      "quantity_equal": 552
+    },
+    "integrity": {
+      "status": "verified",
+      "snapshot_state": "complete",
+      "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+      "outputs_verified": 4,
+      "documents_verified": 1611,
+      "counts": {
+        "references_checked": 740,
+        "references_planned": 740
+      },
+      "stage_2_exit_gate": "pending_documentary_review_and_quality_policy"
+    }
+  },
+  "document_acquisition": {
+    "directory": "data/documents/22181a9883134615828d6c680355315d",
+    "state": "partial",
+    "purchases_planned": 563,
+    "purchases_selected": 563,
+    "documents_preserved": 652,
+    "observations_queued": 1094,
+    "status_counts": {
+      "no_unambiguous_official_control": 262,
+      "documents_preserved": 832
+    },
+    "errors": [],
+    "integrity": {
+      "status": "verified",
+      "snapshot_state": "partial",
+      "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+      "outputs_verified": 5,
+      "documents_verified": 2430,
+      "counts": {
+        "documents_preserved": 652,
+        "observations_queued": 1094
+      },
+      "queue_covers_full_pilot": true,
+      "stage_2_exit_gate": "pending_documentary_review_and_quality_policy"
+    }
+  },
+  "document_content_checks": {
+    "directory": "data/document-validation/a73f9de815ed407fa88f0ae90597504c",
+    "state": "complete",
+    "documents_checked": 652,
+    "unique_blobs_checked": 652,
+    "format_counts": {
+      "zip": 449,
+      "pdf": 201,
+      "7z": 1,
+      "rar": 1
+    },
+    "format_check_counts": {
+      "zip_crc_verified": 449,
+      "pdf_markers_present": 201,
+      "manual_format_check_required": 2
+    },
+    "integrity": {
+      "status": "verified",
+      "snapshot_state": "complete",
+      "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+      "outputs_verified": 3,
+      "counts": {
+        "documents_checked": 652
+      },
+      "format_check_counts": {
+        "zip_crc_verified": 449,
+        "pdf_markers_present": 201,
+        "manual_format_check_required": 2
+      },
+      "statistical_analysis_ready": false
+    },
+    "documentary_equivalence": "not_evaluated"
+  },
+  "reviews": {
+    "directory": "data/comparability/fc5258671742407f8e5768df9ef10930",
+    "review_input": "data/reviews/structured-unit-controls-20261116.json",
+    "review_input_sha256": "da692a0f76604b7dfa3a88a05cd43b4d0a54c89923dd63253e205f31d396f99d",
+    "state": "complete",
+    "review_count": 2,
+    "reviewed_pairs": 2,
+    "coverage": {
+      "target_observations": 7210,
+      "status_counts": {
+        "outside_pilot": 2892,
+        "selected_without_pair": 17,
+        "ineligible": 3964,
+        "pending_documentary_review": 337
+      },
+      "by_year_and_status": {
+        "2023:outside_pilot": 640,
+        "2023:selected_without_pair": 4,
+        "unknown:ineligible": 3653,
+        "2023:pending_documentary_review": 106,
+        "2023:ineligible": 4,
+        "2024:outside_pilot": 631,
+        "2024:pending_documentary_review": 108,
+        "2024:selected_without_pair": 9,
+        "2024:ineligible": 3,
+        "2025:pending_documentary_review": 123,
+        "2025:outside_pilot": 1621,
+        "2025:selected_without_pair": 4,
+        "2025:ineligible": 16,
+        "2026:ineligible": 288
+      },
+      "active_review_decisions": {
+        "rejected": 2
+      },
+      "review_methods": {
+        "automated": 2
+      },
+      "false_acceptance_rate": null,
+      "false_rejection_rate": null,
+      "quality_policy": "pending",
+      "independent_evaluation": "pending",
+      "statistical_analysis_ready": false,
+      "limitation": "Cobertura não mede acurácia. Taxas exigem revisão independente e política de qualidade; amostra dirigida não estima erro populacional."
+    },
+    "stage_2_exit_gate": "pending_quality_evaluation_and_documentary_coverage",
+    "integrity": {
+      "status": "verified",
+      "snapshot_state": "complete",
+      "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+      "outputs_verified": 6,
+      "documents_verified": 3,
+      "counts": {
+        "pairs": 740,
+        "target_observations": 7210,
+        "reviewed_pairs": 2
+      },
+      "stage_2_exit_gate": "pending_quality_evaluation_and_documentary_coverage"
+    }
+  },
+  "software_checks": {
+    "pytest_passed": 97,
+    "pytest_live_skipped": 1,
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "statistical_analysis_ready": false,
+  "validated_benchmarks": 0,
+  "remaining_gates": [
+    "Resolver ambiguidades de itens/resultados, datas, cancelamentos e divergência cadastral.",
+    "Recuperar evidência para as observações sem controle PNCP inequívoco.",
+    "Conferir especificamente os arquivos RAR e 7z preservados.",
+    "Demonstrar produto, unidade, condições, identidade e semântica de preço dos pares aceitos.",
+    "Concluir avaliação independente e definir limites de qualidade antes das análises estatísticas."
+  ]
+}

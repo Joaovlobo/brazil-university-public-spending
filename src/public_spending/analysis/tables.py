@@ -29,7 +29,15 @@ DECIMALS = {
 }
 
 
-BOOLEANS = {"eligible", "baseline_university_candidate", "benchmark_validated"}
+BOOLEANS = {
+    "eligible",
+    "baseline_university_candidate",
+    "benchmark_validated",
+    "numerical_price_equal",
+    "quantity_equal",
+    "date_equal",
+    "unit_text_equal",
+}
 INTEGERS = {
     "observation_count",
     "distinct_items",

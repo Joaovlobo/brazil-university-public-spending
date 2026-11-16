@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from public_spending.clients.http import HttpClient
+from public_spending.clients.http import FetchError, HttpClient
 from public_spending.storage import Store
 
 BASE = "https://dadosabertos.compras.gov.br"
@@ -28,6 +28,7 @@ class Compras:
         snapshot: str = "default",
         refresh: bool = False,
         run_id: str = "",
+        offline: bool = False,
     ) -> None:
         self.http, self.store, self.snapshot, self.refresh = (
             http,
@@ -36,6 +37,7 @@ class Compras:
             refresh,
         )
         self.run_id = run_id
+        self.offline = offline
 
     def rows(
         self, resource: str, params: dict[str, Any], sample: bool = False
@@ -55,6 +57,8 @@ class Compras:
                 if self.refresh
                 else self.store.reuse(query, page, url, request_params)
             )
+            if saved is None and self.offline:
+                raise FetchError(f"Resposta não disponível no cache offline: {resource}")
             value, path = saved or self.store.save(
                 query, page, url, request_params, self.http.get(url, request_params)
             )

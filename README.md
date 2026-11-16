@@ -121,3 +121,11 @@ PNCP retornou HTTP 429 na execução ampliada; `PNCP_ENABLED=false` suspende nov
 Após normalizar, `target_price_observations.parquet` reúne itens, resultados e observações da UFC por identificadores oficiais, sem substituir preço ausente por estimativa. O relatório `*-readiness.json` mede preços disponíveis e candidatos de outras instituições/universidades por CATMAT/ano. Classes, grupos de catálogo e dados originais permitem restringir categorias posteriormente. Referências são normalizadas em lotes com deduplicação temporária SQLite para limitar memória; Parquet é gravado em lotes de mil registros.
 
 A análise de anomalias ainda exige validar equivalência de descrição, unidade/capacidade, quantidade e época. Os arquivos não atribuem um preço padrão nem uma irregularidade automaticamente.
+
+## Revisões documentais versionadas
+
+O comando offline `review` incorpora um histórico JSON de decisões sobre pares existentes e gera um novo snapshot de comparabilidade, preservando a análise original, documentos com hash e decisões automáticas. Consulte o [formato, validações e limites](docs/documentary_reviews.md). A condição de saída documental da etapa 2B permanece pendente.
+
+## Obtenção dirigida e validação dos dados
+
+O piloto ampliado usa `analyze --pilot-strategy stratified` para selecionar alvos dos três anos, com diagnóstico integral e partições por compra. `enrich-pilot --analysis-directory ...` recupera resultados oficiais e cadastros dos comparadores, preservando conflitos e respostas em novos snapshots. O coletor `scripts/collect_pilot_documents.py` preserva anexos PNCP por controle oficial; os fluxos permitem reprodução offline. `scripts/check_document_archives.py` confere CRC dos ZIPs, indexa seus arquivos internos e verifica parcialmente os marcadores dos PDFs. `review` também produz cobertura documental de todo o universo-alvo. Consulte [procedimentos, resultados e limites](docs/data_validation.md) e a [política de semântica](docs/price_semantics_policy.md). A equivalência documental e a avaliação independente continuam sendo requisitos para iniciar as análises estatísticas.

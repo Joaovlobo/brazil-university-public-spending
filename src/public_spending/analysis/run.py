@@ -17,6 +17,7 @@ from public_spending.analysis.matching import (
     pilot_codes,
     targets,
 )
+from public_spending.analysis.preparation import diagnose, select_pilot
 from public_spending.analysis.rules import (
     VERSION,
     attributes,
@@ -89,10 +90,21 @@ def source_inventory() -> dict[str, Any]:
 
 
 def analyze(
-    source: Path, run_id: str, output: Path, pilot_limit: int = 5
+    source: Path,
+    run_id: str,
+    output: Path,
+    pilot_limit: int = 5,
+    *,
+    pilot_strategy: str = "informatics",
+    pilot_per_stratum: int = 1,
+    references_per_target: int = 2,
 ) -> dict[str, Any]:
     if pilot_limit < 1:
         raise ValueError("pilot_limit deve ser positivo")
+    if pilot_strategy not in {"informatics", "stratified"}:
+        raise ValueError("Estratégia de piloto inválida")
+    if pilot_per_stratum < 1 or references_per_target < 1:
+        raise ValueError("Limites do piloto devem ser positivos")
     if not run_id or Path(run_id).name != run_id or run_id in (".", ".."):
         raise ValueError("ID de extração inválido")
     source, output = source.resolve(), output.resolve()
@@ -139,16 +151,34 @@ def analyze(
             "uasg": uasg,
             "cadastro_orgao": orgao,
             "pilot_limit": pilot_limit,
+            "pilot_strategy": pilot_strategy,
+            "pilot_per_stratum": pilot_per_stratum,
+            "references_per_target": references_per_target,
             "time_design": "retrospective_same_calendar_year",
             "price_types": "separate; mixed pairs need methodological review",
             "automatic_acceptance": False,
-            "pilot_selection": "classes 7010/7025 and equipment prefix; rank distinct priced items with university candidates, then candidate count, then CATMAT",
+            "pilot_selection": (
+                "directed year/class/price_type; distinct purchases first; partition by purchase hash; no price ranking"
+                if pilot_strategy == "stratified"
+                else "classes 7010/7025 and equipment prefix; rank distinct priced items with university candidates, then candidate count, then CATMAT"
+            ),
         },
     }
     manifest_path = dest / "analysis_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     try:
-        summary = build(directory, dest, start, end, uasg, orgao, pilot_limit)
+        summary = build(
+            directory,
+            dest,
+            start,
+            end,
+            uasg,
+            orgao,
+            pilot_limit,
+            pilot_strategy,
+            pilot_per_stratum,
+            references_per_target,
+        )
         if any(digest(source / name) != value for name, value in hashes.items()):
             raise ValueError("A entrada mudou durante a análise; execução invalidada")
         if source_inventory()["code_sha256"] != manifest["code"]["code_sha256"]:
@@ -180,6 +210,9 @@ def build(
     uasg: str,
     orgao: str,
     pilot_limit: int,
+    pilot_strategy: str = "informatics",
+    pilot_per_stratum: int = 1,
+    references_per_target: int = 2,
 ) -> dict[str, Any]:
     catalog = catalog_index(directory)
     rows = [enrich_catalog(r, catalog) for r in targets(directory)]
@@ -188,6 +221,18 @@ def build(
     ]
     eligible_ids = {r["observation_id"] for r in eligible_rows if r["eligible"]}
     codes = pilot_codes(rows, eligible_ids, pilot_limit)
+    mart_summary = build_mart(directory, dest, rows, start, end, uasg, orgao)
+    diagnostic = diagnose(dest)
+    planned_pairs: list[tuple[str, str]] = []
+    selected_target_ids: set[str] | None = None
+    selected_reference_ids: set[str] = set()
+    if pilot_strategy == "stratified":
+        selection, planned_pairs = select_pilot(
+            dest, pilot_per_stratum, references_per_target
+        )
+        selected_target_ids = {r["target_observation_id"] for r in selection}
+        selected_reference_ids = {r for _, r in planned_pairs}
+        codes = sorted({r["catmat"] for r in selection})
     write_rows(dest / "eligibility.parquet", eligible_rows, ELIGIBILITY_FIELDS)
     selected_refs = []
     external_counts: Counter[tuple[str, str, str]] = Counter()
@@ -217,7 +262,11 @@ def build(
                 external_counts[
                     (ref["catmat"], ref["purchase_date"][:4], checked["scope"])
                 ] += 1
-            if ref["catmat"] in codes:
+            if (
+                ref["observation_id"] in selected_reference_ids
+                if selected_target_ids is not None
+                else ref["catmat"] in codes
+            ):
                 selected_refs.append(ref)
             yield checked
 
@@ -228,16 +277,30 @@ def build(
     )
     refs = deduplicate_references(selected_refs)
     pilot = [
-        r for r in rows if r["catmat"] in codes and r["observation_id"] in eligible_ids
+        r
+        for r in rows
+        if (
+            r["observation_id"] in selected_target_ids
+            if selected_target_ids is not None
+            else r["catmat"] in codes and r["observation_id"] in eligible_ids
+        )
     ]
     ref_index: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ref in refs:
         ref_index[ref["catmat"]].append(ref)
-    pairs = [
-        pair_record(t, r, start, end, uasg, orgao)
-        for t in pilot
-        for r in ref_index[t["catmat"]]
-    ]
+    if selected_target_ids is None:
+        pairs = [
+            pair_record(t, r, start, end, uasg, orgao)
+            for t in pilot
+            for r in ref_index[t["catmat"]]
+        ]
+    else:
+        target_index = {t["observation_id"]: t for t in pilot}
+        reference_index = {r["observation_id"]: r for r in refs}
+        pairs = [
+            pair_record(target_index[t], reference_index[r], start, end, uasg, orgao)
+            for t, r in planned_pairs
+        ]
     write_rows(dest / "comparison_pairs.parquet", pairs, PAIR_FIELDS)
     normalized = []
     conversions = []
@@ -263,15 +326,38 @@ def build(
                 )
     write_rows(dest / "normalized_attributes.parquet", normalized, ATTRIBUTE_FIELDS)
     write_rows(dest / "unit_conversions.parquet", conversions, CONVERSION_FIELDS)
-    summary = coverage(dest, rows, eligible_rows, pairs, codes, external_counts)
+    summary = coverage(
+        dest,
+        rows,
+        eligible_rows,
+        pairs,
+        codes,
+        external_counts,
+        {r["item_id"] for r in pilot} if selected_target_ids is not None else None,
+    )
     summary.update(
+        pilot_strategy=pilot_strategy,
+        pilot_selection_description=(
+            "Seleção dirigida por ano/classe/tipo de preço, priorizando candidatos universitários "
+            "e compras distintas, sem usar diferenças de preço. Partições por hash da compra "
+            "separam desenvolvimento e avaliação em ambos os papéis; referências incluem "
+            "controles de unidade/apresentação incompatível quando disponíveis. "
+            "pilot_selection.csv registra alvos, partições e ausência de candidatos na partição."
+            if pilot_strategy == "stratified"
+            else None
+        ),
+        selected_target_observations=len(pilot),
+        pilot_by_year=dict(
+            Counter((r.get("result_date") or "unknown")[:4] for r in pilot)
+        ),
+        coverage_diagnostic=diagnostic,
         reference_eligibility=dict(reference_counts),
         reference_exclusion_reasons=dict(reference_reasons),
         pilot_reference_rows=len(selected_refs),
         pilot_reference_observations=len(refs),
         pilot_conflicting_duplicates=sum(r["duplicate_conflict"] for r in refs),
     )
-    summary["mart"] = build_mart(directory, dest, rows, start, end, uasg, orgao)
+    summary["mart"] = mart_summary
     from public_spending.analysis.report import write_quality
 
     write_quality(dest, summary, pairs)
@@ -288,6 +374,7 @@ def coverage(
     pairs: list[dict[str, Any]],
     codes: list[str],
     external_counts: Counter,
+    pilot_item_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     by_item: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_target: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -313,7 +400,11 @@ def coverage(
         item_pairs = by_target[item_id]
         status = "ineligible"
         if eligible:
-            if observations[0]["catmat"] not in codes:
+            if (
+                item_id not in pilot_item_ids
+                if pilot_item_ids is not None
+                else observations[0]["catmat"] not in codes
+            ):
                 status = "outside_pilot"
             elif any(p["decision"] == "accepted" for p in item_pairs):
                 status = "accepted"
