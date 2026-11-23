@@ -5,13 +5,23 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from public_spending.analysis.consolidation import verify_consolidation
+from public_spending.analysis.exploration import verify_exploration
+from public_spending.analysis.legacy import checked_inputs, proposed_identity
 from public_spending.analysis.reviews import validate_reviews
-from public_spending.analysis.snapshots import verified_analysis
+from public_spending.analysis.snapshots import verified_analysis, verified_artifact
+from public_spending.analysis.stage2 import verify_stage2
 from public_spending.analysis.tables import digest
 from public_spending.pipeline.prepare import records
 
 
 def verify(directory: Path) -> dict:
+    if (directory / "exploration_manifest.json").is_file():
+        return verify_exploration(directory)
+    if (directory / "consolidation_manifest.json").is_file():
+        return verify_consolidation(directory)
+    if (directory / "stage2_manifest.json").is_file():
+        return verify_stage2(directory)
     manifests = [
         directory / name
         for name in (
@@ -19,6 +29,7 @@ def verify(directory: Path) -> dict:
             "enrichment_manifest.json",
             "document_manifest.json",
             "document_content_manifest.json",
+            "legacy_manifest.json",
         )
         if (directory / name).is_file()
     ]
@@ -29,6 +40,8 @@ def verify(directory: Path) -> dict:
     manifest = json.loads(manifests[0].read_text())
     if manifest["state"] not in {"complete", "partial"}:
         raise ValueError("Snapshot incompleto ou falho")
+    if manifests[0].name == "legacy_manifest.json":
+        return verify_legacy(directory, manifest)
     if manifests[0].name == "document_manifest.json":
         return verify_documents(directory, manifest)
     if manifests[0].name == "document_content_manifest.json":
@@ -251,6 +264,105 @@ def verify_document_content(directory: Path, manifest: dict) -> dict:
         "counts": {"documents_checked": len(rows)},
         "format_check_counts": manifest["format_check_counts"],
         "statistical_analysis_ready": False,
+    }
+
+
+def verify_legacy(directory: Path, manifest: dict) -> dict:
+    analysis = Path(manifest["analysis_directory"])
+    enrichment = Path(manifest["enrichment_directory"])
+    documents = Path(manifest["documents_directory"])
+    base = checked_inputs(analysis, enrichment, documents)
+    verify(documents)
+    verified_artifact(directory, "legacy_manifest.json")
+    if base["analysis_run_id"] != manifest["analysis_run_id"]:
+        raise ValueError("Identidade da análise de legado divergente")
+    for path, checksum in manifest["inputs_sha256"].items():
+        if digest(Path(path)) != checksum:
+            raise ValueError("Entrada do legado alterada")
+    if digest(directory / "api_contract.json") != manifest["contract_sha256"]:
+        raise ValueError("Contrato de API preservado divergente")
+    checks = list(records(directory / "legacy_checks.parquet"))
+    coverage = list(records(directory / "legacy_coverage.parquet"))
+    queue = list(records(documents / "document_acquisition_queue.parquet"))
+    expected = {(r["role"], r["observation_id"]) for r in queue}
+    actual = {(r["role"], r["observation_id"]) for r in coverage}
+    checked_ids = {(r["role"], r["observation_id"]) for r in checks}
+    if (
+        actual != expected
+        or len(coverage) != len(expected)
+        or len(checks) != len(checked_ids)
+        or not checked_ids <= actual
+    ):
+        raise ValueError("Universo do legado divergente do piloto")
+    if (
+        len(checks) != manifest["observations_checked"]
+        or len(coverage) != manifest["pilot_observations"]
+    ):
+        raise ValueError("Denominadores do legado divergentes")
+    if (
+        dict(Counter(r["recovery_status"] for r in checks))
+        != manifest["recovery_counts"]
+    ):
+        raise ValueError("Estados de recuperação divergentes")
+    originals = {
+        r["observation_id"]: r
+        for r in records(analysis / "price_observations.parquet")
+        if (r["role"], r["observation_id"]) in checked_ids
+    }
+    for row in checks:
+        original = originals[row["observation_id"]]
+        for field, key in (
+            ("purchase_id", "purchase_id"),
+            ("item_id", "item_id"),
+            ("supplier_id", "supplier_id"),
+            ("catmat", "catmat"),
+            ("original_price_type", "price_type"),
+            ("original_price", "price_original"),
+            ("original_quantity", "quantity"),
+            ("original_unit", "unit_original"),
+        ):
+            if str(row[field]) != str(original[key]):
+                raise ValueError(
+                    "Identidade, preço, quantidade, unidade ou tipo original alterado no legado"
+                )
+        if "official_purchase_id" in row:
+            official = row["official_purchase_id"]
+            if official != original["purchase_id"]:
+                proof = json.loads(row["purchase_identity_evidence"])
+                candidate, expected_proof = proposed_identity(original, proof)
+                if candidate != official or expected_proof != proof:
+                    raise ValueError("Representação alternativa sem prova de origem")
+                if row["purchase_identity_rule"] == "confirmed_source_alias":
+                    returned = [
+                        json.loads(row[k]) for k in ("legacy_item", "legacy_award")
+                    ]
+                    if not any(
+                        r.get("id_compra") == official
+                        and r.get("id_compra_item") == original["item_id"]
+                        for r in returned
+                    ):
+                        raise ValueError(
+                            "Representação alternativa sem confirmação oficial"
+                        )
+                elif row["purchase_identity_rule"] != "unconfirmed_source_alias":
+                    raise ValueError("Regra de identidade alternativa inválida")
+            elif row["purchase_identity_rule"] != "original_identifier":
+                raise ValueError("Regra de identidade original inválida")
+        if row["price_semantics_decision"] != "pending_documentary_review":
+            raise ValueError("Legado não pode promover semântica sem revisão")
+    if manifest["statistical_analysis_ready"]:
+        raise ValueError("Recuperação do legado não encerra a validação documental")
+    return {
+        "status": "verified",
+        "snapshot_state": manifest["state"],
+        "analysis_run_id": base["analysis_run_id"],
+        "outputs_verified": len(manifest["outputs_sha256"]),
+        "documents_verified": len(manifest["documents_sha256"]),
+        "counts": {
+            "observations_checked": len(checks),
+            "pilot_observations": len(coverage),
+        },
+        "stage_2_exit_gate": manifest["stage_2_exit_gate"],
     }
 
 

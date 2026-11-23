@@ -5,7 +5,10 @@ import json
 import logging
 from pathlib import Path
 
+from public_spending.analysis.consolidation import consolidate
 from public_spending.analysis.enrichment import enrich_pilot
+from public_spending.analysis.exploration import explore
+from public_spending.analysis.legacy import recover_legacy
 from public_spending.analysis.reviews import incorporate
 from public_spending.analysis.run import analyze
 from public_spending.clients.compras import Compras
@@ -32,6 +35,9 @@ def main() -> None:
             "portal",
             "review",
             "enrich-pilot",
+            "enrich-legacy",
+            "consolidate",
+            "explore",
         ],
     )
     parser.add_argument(
@@ -42,7 +48,20 @@ def main() -> None:
     parser.add_argument("--run-id", help="Normalizar/reportar uma execução específica")
     parser.add_argument("--analysis-output", type=Path, default=Path("data/analysis"))
     parser.add_argument("--analysis-directory", type=Path)
+    parser.add_argument("--stage2-directory", type=Path)
+    parser.add_argument("--consolidated-directory", type=Path)
+    parser.add_argument(
+        "--exploration-output", type=Path, default=Path("data/exploration")
+    )
+    parser.add_argument("--exploration-categories", type=int, default=6)
+    parser.add_argument(
+        "--consolidation-output", type=Path, default=Path("data/consolidated")
+    )
     parser.add_argument("--reviews", type=Path)
+    parser.add_argument("--enrichment-directory", type=Path)
+    parser.add_argument("--documents-directory", type=Path)
+    parser.add_argument("--legacy-output", type=Path, default=Path("data/legacy"))
+    parser.add_argument("--legacy-limit", type=int, default=0)
     parser.add_argument(
         "--enrichment-output", type=Path, default=Path("data/enrichment")
     )
@@ -59,7 +78,7 @@ def main() -> None:
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="Usar somente dados preservados no cache de portal ou enrich-pilot",
+        help="Usar somente cache de portal, enrich-pilot ou enrich-legacy",
     )
     parser.add_argument(
         "--pilot-limit", type=int, default=5, help="Máximo de CATMATs no piloto"
@@ -76,9 +95,46 @@ def main() -> None:
         help="Coletar todas as fontes ou somente compras/itens/resultados UFC",
     )
     args = parser.parse_args()
-    if args.offline and args.command not in {"portal", "enrich-pilot"}:
-        parser.error("--offline é uma opção de portal ou enrich-pilot")
+    if args.offline and args.command not in {
+        "portal",
+        "enrich-pilot",
+        "enrich-legacy",
+        "consolidate",
+        "explore",
+    }:
+        parser.error(
+            "--offline é uma opção de portal, enrich-pilot, enrich-legacy, consolidate ou explore"
+        )
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "explore":
+        if not args.consolidated_directory or args.refresh:
+            parser.error("explore exige --consolidated-directory, sem --refresh")
+        try:
+            result = explore(
+                args.consolidated_directory,
+                args.exploration_output,
+                enrichment=args.enrichment_directory,
+                category_limit=args.exploration_categories,
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
+    if args.command == "consolidate":
+        if not args.analysis_directory or not args.stage2_directory or args.refresh:
+            parser.error(
+                "consolidate exige --analysis-directory e --stage2-directory, sem --refresh"
+            )
+        try:
+            result = consolidate(
+                args.analysis_directory,
+                args.stage2_directory,
+                args.consolidation_output,
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if args.command == "review":
         if not args.analysis_directory or not args.reviews or args.refresh:
             parser.error("review exige --analysis-directory e --reviews, sem --refresh")
@@ -91,6 +147,34 @@ def main() -> None:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
     config = Config.from_env()
+    if args.command == "enrich-legacy":
+        if (
+            not all(
+                (
+                    args.analysis_directory,
+                    args.enrichment_directory,
+                    args.documents_directory,
+                )
+            )
+            or args.refresh
+        ):
+            parser.error(
+                "enrich-legacy exige --analysis-directory, --enrichment-directory e --documents-directory, sem --refresh"
+            )
+        try:
+            result = recover_legacy(
+                args.analysis_directory,
+                args.enrichment_directory,
+                args.documents_directory,
+                args.legacy_output,
+                config,
+                limit=args.legacy_limit,
+                offline=args.offline,
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if args.command == "enrich-pilot":
         if not args.analysis_directory or args.refresh:
             parser.error("enrich-pilot exige --analysis-directory, sem --refresh")

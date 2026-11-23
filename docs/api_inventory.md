@@ -271,3 +271,13 @@ A extração comparativa usa `tipo=codigoItemCatalogo`, **CATMAT exato**, `esfer
 Metadados CATMAT/PDM/classe já disponíveis nos itens não exigem catálogo redundante; enriquecimento de catálogo prioriza códigos sem PDM. Consultas exploratórias por PDM, quando presentes no histórico bruto de execuções interrompidas, não significam que esses produtos foram adquiridos pela UFC.
 
 Query_status registra a conclusão e confronta a quantidade recebida com `totalRegistros`. Uma resposta com divergência deixa a consulta incompleta, preserva o bruto e registra erro. A etapa `target` conclui compras/itens/resultados; a etapa completa acrescenta catálogo e referências dos materiais com aquisição identificada e dos materiais legados. O recorte por ano de publicação, com exceções explícitas para datas desconhecidas em avisos diretos, está descrito em `analysis_scope.md`.
+
+## Complemento de itens de pregões legados — 16/11/2026
+
+Foi incorporada a operação `GET /modulo-legado/4.1_consultarItensPregoes_Id`, existente no contrato oficial preservado e validada com respostas reais. Parâmetros: `id_compra` obrigatório; `id_compra_item` e `dt_alteracao` opcionais. O fluxo dirigido usa compra e item exatos e exige resposta `_Id` completa, sem acrescentar paginação não documentada.
+
+O DTO `TbVwItensPregaoDTO` preserva `id_compra`, `id_compra_item`, `situacao_item`, `descricao_item`, `descricao_detalhada_item`, `quantidade_item`, `unidade_fornecimento`, `valor_estimado_item`, `menor_lance`, `valor_negociado`, `valor_homologado_item`, `fornecedor_vencedor`, `dt_adjudic`, `dt_hom`, `dt_encerramento` e `dt_alteracao`, entre outros campos. Quantidades e valores são textuais no contrato; o nome `valor_homologado_item` não demonstra sozinho se o valor é unitário. `fornecedor_vencedor` pode vir ausente e não deve ser completado por nome de empresa.
+
+O complemento combina essa operação com os itens de licitação e de compra direta já inventariados. A modalidade vem do campo oficial da pesquisa. Os IDs numéricos da pesquisa podem perder zeros iniciais; uma representação textual alternativa é proposta apenas com evidência de `idCompraItem`, número de item e UASG, e só é confirmada quando a API devolve compra/item exatos. O identificador de partida permanece preservado.
+
+Foram recuperados 254 itens e 217 registros de itens de pregão em 266 observações, sem promover valores estimados ou conceitos de preço. Fonte, código, contrato, valores originais, bloqueios e reprodução offline estão registrados em [legacy_evidence.md](legacy_evidence.md) e na [evidência da execução](evidence/legacy-recovery-20261116.json).

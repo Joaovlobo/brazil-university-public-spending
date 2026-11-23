@@ -1,12 +1,44 @@
-# Public Spending Intelligence — aquisição e comparabilidade
+# Public Spending Intelligence — aquisição e exploração de preços
 
-Pipeline Python para compras da UFC de **2023, 2024 e 2025**, voltada à preparação de comparações de preços entre itens equivalentes e outras universidades. [Objetivo e recorte](docs/analysis_scope.md). Escopo: coleta, qualidade, elegibilidade e piloto de comparabilidade; sem dashboard ou classificação de irregularidades. UASG 153045 e órgão cadastral 26233 confirmados em 09/11/2026 na API oficial. [Inventário técnico](docs/api_inventory.md) contém parâmetros, campos, paginação e limitações.
+Pipeline Python para compras da UFC de **2023, 2024 e 2025**, voltada à preparação de comparações de preços entre itens equivalentes e outras universidades. [Objetivo e recorte](docs/analysis_scope.md). Escopo atual: coleta, consolidação, exploração e visualizações reproduzíveis; o painel interativo permanece como próxima etapa. UASG 153045 e órgão cadastral 26233 confirmados em 09/11/2026 na API oficial. [Inventário técnico](docs/api_inventory.md) contém parâmetros, campos, paginação e limitações.
 
-## Próxima etapa
+## Exploração e primeiras visualizações concluídas
+
+O **[relatório inicial das análises de disparidades](docs/price_disparities.md)** reúne os resultados mencionados: compara 1.064 alvos com outras universidades e 337 pares de anos da UFC, mostrando percentuais frente à média/mediana e alertas de unidade/modelo. O relatório, as evidências e as figuras são consultáveis diretamente no GitHub; os snapshots completos permanecem locais em `data/`. Rankings numéricos são exploratórios e não demonstram superfaturamento.
+
+`explore` produz **seis figuras em PNG/SVG, relatório HTML offline e nove tabelas em CSV/Parquet**. A exploração aproveitou 481 observações homologadas dos resultados oficiais já recuperados, sem alterar os preços da pesquisa. Há 166 alvos com candidatos universitários de mesma descrição normalizada, ano, unidade e conceito de preço; a seleção visual inicial detalha seis grupos. Consulte o [relatório e as figuras](docs/exploration.md) e o [roteiro atualizado](docs/next_steps.md).
+
+```sh
+uv run public-spending explore \
+  --consolidated-directory data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \
+  --enrichment-directory data/enrichment/0a1c9550d1b7451a968f95d21f628e38
+
+uv run python scripts/verify_validation.py \
+  data/exploration/56a8ad04027344068de36773c6c1537e
+```
+
+O relatório está em `data/exploration/56a8ad04027344068de36773c6c1537e/report.html`; abre diretamente no navegador, sem servidor ou rede. A seleção considera cobertura e compras, preserva os valores altos e baixos e mostra o tamanho das amostras. Os resultados continuam exploratórios, sem benchmark validado ou atribuição de irregularidade.
+
+## Consolidação concluída
+
+O comando offline `consolidate` entrega a base limpa para a disciplina: **3.246 observações da UFC (91,26% das 3.557 com preço) e 274.985 referências externas**, com cobertura das 7.210 observações-alvo. Pendências documentais pontuais ficam registradas; 48 alvos são conservados apenas na exploração descritiva, sem bloquear os demais. Preços homologados e praticados permanecem separados. Consulte o [resultado e dicionário da consolidação](docs/data_consolidation.md) e o [roteiro atual](docs/next_steps.md).
+
+```sh
+uv run public-spending consolidate \
+  --analysis-directory data/analysis/9ebe8c97ed2a43029f05a6296c313b13 \
+  --stage2-directory data/stage2/4f0842ef235b481db7cdada4ae171862
+
+uv run python scripts/verify_validation.py \
+  data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451
+```
+
+Cada execução escreve um snapshot em `data/consolidated/<ID>/`, com CSV, Parquet, política, resumos, exclusões e hashes. A exploração e as visualizações podem prosseguir; os grupos continuam candidatos estruturados, sem certificação documental de equivalência nem benchmark validado.
+
+## Aquisição e preparação anteriores
 
 A ampliação de unidades e as tabelas completas para exploração foram entregues: veja o [encerramento da aquisição e suas ressalvas](docs/acquisition_completion.md) e o [dicionário e exemplos de consulta](docs/price_tables.md). `analyze` agora gera observações, grupos exploratórios, cobertura por alvo e lacunas em CSV e Parquet, além do piloto. Downloads públicos do Portal podem ser incorporados com `portal`, sem chave de API.
 
-O [guia de próximos passos](docs/next_steps.md) define o fluxo de elegibilidade, comparação de produtos/unidades, referência estatística, sinais de anomalia, revisão documental e dashboard. A preparação e a triagem do piloto já podem ser executadas sobre o snapshot auditado. [Resultado e limitações do piloto](docs/matching_2023_2025.md). A próxima etapa é revisar os documentos dos pares e definir a política de qualidade antes de aprovar comparações.
+O [guia de próximos passos](docs/next_steps.md) orienta agora a exploração e as visualizações. A preparação e a triagem do piloto continuam reproduzíveis sobre o snapshot auditado. [Resultado e limitações do piloto](docs/matching_2023_2025.md). A revisão documental dupla pertence à política anterior de certificação; não é requisito geral da exploração acadêmica.
 
 ```sh
 # Offline: lê o snapshot existente e escreve em data/analysis/<ID próprio>/.
@@ -32,7 +64,7 @@ set +a
 uv run public-spending check
 ```
 
-Python >=3.12, ambiente `.venv` criado por uv; `uv.lock` fixa as versões. Dependências de execução: httpx (HTTP) e PyArrow (Parquet). SQLite é da biblioteca padrão. Não requer banco servidor, pandas ou DuckDB. O `.env` não é carregado automaticamente: exporte-o no shell conforme acima.
+Python >=3.12, ambiente `.venv` criado por uv; `uv.lock` fixa as versões. Dependências de execução: httpx (HTTP), PyArrow (Parquet), pypdf (texto documental) e Matplotlib (figuras PNG/SVG). SQLite é da biblioteca padrão. Não requer banco servidor, pandas ou DuckDB. O `.env` não é carregado automaticamente: exporte-o no shell conforme acima. A consolidação e a exploração são offline e não exigem credenciais.
 
 Variáveis: `UASG_CODE`, `ORGAO_CODE`, `START_DATE`, `END_DATE` (padrão 2025-12-31), `CATEGORY_KEYWORDS`, `OUTPUT_DIR`, `REQUEST_TIMEOUT`, `MAX_RETRIES`, `RATE_LIMIT_PER_MINUTE`, `PAGE_SIZE`, `MODALITIES`, `PORTAL_TRANSPARENCIA_API_KEY`, `PNCP_ENABLED`. Valores padrão e validações estão em `src/public_spending/config.py`. `.env` e `.env.example` são arquivos locais ignorados pelo Git. Intervalos inclusivos; datas ISO. Categorias apenas sinalizam `category_match`, nunca descartam dados. CATMAT/PDM e unidade permanecem disponíveis para seleção posterior; palavras-chave não estabelecem equivalência.
 
@@ -124,8 +156,12 @@ A análise de anomalias ainda exige validar equivalência de descrição, unidad
 
 ## Revisões documentais versionadas
 
-O comando offline `review` incorpora um histórico JSON de decisões sobre pares existentes e gera um novo snapshot de comparabilidade, preservando a análise original, documentos com hash e decisões automáticas. Consulte o [formato, validações e limites](docs/documentary_reviews.md). A condição de saída documental da etapa 2B permanece pendente.
+O comando offline `review` incorpora um histórico JSON de decisões sobre pares existentes e gera um novo snapshot de comparabilidade, preservando a análise original, documentos com hash e decisões automáticas. Consulte o [formato, validações e limites](docs/documentary_reviews.md). A certificação documental da política anterior permanece pendente; a consolidação acadêmica usa esses resultados como indicadores e exclusões locais.
 
 ## Obtenção dirigida e validação dos dados
 
-O piloto ampliado usa `analyze --pilot-strategy stratified` para selecionar alvos dos três anos, com diagnóstico integral e partições por compra. `enrich-pilot --analysis-directory ...` recupera resultados oficiais e cadastros dos comparadores, preservando conflitos e respostas em novos snapshots. O coletor `scripts/collect_pilot_documents.py` preserva anexos PNCP por controle oficial; os fluxos permitem reprodução offline. `scripts/check_document_archives.py` confere CRC dos ZIPs, indexa seus arquivos internos e verifica parcialmente os marcadores dos PDFs. `review` também produz cobertura documental de todo o universo-alvo. Consulte [procedimentos, resultados e limites](docs/data_validation.md) e a [política de semântica](docs/price_semantics_policy.md). A equivalência documental e a avaliação independente continuam sendo requisitos para iniciar as análises estatísticas.
+O piloto ampliado usa `analyze --pilot-strategy stratified` para selecionar alvos dos três anos, com diagnóstico integral e partições por compra. `enrich-pilot --analysis-directory ...` recupera resultados oficiais e cadastros dos comparadores, preservando conflitos e respostas em novos snapshots. O coletor `scripts/collect_pilot_documents.py` preserva anexos PNCP por controle oficial; os fluxos permitem reprodução offline. `scripts/check_document_archives.py` confere CRC dos ZIPs, indexa seus arquivos internos e verifica parcialmente os marcadores dos PDFs. `review` também produz cobertura documental de todo o universo-alvo. Consulte [procedimentos, resultados e limites](docs/data_validation.md) e a [política de semântica](docs/price_semantics_policy.md). No escopo acadêmico atual, a análise exploratória usa `consolidate`, mantendo explícitas as limitações de equivalência.
+
+O comando `enrich-legacy` complementa os itens/resultados ausentes nas rotas modernas e os alvos selecionados sem controle PNCP. Recupera evidência de itens e pregões, trata representações de ID com zero inicial mediante confirmação oficial e preserva preço, unidade, quantidade e tipo originais. Consulte [execução, resultados e bloqueios do legado](docs/legacy_evidence.md). A coincidência numérica de valores não aprova equivalência nem demonstra sozinha semântica unitária.
+
+A [avaliação independente automatizada de 16/11](docs/stage2_validation.md) foi executada sobre 68 pares reservados e seis casos dirigidos adicionais. `scripts/finalize_stage2.py` preserva os 740 pares e todos os 7.210 alvos; nenhum par foi certificado segundo aquela política. Em 22/11, o usuário priorizou o escopo da disciplina: a [consolidação acadêmica](docs/data_consolidation.md) foi concluída, preservando esses pareceres e retirando os casos problemáticos dos grupos exploratórios. O [roteiro atualizado](docs/next_steps.md) passa às análises e visualizações.

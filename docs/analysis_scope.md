@@ -21,6 +21,8 @@ As amostras de 2023 e 2025 validavam transporte, mapeamentos e recuperação. N�
 
 ## O que ainda pertence à próxima etapa
 
+**Atualização de 22/11/2026:** a [consolidação acadêmica](data_consolidation.md) está concluída. Conforme orientação do usuário, a próxima etapa prioriza exploração e visualização; falhas pontuais são registradas e excluídas localmente dos grupos, sem exigir auditoria documental universal. As exigências abaixo continuam relevantes para afirmar equivalência ou estimar disparidades comparáveis, mas não bloqueiam gráficos descritivos e análises explicitamente exploratórias. O [roteiro atual](next_steps.md) define a continuidade.
+
 Não existe um preço padrão universal identificado pela API. A referência deverá ser estimada a partir de grupos comparáveis: especificações, unidade/capacidade, marca/modelo quando pertinente, quantidade adquirida, época, localização, condições de entrega e outros atributos disponíveis. Mediana, dispersão e critérios de anomalia só devem ser calculados depois dessa validação.
 
 O relatório `*-readiness.json` mede a disponibilidade de preços e candidatos; contagens por CATMAT/ano não certificam equivalência. A extração por publicação também não é um censo de todas as homologações de compras publicadas antes de 2023. Homologações posteriores a 2025 permanecem preservadas e recebem indicação de que estão fora do período de resultado analisado.

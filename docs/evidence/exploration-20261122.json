@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-22",
+  "directory": "data/exploration/56a8ad04027344068de36773c6c1537e",
+  "exploration_run_id": "56a8ad04027344068de36773c6c1537e",
+  "manifest_sha256": "313dbb73c4b79bdbad75b4eda75f1365bfaa4439daf249d5feb07766b2569391",
+  "policy_sha256": "59cdcfe18a73dbba9c24e50fcdef91440a57ee245f556b0f5436bdde4395b139",
+  "summary": {
+    "target_universe": 7210,
+    "target_included": 3246,
+    "target_described_and_comparison_eligible": 2748,
+    "structured_same_type_university_targets": 337,
+    "structured_same_type_university_targets_with_description": 0,
+    "targets_with_described_matching_references": 215,
+    "targets_with_described_matching_universities": 166,
+    "official_checks": 740,
+    "official_observations": 481,
+    "official_exclusion_reasons": {
+      "official_check_not_recovered": 179,
+      "known_documentary_concern": 76,
+      "unit_or_conversion_unknown": 4,
+      "unit_unknown": 4
+    },
+    "reference_matching_exclusions": {
+      "no_described_target_with_same_key": 274805,
+      "reference_description_unusable": 104
+    },
+    "candidate_described_groups": 2542,
+    "selected_groups": 6,
+    "selected_observations": 17,
+    "selected_targets": 7,
+    "selected_references": 10,
+    "selected_categories": [
+      "6515",
+      "6520",
+      "6640",
+      "6810",
+      "8915",
+      "8950"
+    ],
+    "policy_version": "exploration-v1",
+    "validated_benchmarks": 0
+  },
+  "verification": {
+    "status": "verified",
+    "exploration_run_id": "56a8ad04027344068de36773c6c1537e",
+    "inputs_verified": 1659,
+    "outputs_verified": 65,
+    "target_universe": 7210,
+    "selected_groups": 6,
+    "plot_observations": 17
+  },
+  "figures_sha256": {
+    "docs/figures/exploration-20261122/01_coverage.png": "b6d81066e84cb7e97fb0eac6bae965f933ee59e9d6e64da47c4e2a32686c8dde",
+    "docs/figures/exploration-20261122/02_categories.png": "4710f4a63442e3464c51ede4c82876fb4339e733b40a213ea6cf16a7c5b16792",
+    "docs/figures/exploration-20261122/03_availability.png": "483be9ea81d5ed27e024627bfb42f901341c9373fb48cd9a7bbbb1d4d911d232",
+    "docs/figures/exploration-20261122/04_prices.png": "6ce97f70f0ddcd6e869e1fe63582629a23fae1c5c0b7e161b6e0602b7e04390f",
+    "docs/figures/exploration-20261122/05_quantities.png": "988e9a14f9e57905b5d85dbc7fddd038e4b58957ff9a1b36534b37592b18fb8e",
+    "docs/figures/exploration-20261122/06_institutions.png": "1e59a2a4486cbb4be6b8932fed54ad1e70a044bed046267ad00bb02d06d154f3"
+  },
+  "selected_groups": [
+    {
+      "catmat": "623108",
+      "catalog_class": "6515",
+      "analysis_year": "2025",
+      "price_type": "homologado",
+      "target_count": 1,
+      "reference_count": 2,
+      "university_count": 2,
+      "exploratory_group_id": "a1b1aa04088c64c67800c792593339c4c1cb03b98373e5d28f1764fb73bae5c4"
+    },
+    {
+      "catmat": "427588",
+      "catalog_class": "6520",
+      "analysis_year": "2025",
+      "price_type": "homologado",
+      "target_count": 2,
+      "reference_count": 2,
+      "university_count": 2,
+      "exploratory_group_id": "10fe08c66851ba8fe6207648b0b321a6c9fc9178209e08d803c7a42a6794d4bd"
+    },
+    {
+      "catmat": "411052",
+      "catalog_class": "6640",
+      "analysis_year": "2024",
+      "price_type": "homologado",
+      "target_count": 1,
+      "reference_count": 2,
+      "university_count": 2,
+      "exploratory_group_id": "e42913492380d93010a8a15e0babfaf964babfc536d9e6cd2a8b1b18d5381b52"
+    },
+    {
+      "catmat": "366501",
+      "catalog_class": "6810",
+      "analysis_year": "2024",
+      "price_type": "homologado",
+      "target_count": 1,
+      "reference_count": 1,
+      "university_count": 1,
+      "exploratory_group_id": "8c4570494c7e50fe7f9f6d067a5dbcc495a8af58f2de5ebc92beffcdba2ccec9"
+    },
+    {
+      "catmat": "464617",
+      "catalog_class": "8915",
+      "analysis_year": "2023",
+      "price_type": "homologado",
+      "target_count": 1,
+      "reference_count": 1,
+      "university_count": 1,
+      "exploratory_group_id": "927cc1adc5c9898059d7dd855cbfe06b13f596de1bb021ff1a1c7d680d5dde9f"
+    },
+    {
+      "catmat": "291893",
+      "catalog_class": "8950",
+      "analysis_year": "2025",
+      "price_type": "homologado",
+      "target_count": 1,
+      "reference_count": 2,
+      "university_count": 2,
+      "exploratory_group_id": "0d295cb8a1e1ab0e815f3889edd9ec9e740643e66ea8f8fd43bdb9faafbafdd8"
+    }
+  ],
+  "validation": {
+    "pytest": {
+      "passed": 164,
+      "skipped": 1
+    },
+    "ruff": "passed",
+    "mypy": "passed",
+    "visual_review": "PNG inspection; preserved all prices, denominators, axis units and footnotes"
+  },
+  "limitations": [
+    "Directed pilot supplement; not a population sample.",
+    "Only one or two external comparators per selected group; no validated benchmark or automatic signal.",
+    "Same description and structural group do not certify contractual equivalence.",
+    "Original price-research and homologated observations remain separate."
+  ]
+}

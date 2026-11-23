@@ -255,7 +255,6 @@ def collect(
             inventory,
             (
                 "pncp_control",
-                "control_status",
                 "document_sequence",
                 "title",
                 "document_type",
@@ -276,6 +275,7 @@ def collect(
                 "purchase_id",
                 "item_id",
                 "pncp_control",
+                "control_status",
                 "status",
             ),
         )

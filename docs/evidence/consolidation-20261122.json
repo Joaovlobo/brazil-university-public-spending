@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-22",
+  "directory": "data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451",
+  "consolidation_run_id": "7ddaf3a2a0f244e9aad3f8c6e09fc451",
+  "manifest_sha256": "3dfd8c9737d0693a8a4a895b392023f63e748ce87c0638004529a0896ef34401",
+  "policy_sha256": "d1b1d0a563448a2d9620463072d42b0420af36b4f2258f1d969793e7314c35c8",
+  "analysis_directory": "data/analysis/9ebe8c97ed2a43029f05a6296c313b13",
+  "stage2_directory": "data/stage2/4f0842ef235b481db7cdada4ae171862",
+  "summary": {
+    "counts": {
+      "target_source_rows": 7210,
+      "target_observations": 7210,
+      "target_with_price": 3557,
+      "target_included": 3246,
+      "target_comparison_eligible": 3198,
+      "target_excluded": 3964,
+      "target_documentary_skipped": 48,
+      "reference_source_rows": 283084,
+      "reference_observations": 283084,
+      "reference_with_price": 283083,
+      "reference_included": 274985,
+      "reference_comparison_eligible": 274909,
+      "reference_excluded": 8099,
+      "reference_documentary_skipped": 76
+    },
+    "exclusion_reasons": {
+      "identity_or_provenance_missing": 3653,
+      "missing_or_nonpositive_price": 3654,
+      "price_date_unknown": 3653,
+      "price_provenance_missing": 2620,
+      "price_semantics_unknown": 3653,
+      "unit_or_conversion_unknown": 8791,
+      "unit_unknown": 5420,
+      "cancelled_or_inactive": 30,
+      "outside_analysis_period": 288,
+      "unit_capacity_requires_review": 2,
+      "missing_catmat": 1033,
+      "not_material": 800,
+      "same_institution": 3009
+    },
+    "quality_flags_in_included_observations": {
+      "documentary_equivalence_unverified": 278231,
+      "description_missing": 546,
+      "brand_missing": 361
+    },
+    "target_years": {
+      "2023": {
+        "observations": 754,
+        "included": 750
+      },
+      "2024": {
+        "observations": 751,
+        "included": 748
+      },
+      "2025": {
+        "observations": 1764,
+        "included": 1748
+      },
+      "2026": {
+        "observations": 288,
+        "included": 0
+      }
+    },
+    "target_included_fraction_of_priced": 0.9125667697497891,
+    "target_included_fraction_of_universe": 0.45020804438280165,
+    "targets_with_same_type_university_candidates": 337,
+    "targets_with_other_type_university_candidates": 2002,
+    "comparison_groups": 27647,
+    "consolidation_complete": true,
+    "exploratory_analysis_ready": true,
+    "validated_price_comparison_ready": false,
+    "validated_benchmarks": 0,
+    "policy_version": "academic-consolidation-v1"
+  },
+  "verification": {
+    "status": "verified",
+    "consolidation_run_id": "7ddaf3a2a0f244e9aad3f8c6e09fc451",
+    "inputs_verified": 66,
+    "outputs_verified": 41,
+    "target_observations": 7210,
+    "counts": {
+      "target_included": 3246,
+      "grouped": 278107,
+      "reference_included": 274985,
+      "target_excluded": 3964,
+      "reference_excluded": 8099
+    }
+  },
+  "validation": {
+    "pytest": {
+      "passed": 149,
+      "skipped": 1,
+      "command": ".venv/bin/pytest -q"
+    },
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "limitations": [
+    "91.26% refers to priced target observations; 45.02% of the complete target universe is retained.",
+    "Structured groups identify exploratory candidates, not documented product equivalence.",
+    "Homologated and price-research observations remain separate; neither is a payment.",
+    "Known documentary concerns suspend whole observations in comparison groups conservatively.",
+    "Local tables and source snapshots are ignored by Git and must be preserved together."
+  ]
+}

@@ -18,3 +18,18 @@ def verified_analysis(directory: Path) -> dict[str, Any]:
         if digest(Path(manifest["source_directory"]) / name) != checksum:
             raise ValueError(f"Entrada da análise alterada: {name}")
     return manifest
+
+
+def verified_artifact(directory: Path, manifest_name: str) -> dict[str, Any]:
+    """Confere os arquivos de um artefato; o chamador confere sua filiação."""
+    manifest = json.loads((directory / manifest_name).read_text())
+    if manifest.get("state") not in {"complete", "partial"}:
+        raise ValueError("Artefato incompleto ou falho")
+    for name, checksum in manifest["outputs_sha256"].items():
+        if digest(directory / name) != checksum:
+            raise ValueError(f"Saída do artefato alterada: {name}")
+    cache = Path(manifest.get("cache_directory", "/"))
+    for name, checksum in manifest.get("documents_sha256", {}).items():
+        if digest(cache / name) != checksum:
+            raise ValueError(f"Documento do artefato alterado: {name}")
+    return manifest

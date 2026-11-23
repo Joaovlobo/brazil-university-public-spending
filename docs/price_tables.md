@@ -1,5 +1,9 @@
 # Tabelas para explorar disparidades de preços
 
+**Exploração visual de 22/11/2026:** o comando `explore` acrescenta seleção de grupos com descrição utilizável, complemento homologado, estatísticas descritivas e figuras. Consulte o [dicionário e as visualizações](exploration.md); o complemento não altera nem renomeia preços da pesquisa.
+
+**Base atual, consolidada em 22/11/2026:** usar `analysis_observations`, `comparison_groups`, `category_summary`, `target_coverage` e `excluded_observations` em `data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451/`. O [dicionário da consolidação](data_consolidation.md) explica os indicadores de qualidade e a política acadêmica. As tabelas descritas abaixo pertencem à preparação anterior, preservada como entrada.
+
 As tabelas são produzidas por `analyze` para **todo o universo**, independentemente da seleção do piloto. O arquivo principal para exploração passa a ser `price_observations.parquet`; `target_price_observations.parquet` continua sendo a entrada preservada da aquisição. A revisão documental de equivalência continua obrigatória antes de chamar uma distribuição de candidatos de benchmark.
 
 ## Arquivos e granularidade

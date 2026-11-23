@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-16T20:31:20.217254+00:00",
+  "scope": "Complemento dos dois contêineres RAR/7z pendentes no inventário; teste de formato/integridade sem aprovar comparação nem realizar leitura geral dos PDFs.",
+  "tool_provenance": {
+    "source_url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz",
+    "vendor_page": "https://www.7-zip.org/download.html",
+    "archive_sha256": "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e",
+    "binary_sha256": "f94066e93f9a807547a3bff1021b3ec79d5ea4f57dfead018e9698182ad283b5"
+  },
+  "tool_sha256": "f94066e93f9a807547a3bff1021b3ec79d5ea4f57dfead018e9698182ad283b5",
+  "checker_sha256": "afee7df420108a8f7e96a5d9143e8b72d953f547a74f13465ff49c85e991d459",
+  "checks": [
+    {
+      "pncp_control": "00394502000144-1-012559/2025",
+      "document_sequence": "2",
+      "title": "Aviso.7z",
+      "document_type": "Aviso de Contratação Direta",
+      "source_url": "https://pncp.gov.br/api/pncp/v1/orgaos/00394502000144/compras/2025/12559/arquivos/2",
+      "path": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/c1162c8ff4e62d36a7e2b23c1c8de23ddd3a8d5eb785b97e93144d6bcb38c191.bin",
+      "sha256": "c1162c8ff4e62d36a7e2b23c1c8de23ddd3a8d5eb785b97e93144d6bcb38c191",
+      "command": [
+        "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/tools/7zip-26.06/7zz",
+        "t",
+        "-mmt=1",
+        "-p",
+        "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/c1162c8ff4e62d36a7e2b23c1c8de23ddd3a8d5eb785b97e93144d6bcb38c191.bin"
+      ],
+      "returncode": 0,
+      "stdout": "\n7-Zip (z) 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06\n 64-bit locale=C.UTF-8 Threads:22 OPEN_MAX:1048576, ASM\n\nScanning the drive for archives:\n1 file, 935682 bytes (914 KiB)\n\nTesting archive: /home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/c1162c8ff4e62d36a7e2b23c1c8de23ddd3a8d5eb785b97e93144d6bcb38c191.bin\n--\nPath = /home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/c1162c8ff4e62d36a7e2b23c1c8de23ddd3a8d5eb785b97e93144d6bcb38c191.bin\nType = 7z\nPhysical Size = 935682\nHeaders Size = 410\nMethod = LZMA2:1536k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFolders: 1\nFiles: 5\nSize:       1442622\nCompressed: 935682\n",
+      "stderr": "",
+      "integrity_check_passed": true
+    },
+    {
+      "pncp_control": "18641263000145-1-000053/2025",
+      "document_sequence": "1",
+      "title": "D.E 163_2025.rar",
+      "document_type": "Aviso de Contratação Direta",
+      "source_url": "https://pncp.gov.br/api/pncp/v1/orgaos/18641263000145/compras/2025/53/arquivos/1",
+      "path": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/4ab2d16f61685bc11f6c03a8d08d51f3dca2307e8fe90b3d090decc06ad60329.bin",
+      "sha256": "4ab2d16f61685bc11f6c03a8d08d51f3dca2307e8fe90b3d090decc06ad60329",
+      "command": [
+        "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/tools/7zip-26.06/7zz",
+        "t",
+        "-mmt=1",
+        "-p",
+        "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/4ab2d16f61685bc11f6c03a8d08d51f3dca2307e8fe90b3d090decc06ad60329.bin"
+      ],
+      "returncode": 0,
+      "stdout": "\n7-Zip (z) 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06\n 64-bit locale=C.UTF-8 Threads:22 OPEN_MAX:1048576, ASM\n\nScanning the drive for archives:\n1 file, 644987 bytes (630 KiB)\n\nTesting archive: /home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/4ab2d16f61685bc11f6c03a8d08d51f3dca2307e8fe90b3d090decc06ad60329.bin\n--\nPath = /home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/documents/cache/objects/4ab2d16f61685bc11f6c03a8d08d51f3dca2307e8fe90b3d090decc06ad60329.bin\nType = Rar5\nPhysical Size = 644987\nCharacteristics = Locator QuickOpen:644728\nEncrypted = -\nSolid = -\nBlocks = 3\nMethod = v6:512K:m3\nMultivolume = -\nVolumes = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       720691\nCompressed: 644987\n",
+      "stderr": "",
+      "integrity_check_passed": true
+    }
+  ],
+  "all_passed": true,
+  "statistical_analysis_ready": false
+}

@@ -1,0 +1,38 @@
+{
+  "version": "stage2-quality-v1",
+  "scope": "Comparabilidade documental de especificações e condições da contratação no recorte 2023–2025; não atesta conformidade física do produto entregue.",
+  "decision_values": ["accepted", "rejected", "insufficient_evidence"],
+  "mandatory_dimensions": ["identity", "product", "unit", "conditions", "price_semantics"],
+  "acceptance": {
+    "both_observations": true,
+    "identity": "Compra, item e fornecedor demonstrados por identificadores oficiais. Referência externa à UFC; domínio cadastral correto. Representação alternativa de ID só com prova de origem e confirmação oficial.",
+    "product": "Especificação vinculada ao item da contratação e ao resultado/proposta do fornecedor. CATMAT e descrição de catálogo isolados não bastam. Registrar atributos essenciais por categoria e sua evidência; modelo/marca quando essenciais.",
+    "unit": "Unidade, apresentação e conteúdo explícitos. Conversão física documentada; não decompor kits, pares ou apresentações por suposição.",
+    "conditions": "Condições documentadas de fornecimento relevantes ao produto/preço, incluindo acessórios, garantia, frete e entrega quando aplicáveis. Diferenças de quantidade ou marca não são rejeições universais; sua relevância deve ser justificada.",
+    "price_semantics": "Evento, valor unitário, quantidade, data e situação ativa demonstrados. Tipos originais preservados. Igualdade numérica isolada não demonstra equivalência entre pesquisa e homologação.",
+    "evidence": "Cada dimensão de cada observação exige arquivo preservado, SHA-256, origem, localização e trecho/valor comprobatório. Campos preenchidos não substituem suficiência substantiva."
+  },
+  "rejection": "Exige incompatibilidade positiva documentada; diferença de preço isolada não rejeita. Falta de informação é insuficiência, não prova de incompatibilidade.",
+  "insufficiency": "Registrar dimensões não demonstradas e próxima evidência necessária. Não afirmar inexistência do documento quando ele apenas não foi localizado ou examinado.",
+  "independent_evaluation": {
+    "method": "Segundo agente automatizado autorizado pelo usuário; não é revisão humana.",
+    "reserved_partition": "evaluation",
+    "blind_to": ["automatic_decision", "automatic_reasons", "primary_verdicts", "price_ratios"],
+    "freeze_before_comparison": true,
+    "no_cross_purchase_partition_leakage": true,
+    "review_every_reserved_pair": true,
+    "no_population_error_extrapolation": true
+  },
+  "release_thresholds": {
+    "independent_confirmation_fraction_of_released_pairs": 1.0,
+    "mandatory_dimension_coverage_fraction": 1.0,
+    "allowed_unresolved_disagreements_in_released_pairs": 0,
+    "allowed_unverified_institution_or_conflicting_duplicate_in_released_pairs": 0,
+    "require_distinct_reviewers": true,
+    "require_both_decisions_accepted": true,
+    "require_at_least_one_released_pair_to_enable_statistical_preparation": true,
+    "interpretation": "Limites de governança para liberação individual, não uma garantia de acurácia populacional ou um tamanho mínimo de benchmark. Apenas os pares duplamente confirmados são liberados; não há extrapolação para o restante da categoria."
+  },
+  "disagreement_policy": "Par divergente fica bloqueado. Nova evidência exige revisão versionada e nova confirmação independente; não resolver aprovação por preferência do coordenador.",
+  "closure": "Conferir entradas/saídas, cobertura de todo o universo-alvo, situação dos três anos, instituição/duplicações, disposição de todos os pares, avaliação independente e política registrada. Sem par liberado, registrar explicitamente que os dados ainda não permitem a preparação estatística; não declarar prontidão por sucesso técnico."
+}

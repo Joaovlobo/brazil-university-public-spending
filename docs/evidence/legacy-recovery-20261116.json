@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-16",
+  "policy_version": "legacy-evidence-v2",
+  "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+  "online_directory": "data/legacy/10e2e11d701d4b4e9007bf51799b5ab8",
+  "offline_directory": "data/legacy/f7199de8e48b4c89807dd09c17a2b989",
+  "first_attempt_directory": "data/legacy/8565577377f84b62b3cbd4112737cbd4",
+  "first_attempt_error_count": 4,
+  "state": "complete",
+  "observations_planned": 266,
+  "observations_checked": 266,
+  "pilot_observations": 1094,
+  "recovery_counts": {
+    "item_and_award_recovered": 215,
+    "item_recovered": 39,
+    "award_recovered": 2,
+    "no_unambiguous_legacy_record": 10
+  },
+  "supplier_identity_counts": {
+    "unverified": 209,
+    "exact": 56,
+    "conflict": 1
+  },
+  "purchase_identity_counts": {
+    "original_identifier": 253,
+    "confirmed_source_alias": 7,
+    "unconfirmed_source_alias": 6
+  },
+  "amount_relation_counts": {
+    "equals_research_unit_value": 139,
+    "not_assessable": 55,
+    "different_value": 61,
+    "ambiguous_unit_or_total": 11
+  },
+  "blocker_counts": {
+    "legacy_amount_semantics_unverified": 217,
+    "legacy_supplier_unverified": 209,
+    "legacy_award_route_not_available": 37,
+    "legacy_award_not_homologated": 6,
+    "legacy_invalid_amount_or_quantity": 6,
+    "legacy_award_date_outside_stratum": 9,
+    "legacy_item_ambiguous": 2,
+    "legacy_award_missing": 12,
+    "legacy_supplier_conflict": 1,
+    "legacy_award_date_unknown": 4,
+    "legacy_item_missing": 10,
+    "legacy_unit_missing": 10
+  },
+  "errors": [],
+  "raw_responses_preserved": 495,
+  "contract_sha256": "5386cf3a4f577397dcd9da282ed3a97c47b413282678a48f2eb14b80a3822167",
+  "code_sha256": "64ea6b7f4f367a5abbbaff170f71debc88cde4ab4a7c9cb9318f392430b32c94",
+  "online_manifest_sha256": "ef5ea599120a51aeb3ad9cfc976686f2be670c9b020368f4d862eca1e92eaab5",
+  "offline_manifest_sha256": "bcc31502ce9bf42a63149f63fca8e3d978af4bfd2a3882457b1ff42c7540c1fc",
+  "selection_summary": {
+    "by_role_and_recovery": {
+      "reference:item_and_award_recovered": 142,
+      "reference:item_recovered": 38,
+      "reference:award_recovered": 2,
+      "target:item_and_award_recovered": 73,
+      "target:item_recovered": 1,
+      "reference:no_unambiguous_legacy_record": 10
+    },
+    "by_year": {
+      "2023": 213,
+      "2024": 48,
+      "2025": 5
+    },
+    "blockers": {
+      "legacy_amount_semantics_unverified": 217,
+      "legacy_supplier_unverified": 209,
+      "legacy_award_route_not_available": 37,
+      "legacy_award_not_homologated": 6,
+      "legacy_invalid_amount_or_quantity": 6,
+      "legacy_award_date_outside_stratum": 9,
+      "legacy_item_ambiguous": 2,
+      "legacy_award_missing": 12,
+      "legacy_supplier_conflict": 1,
+      "legacy_award_date_unknown": 4,
+      "legacy_item_missing": 10,
+      "legacy_unit_missing": 10
+    },
+    "modalities": {
+      "5": 229,
+      "6": 36,
+      "7": 1
+    },
+    "items_recovered": 254,
+    "award_records_recovered": 217,
+    "original_inputs_preserved": true
+  },
+  "online_integrity": {
+    "status": "verified",
+    "snapshot_state": "complete",
+    "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+    "outputs_verified": 5,
+    "documents_verified": 495,
+    "counts": {
+      "observations_checked": 266,
+      "pilot_observations": 1094
+    },
+    "stage_2_exit_gate": "pending_documentary_review_and_quality_policy"
+  },
+  "offline_integrity": {
+    "status": "verified",
+    "snapshot_state": "complete",
+    "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+    "outputs_verified": 5,
+    "documents_verified": 495,
+    "counts": {
+      "observations_checked": 266,
+      "pilot_observations": 1094
+    },
+    "stage_2_exit_gate": "pending_documentary_review_and_quality_policy"
+  },
+  "offline_reproduction": {
+    "status": "verified",
+    "online_directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/legacy/10e2e11d701d4b4e9007bf51799b5ab8",
+    "offline_directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/legacy/f7199de8e48b4c89807dd09c17a2b989",
+    "observations_compared": 266,
+    "same_raw_response_hashes": true,
+    "same_decisions_and_values_excluding_checked_at": true
+  },
+  "software_checks": {
+    "pytest_passed": 120,
+    "pytest_live_skipped": 1,
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "accepted_pairs_added": 0,
+  "statistical_analysis_ready": false,
+  "stage_2_exit_gate": "pending_documentary_review_and_quality_policy"
+}

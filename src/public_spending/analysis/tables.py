@@ -30,7 +30,9 @@ DECIMALS = {
 
 
 BOOLEANS = {
+    "selected",
     "eligible",
+    "comparison_eligible",
     "baseline_university_candidate",
     "benchmark_validated",
     "numerical_price_equal",
@@ -39,6 +41,17 @@ BOOLEANS = {
     "unit_text_equal",
 }
 INTEGERS = {
+    "included_count",
+    "comparison_count",
+    "described_count",
+    "matched_university_count",
+    "target_count",
+    "reference_count",
+    "university_count",
+    "university_institutions",
+    "pair_count",
+    "released_pairs",
+    "reviewed_pair_count",
     "observation_count",
     "distinct_items",
     "distinct_purchases",

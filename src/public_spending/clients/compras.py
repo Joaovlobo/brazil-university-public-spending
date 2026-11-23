@@ -13,6 +13,7 @@ ROUTES = {
     "results": "/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
     "legacy_purchases": "/modulo-legado/1_consultarLicitacao",
     "legacy_items": "/modulo-legado/2.1_consultarItemLicitacao_Id",
+    "legacy_awards": "/modulo-legado/4.1_consultarItensPregoes_Id",
     "direct_purchases": "/modulo-legado/5_consultarComprasSemLicitacao",
     "direct_items": "/modulo-legado/6.1_consultarItensComprasSemLicitacao_Id",
     "references": "/modulo-pesquisa-preco/1_consultarMaterial",
@@ -45,7 +46,13 @@ class Compras:
         url = BASE + ROUTES[resource]
         query = self.store.query_id(resource, url, params, self.snapshot)
         self.store.bind(self.run_id, query, resource)
-        paginated = resource not in ("items", "results", "legacy_items", "direct_items")
+        paginated = resource not in (
+            "items",
+            "results",
+            "legacy_items",
+            "legacy_awards",
+            "direct_items",
+        )
         page, result = 1, []
         self.store.progress(self.run_id, query, resource, "running", 0, None, 0)
         expected: int | None = None
@@ -58,7 +65,9 @@ class Compras:
                 else self.store.reuse(query, page, url, request_params)
             )
             if saved is None and self.offline:
-                raise FetchError(f"Resposta não disponível no cache offline: {resource}")
+                raise FetchError(
+                    f"Resposta não disponível no cache offline: {resource}"
+                )
             value, path = saved or self.store.save(
                 query, page, url, request_params, self.http.get(url, request_params)
             )

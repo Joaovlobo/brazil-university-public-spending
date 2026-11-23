@@ -1,0 +1,349 @@
+{
+  "recorded_at": "2026-11-16T20:44:29.334641+00:00",
+  "result": "validation_completed_but_stage2_blocked",
+  "stage2_summary": {
+    "state": "complete",
+    "created_at": "2026-11-16T20:35:55.199230+00:00",
+    "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+    "analysis_directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/analysis/9ebe8c97ed2a43029f05a6296c313b13",
+    "packet_directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/stage2-review/3053a31a18ad45b49aecd782391d3da4",
+    "policy_version": "stage2-quality-v1",
+    "validation_execution_complete": true,
+    "stage_2_complete": false,
+    "statistical_preparation_ready": false,
+    "statistical_analysis_ready": false,
+    "stage_2_exit_gate": "blocked_no_independently_confirmed_pair",
+    "statistical_analysis_limitation": "Etapa 3 ainda precisa definir e validar suficiência amostral e referência por alvo; nenhum benchmark ou sinal é calculado aqui.",
+    "pair_count": 740,
+    "reserved_pairs_reviewed_by_both": 68,
+    "additional_development_pairs_reviewed_by_both": 6,
+    "released_pair_count": 0,
+    "pair_states": {
+      "reviewer_disagreement": 15,
+      "insufficient_evidence": 57,
+      "not_reviewed": 664,
+      "rejected": 2,
+      "historical_rejected": 2
+    },
+    "target_observations": 7210,
+    "targets_with_any_review": 48,
+    "targets_reviewed_by_both": 46,
+    "target_observations_other_year_or_unknown": 3941,
+    "per_year": {
+      "2023": {
+        "target_observations": 754,
+        "coverage_states": {
+          "outside_pilot": 640,
+          "selected_without_pair": 4,
+          "reviewed_insufficient_evidence": 15,
+          "documentary_review_pending": 84,
+          "ineligible": 4,
+          "partially_reviewed": 2,
+          "reviewer_disagreement": 5
+        },
+        "released_pairs": 0
+      },
+      "2024": {
+        "target_observations": 751,
+        "coverage_states": {
+          "outside_pilot": 631,
+          "documentary_review_pending": 99,
+          "selected_without_pair": 9,
+          "reviewed_insufficient_evidence": 5,
+          "ineligible": 3,
+          "reviewer_disagreement": 3,
+          "partially_reviewed": 1
+        },
+        "released_pairs": 0
+      },
+      "2025": {
+        "target_observations": 1764,
+        "coverage_states": {
+          "documentary_review_pending": 106,
+          "outside_pilot": 1621,
+          "selected_without_pair": 4,
+          "reviewer_disagreement": 5,
+          "ineligible": 16,
+          "reviewed_insufficient_evidence": 10,
+          "partially_reviewed": 2
+        },
+        "released_pairs": 0
+      }
+    },
+    "scope": "Somente pares liberados individualmente; restantes preservados e não autorizados para estatística. Conclusão no subconjunto documentado, sem aprovação geral da base.",
+    "directory": "/home/jvitorlobo/faculdade/ufc/visualizacaodados/university-public-spending/data/stage2/4f0842ef235b481db7cdada4ae171862"
+  },
+  "stage2_manifest_sha256": "585bb2d6c6e974db4290c42199226308307712e72a8bdf606d558e12144e6268",
+  "analysis_manifest_sha256": "11802919872124b5672b645f5c6feed982b5d328e3db5505d1c9b082465ae6ba",
+  "packet_manifest_sha256": "d46bc8bc5af55c08005018d4c3d3db17a1597adc110192460b06e3a225fb6b38",
+  "quality_policy_sha256": "104cdf551cf00c1b59d45cd6889ff6cc8f4311f4e22f024c596b32835bee091b",
+  "review_method": "Dois agentes automatizados; avaliação reservada cega aos vereditos primários/automáticos e razões entre preços; pareceres congelados antes da comparação. Sem revisão humana.",
+  "quality": {
+    "design": "Partição dirigida por compra; revisão independente automatizada e cega aos vereditos primários/automáticos e razões de preço. Sem extrapolação populacional.",
+    "reserved_pairs": 68,
+    "additional_directed_development_pairs": 6,
+    "initial_primary_independent_matrix": [
+      {
+        "primary": "accepted",
+        "independent": "insufficient_evidence",
+        "pairs": 1
+      },
+      {
+        "primary": "insufficient_evidence",
+        "independent": "insufficient_evidence",
+        "pairs": 53
+      },
+      {
+        "primary": "insufficient_evidence",
+        "independent": "rejected",
+        "pairs": 13
+      },
+      {
+        "primary": "rejected",
+        "independent": "rejected",
+        "pairs": 1
+      }
+    ],
+    "current_primary_independent_matrix": [
+      {
+        "primary": "accepted",
+        "independent": "insufficient_evidence",
+        "pairs": 1
+      },
+      {
+        "primary": "insufficient_evidence",
+        "independent": "insufficient_evidence",
+        "pairs": 53
+      },
+      {
+        "primary": "insufficient_evidence",
+        "independent": "rejected",
+        "pairs": 13
+      },
+      {
+        "primary": "rejected",
+        "independent": "rejected",
+        "pairs": 1
+      }
+    ],
+    "automatic_vs_independent_initial_matrix": [
+      {
+        "automatic": "needs_review",
+        "independent": "insufficient_evidence",
+        "pairs": 48
+      },
+      {
+        "automatic": "needs_review",
+        "independent": "rejected",
+        "pairs": 14
+      },
+      {
+        "automatic": "rejected",
+        "independent": "insufficient_evidence",
+        "pairs": 6
+      }
+    ],
+    "initial_exact_agreement": 54,
+    "initial_inconclusive_independent": 54,
+    "false_acceptance_rate": null,
+    "false_rejection_rate": null,
+    "error_rate_interpretation": "Métricas relativas ao parecer automatizado independente inicial, sem padrão-ouro humano. Sem positivos/aprovações no denominador, a taxa correspondente é indisponível; inconclusivos não contam como erros confirmados.",
+    "supplemented_pairs": [
+      "c53f4cfac731f539e40ca7b8be1aaf6532fb94b7b2e4784cb28cee33e78adead"
+    ],
+    "limitation": "Dois agentes automatizados podem compartilhar vieses. O complemento dirigido não é nova amostra independente nem mede acurácia populacional."
+  },
+  "ledger_versions": {
+    "primary": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/primary",
+      "decisions_sha256": "cb5d6edd7621f3a2c55548c8f4a2ec3316387037b142219631d7d402d798f5c9",
+      "version_rows": 68,
+      "freeze_sha256": "c55dd1c928bf78cc6f4c1302154e1bc7b6354f0f0e7e69acd6f9ac44a5caf730"
+    },
+    "independent": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/independent",
+      "decisions_sha256": "435693f0b846e4f05b6436b075f69ebc27f3a76527d6b6481eb1f4f6520122a9",
+      "version_rows": 68,
+      "freeze_sha256": "df077d8e99ff49c55fa33fd9b8073073a69fb45620d959a3e8205f87d1d068d8"
+    },
+    "primary-v2": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/primary-v2",
+      "decisions_sha256": "2206c4128d997361f44732a40d270fcecdf78e2ff5635d15a8182cacb4c720af",
+      "version_rows": 1,
+      "freeze_sha256": "543fcb65d5e5f29850219221efa80f3f59396611724fcd62034b55545306781d"
+    },
+    "independent-v2": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/independent-v2",
+      "decisions_sha256": "4061b2708deeb2fe62d13c4d63a296ceb68ae325cc02113cdfbcb62289a77650",
+      "version_rows": 1,
+      "freeze_sha256": "929981cdb950dcba5dff36e4ecf083c6d1e1ce3f3c6223de76a70a7663cf2892"
+    },
+    "primary-additional": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/primary-additional",
+      "decisions_sha256": "e08b4778dd6d64717e3956fbad45eb3929e988873ca1e4909b08307e045d2972",
+      "version_rows": 3,
+      "freeze_sha256": "4abb22feff24225744ab34a1bffb7cc4059ac6f2ebd8c8b087228a2fbbd051d3"
+    },
+    "independent-additional": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/independent-additional",
+      "decisions_sha256": "b115ad04bfe67aec1ff0b2f19dd058668ced071b70c7b11ca1b0707d0afcc221",
+      "version_rows": 3,
+      "freeze_sha256": "7ec1572e97233f9c7ada4e4de9d24fa66ab9a6c94d97ebf90ee0abb0011e4c50"
+    },
+    "primary-paper": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/primary-paper",
+      "decisions_sha256": "6051914d5501467d46da758f8e154bbf1a82e1207f68a8f8e00440f66776e779",
+      "version_rows": 3,
+      "freeze_sha256": "a90ead8a7ecb000006326652080f38ad2e0099f0eed4355a412c36323ea5c821"
+    },
+    "independent-paper": {
+      "directory": "data/stage2-review/3053a31a18ad45b49aecd782391d3da4/independent-paper",
+      "decisions_sha256": "fe8ff0fd1ea92d55c0d4482e5787526efa3c1e4999b220d2f20b11f6822fccf9",
+      "version_rows": 3,
+      "freeze_sha256": "7aa6469c6a1161e4b46b30e65fd3985b7307bedaa7e858d74a44de15f9979338"
+    }
+  },
+  "directed_text_extractions": [
+    {
+      "directory": "data/document-text/4cf63c7713b349a1ad695260df330494",
+      "manifest_sha256": "33dcf80e1f7632c90b573c2ca9699933ef834dfc08a049d761d19292deda7df3",
+      "documents": 13,
+      "pdfs": 49,
+      "pages": 843,
+      "pdf_states": {
+        "text_extracted": 47,
+        "no_extractable_text": 2
+      }
+    },
+    {
+      "directory": "data/document-text/38d5b6746eea4fc89b23f25b1bb62cfc",
+      "manifest_sha256": "a6d291ea7be1c6dc3a0fc1fb13bc01b33aac6bf97e253ca2038f03ba238b80a9",
+      "documents": 5,
+      "pdfs": 18,
+      "pages": 513,
+      "pdf_states": {
+        "text_extracted": 18
+      }
+    },
+    {
+      "directory": "data/document-text/a39db3e068404a5b9f1047f039018fcd",
+      "manifest_sha256": "4c9edabc420520d303d3bb6a3f7749da5e7c3cbe12e8bafb1d3c4bcce21f16c5",
+      "documents": 5,
+      "pdfs": 19,
+      "pages": 398,
+      "pdf_states": {
+        "text_extracted": 17,
+        "no_extractable_text": 2
+      }
+    }
+  ],
+  "distinct_directed_documents": 21,
+  "distinct_contained_pdfs": 78,
+  "pdf_text_states_unique": {
+    "text_extracted": 74,
+    "no_extractable_text": 4
+  },
+  "all_target_coverage_states": {
+    "outside_pilot": 2892,
+    "selected_without_pair": 17,
+    "ineligible": 3964,
+    "reviewed_insufficient_evidence": 30,
+    "documentary_review_pending": 289,
+    "partially_reviewed": 5,
+    "reviewer_disagreement": 13
+  },
+  "verification": {
+    "status": "verified",
+    "analysis_run_id": "9ebe8c97ed2a43029f05a6296c313b13",
+    "inputs_verified": 454,
+    "outputs_verified": 41,
+    "counts": {
+      "pairs": 740,
+      "targets": 7210,
+      "released_pairs": 0
+    },
+    "stage_2_exit_gate": "blocked_no_independently_confirmed_pair",
+    "stage_2_complete": false,
+    "statistical_analysis_ready": false
+  },
+  "checks": {
+    "pytest": {
+      "passed": 135,
+      "skipped_live": 1
+    },
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "code": {
+    "git_head": "6ed6fb56f3c528bce3da23b60837cd01e2d2fc3c",
+    "files_sha256": {
+      "src/public_spending/__init__.py": "da5791dbc278ae876bbce7423bf53e301acd311e618cb3bf6c1c719c66bf34c0",
+      "src/public_spending/analysis/__init__.py": "8a80151868f875095451d87e057514e92a91f5e1dd44599a2268971783828db2",
+      "src/public_spending/analysis/enrichment.py": "6f3abac0b368bbd5b9a95eca470e5109794cb6d315793394d95b6b04af3dd163",
+      "src/public_spending/analysis/legacy.py": "e77f81b265bbe6078965dc903fb7c30d7ef4423444e6b0bdc4321ccc9823f122",
+      "src/public_spending/analysis/mart.py": "89293e0ee594c288ce23e9e8b8d340298c92fb0b53d755b34a24ce8772f1c747",
+      "src/public_spending/analysis/matching.py": "0100d6af8855d4800d46c4490e742e54b8e3ad5c4365fb6f09e2c9c2e168aa7a",
+      "src/public_spending/analysis/preparation.py": "a58bc9a8c532c3b5c6c50ed6cdfc714505bdf15fb796ec8da48e3314afebf36b",
+      "src/public_spending/analysis/report.py": "951904e0280e4b3c084b2e3dbd0d89f560189a2ed8432e2bc61cb4dd7859823c",
+      "src/public_spending/analysis/review_coverage.py": "d1861e9e36e6b0e878d8c160bfca79135dbbdc1e46aa489907e8a53c332c64d8",
+      "src/public_spending/analysis/reviews.py": "b74110987098a2169267b87f39b268f6029539f40db9dbf61ac8e90b3d63558b",
+      "src/public_spending/analysis/rules.py": "4b66f63ccec688d73ab343b15a23be8d3a6337f2592d52565ee3edcf2cf2c7ca",
+      "src/public_spending/analysis/run.py": "c9298c95d97c7bac876a7a9e4663746f2ca53072669d83992b8f239d3e9ba465",
+      "src/public_spending/analysis/snapshots.py": "93653601479959f3f86cb619b38b1f57e83fff3234fcdd9c76d35d655ba9ceb3",
+      "src/public_spending/analysis/stage2.py": "94d03977d36c51cb7e14bc7c8b584fd4eb2bbcd7db52ca69baffcc5970c37eda",
+      "src/public_spending/analysis/tables.py": "6e6ab920b3b2d19f0a7723d4a1c1f3e7c69486949d1bcbb2e1fa13e816e61a61",
+      "src/public_spending/analysis/units.py": "1910c58a10f07466a08534cb8dbbfb38992b5ff39292c6e21053ef96c9d74b5c",
+      "src/public_spending/cli.py": "20ae1af1cd8266351e59df77b42b7fd3a314ffc8955a538b6bd6cda6e4a29014",
+      "src/public_spending/clients/compras.py": "ec21c220905bdd9161adc3a9bf043cd129901b261300f3ab0d38d261d1a64ed7",
+      "src/public_spending/clients/http.py": "c8d89420ef2718221de3c2006303252b07fb1651184e6482b002b7b55cdad9c2",
+      "src/public_spending/config.py": "a8d300b9f6179f6d82e26e2be6c824f83a0079aa90e42db49a823d0d453092ce",
+      "src/public_spending/pipeline/collect.py": "9554b2730fe68338a650cf9e0fbbb5c14123de5089f758732ae0bc8ed6802432",
+      "src/public_spending/pipeline/normalize.py": "5baa75fd00a59a44438a2346e17be8b81a04cb2d984b67c998f37b679b7e4232",
+      "src/public_spending/pipeline/prepare.py": "e5b344c60b0694968fe2bf4f7dc5ea544626006b6c40a2bf1de50c327a6a27c9",
+      "src/public_spending/pipeline/transparency.py": "a70efdec4e279cf3f11cddaf4b4552de74873abb50a4e35322e3952be924c4c7",
+      "src/public_spending/pipeline/validate.py": "d8acd20395dbc2170e7c9f94f5ab2315628a1b2691fa24cf0a02fb6dfe146d79",
+      "src/public_spending/storage.py": "cdff122bb85dd414a0810adc83f0cfc1cb3b6f5d64db20661d26df1b34ec39bb",
+      "pyproject.toml": "c072818577a8d5f816c93a5886df657b593fc79cf731ea168a3ef202b6f4d2a2",
+      "uv.lock": "f15b5f0bb3b3f5dffc629c8a967ad7144bcc1a15f85da60929a6dae2d3d7b31e"
+    },
+    "code_sha256": "bd6ad38ba5a5c7293b3cd2778b010b1497b15ef30118b2eb9cec2b46d6c2d9fa"
+  },
+  "archive_format_evidence": {
+    "path": "docs/evidence/archive-formats-20261116.json",
+    "sha256": "e8f1b97a4d220950bdbbf8a55c99ff8fdac9708f401c7e9f5fc280156ddbaada"
+  },
+  "next_iteration_priorities": [
+    {
+      "pair_id": "72374a2d4a7654fd0e2a7a4853a7d67361a7cc6fe35cdd7745b4c63992ef2bd7",
+      "target_item_id": "1530450590021202400004",
+      "reference_item_id": "1581990590008202400030",
+      "target_supplier_id": "53254670000109",
+      "reference_supplier_id": "45264257000199",
+      "required_evidence": "Proposta vencedora ou ficha técnica vinculada à compra/item/fornecedor que demonstre material/processo alcalino; marca isolada ou ficha atual sem vínculo não basta."
+    },
+    {
+      "pair_id": "2257a7906a914e7a9d32abd2aca7f2a526fdd2a00a77182f5a1687c559a362e2",
+      "target_item_id": "1530450590030202500013",
+      "reference_item_id": "1531610690030202500013",
+      "target_supplier_id": "06342699000154",
+      "reference_supplier_id": "56904721000180",
+      "required_evidence": "Proposta vencedora ou ficha técnica vinculada à compra/item/fornecedor que demonstre material/processo alcalino; marca isolada ou ficha atual sem vínculo não basta."
+    },
+    {
+      "pair_id": "59f0998d50185c2360e6557b220a7b036e1419b840c9781c47a1108cc94b347e",
+      "target_item_id": "1530450590030202500013",
+      "reference_item_id": "1530500592007202500034",
+      "target_supplier_id": "06342699000154",
+      "reference_supplier_id": "56210262000135",
+      "required_evidence": "Proposta vencedora ou ficha técnica vinculada à compra/item/fornecedor que demonstre material/processo alcalino; marca isolada ou ficha atual sem vínculo não basta."
+    }
+  ],
+  "limitations": [
+    "Seleção dirigida, não estimativa de acurácia/erro populacional.",
+    "Agentes automatizados podem compartilhar vieses; sem padrão-ouro humano ou versão/seed de modelo registrada nos pareceres.",
+    "21 anexos foram indexados para leitura primária dirigida; extração não equivale a leitura integral.",
+    "664 pares permanecem sem revisão documental concluída; estado não é rejeição nem insuficiência substantiva demonstrada.",
+    "Zero pares liberados. Nenhum benchmark, sinal ou análise estatística foi autorizado.",
+    "Dados locais são ignorados pelo Git e devem ser preservados com documentos, caches, pareceres e manifestos."
+  ]
+}
