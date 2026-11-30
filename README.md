@@ -19,6 +19,10 @@ uv run python scripts/verify_validation.py \
 
 O relatório está em `data/exploration/56a8ad04027344068de36773c6c1537e/report.html`; abre diretamente no navegador, sem servidor ou rede. A seleção considera cobertura e compras, preserva os valores altos e baixos e mostra o tamanho das amostras. Os resultados continuam exploratórios, sem benchmark validado ou atribuição de irregularidade.
 
+## Triagem dos itens sem preço consolidado
+
+O comando offline `triage` recupera resultados homologados e itens de contrato por vínculo exato. A execução atual levou **791 itens sem CATMAT** à fila de revisão por valor, com quantidade, tipo de preço, situação e fonte consultável. As quatro tabelas em CSV e Parquet registram a cobertura e a origem dos valores. [Tabelas, critérios e comandos de reprodução](docs/next_steps.md#triagem-dos-itens-sem-preço-na-base-consolidada)
+
 ## Consolidação concluída
 
 O comando offline `consolidate` entrega a base limpa para a disciplina: **3.246 observações da UFC (91,26% das 3.557 com preço) e 274.985 referências externas**, com cobertura das 7.210 observações-alvo. Pendências documentais pontuais ficam registradas; 48 alvos são conservados apenas na exploração descritiva, sem bloquear os demais. Preços homologados e praticados permanecem separados. Consulte o [resultado e dicionário da consolidação](docs/data_consolidation.md) e o [roteiro atual](docs/next_steps.md).

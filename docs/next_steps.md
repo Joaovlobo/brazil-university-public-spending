@@ -91,6 +91,31 @@ A etapa seguinte poderá calcular medianas/quartis e diferenças relativas nos g
 
 Não remover comparadores pelo fato de serem caros. Preservar valores nominais; correção monetária, se usada, precisa de metodologia explícita. Examinar documentos apenas nos poucos casos em que uma lacuna relevante possa alterar a interpretação de um gráfico ou sinal.
 
+## Triagem dos itens sem preço na base consolidada
+
+A triagem conserva os **3.653 itens** da UFC com preço ausente na consolidação. Entre eles, **1.033** estavam sem CATMAT. O vínculo usa o ID da compra e o ID do item para recuperar os resultados do Compras.gov.br e as linhas de itens do Portal da Transparência. O campo de catálogo nativo continua disponível para serviços. O Portal tem cobertura parcial no recorte.
+
+Dos 3.653 itens, **791** entraram na fila de revisão com pelo menos uma evidência utilizável, **110** têm evidências que exigem revisão e **2.752** ficaram sem evidência vinculada nas entradas usadas. A fila contém **850 registros utilizáveis** referentes aos 791 itens, com 747 resultados homologados e 103 itens de contrato. O mesmo item pode ter mais de um registro de resultado ou contrato. A execução preservou **268 evidências para revisão** e identificou **86 repetições de um mesmo item de contrato em arquivos mensais**.
+
+| Tabela | Uso |
+|---|---|
+| `item_coverage` | Cobertura por item, descrição, código de catálogo nativo, motivos da exclusão original e contagem das evidências recuperadas. |
+| `price_evidence` | Registros da fonte com preço, quantidade, tipo de valor, data, situação e alertas. Cada registro tem chave de origem, URL, arquivo bruto e, para o Portal, nome e linha do CSV no ZIP. |
+| `review_queue` | Fila decrescente por valor, dentro de cada combinação de `price_type` e `value_basis` (unitário ou total). `value_rank` ordena a revisão. Um mesmo registro pode aparecer em ambas as faixas de valor. |
+| `comparison_candidates` | Tabela de candidatos por descrição detalhada, unidade, ano e tipo de preço, com pelo menos duas compras distintas. Esta execução ficou com **zero grupos** após exigir detalhe além da descrição resumida. |
+
+O valor unitário de `ItemCompra` segue o [dicionário de contratos](https://portaldatransparencia.gov.br/dicionario-de-dados/contratos). Para o recorte temporal, a triagem usa a assinatura do contrato, vinculada ao cabeçalho no mesmo arquivo. A fila informa quando o total foi calculado por preço unitário × quantidade. A unidade de fornecimento dos registros contratuais permanece pendente de confirmação. O valor de `ItemLicitação` é total e fica na tabela de evidências como contexto. [Dicionário de licitações](https://portaldatransparencia.gov.br/dicionario-de-dados/licitacoes)
+
+```sh
+uv run public-spending triage \
+  --consolidated-directory data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \
+  --portal-directory data/portal/7689fbeb52ca4fde90b8ba19fbbb28e3
+
+uv run python scripts/verify_validation.py data/triage/496135512e3246e3a693b569ebbd3114
+```
+
+Cada execução é offline e gera CSV e Parquet em `data/triage/<ID>/`. O verificador confere hashes dos arquivos de entrada, brutos e saídas, além de cobertura, identidade e ordenação da fila.
+
 ## Dashboard e apresentação
 
 **Próxima entrega prioritária:** um painel sobre os dados existentes, sem nova rodada geral de coleta ou auditoria. Partir de `category_coverage`, `group_selection`, `plot_observations` e `group_statistics`, além da cobertura consolidada.

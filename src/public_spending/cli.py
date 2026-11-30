@@ -11,6 +11,7 @@ from public_spending.analysis.exploration import explore
 from public_spending.analysis.legacy import recover_legacy
 from public_spending.analysis.reviews import incorporate
 from public_spending.analysis.run import analyze
+from public_spending.analysis.triage import run_triage
 from public_spending.clients.compras import Compras
 from public_spending.clients.http import HttpClient
 from public_spending.config import Config
@@ -38,6 +39,7 @@ def main() -> None:
             "enrich-legacy",
             "consolidate",
             "explore",
+            "triage",
         ],
     )
     parser.add_argument(
@@ -50,6 +52,8 @@ def main() -> None:
     parser.add_argument("--analysis-directory", type=Path)
     parser.add_argument("--stage2-directory", type=Path)
     parser.add_argument("--consolidated-directory", type=Path)
+    parser.add_argument("--portal-directory", type=Path)
+    parser.add_argument("--triage-output", type=Path, default=Path("data/triage"))
     parser.add_argument(
         "--exploration-output", type=Path, default=Path("data/exploration")
     )
@@ -101,11 +105,25 @@ def main() -> None:
         "enrich-legacy",
         "consolidate",
         "explore",
+        "triage",
     }:
         parser.error(
-            "--offline é uma opção de portal, enrich-pilot, enrich-legacy, consolidate ou explore"
+            "--offline é uma opção de portal, enrich-pilot, enrich-legacy, consolidate, explore ou triage"
         )
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "triage":
+        if not args.consolidated_directory or not args.portal_directory or args.refresh:
+            parser.error(
+                "triage exige --consolidated-directory e --portal-directory, sem --refresh"
+            )
+        try:
+            result = run_triage(
+                args.consolidated_directory, args.portal_directory, args.triage_output
+            )
+        except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if args.command == "explore":
         if not args.consolidated_directory or args.refresh:
             parser.error("explore exige --consolidated-directory, sem --refresh")

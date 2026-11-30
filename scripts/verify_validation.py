@@ -12,10 +12,14 @@ from public_spending.analysis.reviews import validate_reviews
 from public_spending.analysis.snapshots import verified_analysis, verified_artifact
 from public_spending.analysis.stage2 import verify_stage2
 from public_spending.analysis.tables import digest
+from public_spending.analysis.triage import MANIFEST as TRIAGE_MANIFEST
+from public_spending.analysis.triage import verify_triage
 from public_spending.pipeline.prepare import records
 
 
 def verify(directory: Path) -> dict:
+    if (directory / TRIAGE_MANIFEST).is_file():
+        return verify_triage(directory)
     if (directory / "exploration_manifest.json").is_file():
         return verify_exploration(directory)
     if (directory / "consolidation_manifest.json").is_file():

@@ -26,6 +26,8 @@ DECIMALS = {
     "price_median",
     "price_q3",
     "price_max",
+    "total_original",
+    "ranking_value",
 }
 
 
@@ -36,6 +38,7 @@ BOOLEANS = {
     "baseline_university_candidate",
     "benchmark_validated",
     "numerical_price_equal",
+    "item_detail_present",
     "quantity_equal",
     "date_equal",
     "unit_text_equal",
@@ -59,6 +62,10 @@ INTEGERS = {
     "distinct_suppliers",
     "missing_supplier_count",
     "csv_line",
+    "value_rank",
+    "header_csv_line",
+    "evidence_count",
+    "ranked_evidence_count",
     "portal_linked_records",
     "same_price_type_university_candidates",
     "same_price_type_federal_candidates",
