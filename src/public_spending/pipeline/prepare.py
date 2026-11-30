@@ -339,7 +339,9 @@ def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
             "Não existe preço padrão universal observado: a próxima etapa deve estimar referência entre itens equivalentes.",
             "Contagens de candidatos por CATMAT/ano não demonstram equivalência de especificações, marca/modelo, unidade, escala ou frete.",
             "Universidade é indicador textual do nome oficial do órgão; instituições EBSERH não são rotuladas automaticamente como universidade.",
-            "A descoberta usa publicação das compras de 2023–2025; datas de homologação são independentes. Não constitui censo de todas as homologações de compras publicadas antes de 2023.",
+            f"A descoberta usa publicação das compras de {config.start} a {config.end}. "
+            "Datas de homologação são independentes. "
+            f"A cobertura pode omitir homologações de compras publicadas antes de {config.start}.",
             "Preços registrados não comprovam pagamento nem desvio de recursos.",
         ],
     }

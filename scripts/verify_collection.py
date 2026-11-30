@@ -12,6 +12,11 @@ import pyarrow.parquet as pq
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output_dir", type=pathlib.Path)
 parser.add_argument("--run-id")
+parser.add_argument(
+    "--target-only",
+    action="store_true",
+    help="Verifica uma coleta concluída somente da UFC",
+)
 args = parser.parse_args()
 root = args.output_dir
 with sqlite3.connect(f"file:{root / 'state.sqlite'}?mode=ro", uri=True) as metadata:
@@ -23,7 +28,8 @@ with sqlite3.connect(f"file:{root / 'state.sqlite'}?mode=ro", uri=True) as metad
     )
 report = json.loads((root / "reports" / f"{run}.json").read_text())
 dest = root / "processed" / run
-assert report["state"] == "complete" and not report["errors"]
+expected_state = "target_complete" if args.target_only else "complete"
+assert report["state"] == expected_state and not report["errors"]
 checks: collections.Counter[str] = collections.Counter()
 seen = set()
 for request in report["requests"]:
@@ -39,6 +45,9 @@ for request in report["requests"]:
     resource = request["resource"]
     params = request["parameters"]
     if resource == "references":
+        assert not args.target_only, (
+            "Uma coleta somente da UFC não deve conter referências"
+        )
         for row in envelope["resultado"]:
             checks["references_checked"] += 1
             checks["reference_catmat_filter_mismatch"] += str(

@@ -1,6 +1,8 @@
 # Próximos passos — análise e visualização
 
-**Atualização: 22/11/2026. Consolidação e primeira exploração visual concluídas para o escopo da disciplina de Visualização de Dados.** Há seis figuras em PNG/SVG, relatório HTML offline e tabelas rastreáveis. A próxima etapa é transformar a exploração em um painel navegável e definir a suficiência das comparações antes de sinalizar disparidades.
+**Base ampliada em 30/11/2026.** A coleta de 2022 e 2026 acrescentou 3.125 observações da UFC e 18.121 referências de outras universidades. A base ampliada tem 6.371 observações da UFC e 2.247 comparações externas. O recorte de 2026 termina em 30/11. [Resultados, arquivos e reprodução](../documentacao/incremento-2022-2026.md)
+
+**Atualização de 30/11/2026.** O painel interativo em D3 cobre 2022 a 30/11/2026. A navegação usa nomes de categorias e classes do catálogo, e o mapa mostra a distribuição das referências por estado. O HTML funciona offline e permite consultar as evidências e exportar a seleção em CSV. [Painel em HTML](painel/index.html)
 
 O usuário definiu que pendências pontuais não devem consumir o projeto nem bloquear os demais itens. A política `academic-consolidation-v1` aplica essa orientação: conserva os controles que afetam a análise e registra limitações documentais. A revisão dupla de todos os produtos deixou de ser pré-requisito da exploração. Os pareceres anteriores permanecem preservados e nenhum par foi promovido artificialmente a equivalência documental confirmada.
 
@@ -81,6 +83,8 @@ Os critérios desta entrega eram:
 
 ## Referência estatística e sinais exploratórios
 
+As análises de [cobertura, recuperação por descrição e preços por estado](../documentacao/README.md) estão reunidas em `documentacao/`. A prioridade é [recuperar comparáveis para a análise geral](../documentacao/comparacao-semantica.md) e medir o ganho em alvos com pares aprovados. O mapa de preços por UF é uma aplicação dessa base ampliada.
+
 **Avaliação dirigida por disparidade executada em 22/11/2026:** a [análise dos maiores percentuais](price_disparities.md) usa todos os resultados oficiais já no cache, com 1.064 alvos comparados a outras universidades e 337 comparações entre anos da UFC. Snapshot: `data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/`. As tabelas incluem média, mediana, percentuais, composição e IDs, sem classificar superfaturamento.
 
 O painel deve permitir alternar o ranking bruto e os casos com amostras maiores, mostrar quantidade/modelo/unidade e alertar sobre os extremos de apresentação. Priorizar a conferência de suporte de extintor, mostarda e açúcar demerara; há diferenças grandes com comparadores de escala próxima. Não usar os extremos de manitol, caseína, alginato, sutura ou equipamentos com modelos não demonstrados como prova automática. O exemplo de hidróxido de cálcio mudou de +3.177,78% para −60,14% ao ampliar o conjunto de uma para duas referências.
@@ -106,6 +110,8 @@ Dos 3.653 itens, **791** entraram na fila de revisão com pelo menos uma evidên
 
 O valor unitário de `ItemCompra` segue o [dicionário de contratos](https://portaldatransparencia.gov.br/dicionario-de-dados/contratos). Para o recorte temporal, a triagem usa a assinatura do contrato, vinculada ao cabeçalho no mesmo arquivo. A fila informa quando o total foi calculado por preço unitário × quantidade. A unidade de fornecimento dos registros contratuais permanece pendente de confirmação. O valor de `ItemLicitação` é total e fica na tabela de evidências como contexto. [Dicionário de licitações](https://portaldatransparencia.gov.br/dicionario-de-dados/licitacoes)
 
+Para a visualização, usar a fila para apresentar valores altos a conferir, com quantidade, conceito do preço e documento de origem. O registro de uma anuidade ou de um serviço de apoio administrativo pode ter uma descrição resumida compartilhada mesmo quando o escopo varia. Os grupos por descrição servem para selecionar possíveis referências, com revisão do escopo, da unidade de fornecimento e das condições antes de calcular diferenças.
+
 ```sh
 uv run public-spending triage \
   --consolidated-directory data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \
@@ -116,15 +122,43 @@ uv run python scripts/verify_validation.py data/triage/496135512e3246e3a693b569e
 
 Cada execução é offline e gera CSV e Parquet em `data/triage/<ID>/`. O verificador confere hashes dos arquivos de entrada, brutos e saídas, além de cobertura, identidade e ordenação da fila.
 
-## Dashboard e apresentação
+## Painel entregue para a disciplina
 
-**Próxima entrega prioritária:** um painel sobre os dados existentes, sem nova rodada geral de coleta ou auditoria. Partir de `category_coverage`, `group_selection`, `plot_observations` e `group_statistics`, além da cobertura consolidada.
+O painel local cobre **2022 a 30/11/2026**. A visão entre universidades tem **2.247 comparações exploratórias**, com 396 em 2022, 101 em 2023, 246 em 2024, 717 em 2025 e 787 em 2026. O filtro **Tipo de preço** permite examinar homologações e registros da Pesquisa de Preços. Cada comparação usa observações do mesmo tipo. A mediana das diferenças percentuais é de **−5,26%**, e **231** comparações têm preço da UFC acima do dobro da mediana externa. Com pelo menos três referências e duas universidades, a amostra passa a **712 comparações**, das quais **51** estão acima do dobro. O filtro mede o tamanho da amostra. A equivalência entre itens exige avaliação caso a caso. [Ampliação da coleta](../documentacao/incremento-2022-2026.md)
 
-1. Permitir navegar por ano, classe, CATMAT, conceito de preço e instituição, com preços, quantidades, descrições e fontes visíveis.
-2. Exibir as ausências e exclusões junto à cobertura. Mostrar os demais grupos descritos quando tiverem membros recuperáveis; as seis classes desta entrega são exemplos dirigidos, não o limite definitivo do painel.
-3. Identificar amostras pequenas como insuficientes para referência. Definir e testar suficiência por compras/instituições/fornecedores antes de habilitar sinalização; o painel descritivo pode funcionar enquanto isso.
-4. Preparar a narrativa e as figuras finais para a disciplina. Revisar documentos somente em casos cuja lacuna possa mudar uma conclusão apresentada.
+| Gráfico | Pergunta respondida | Seleção aplicada |
+|---|---|---|
+| Barras por classe | Em quais classes há mais comparações? | Classe |
+| Linha mensal | Em que meses as diferenças medianas mudam? | Mês |
+| Dispersão | Como a quantidade se relaciona com a diferença de preço? | Produto descrito, com CATMAT e unidade |
+| Mapa de calor | Quais combinações de classe e ano concentram diferenças de preço? | Classe e ano |
+| Mapa do Brasil | Em quais estados estão as unidades compradoras que sustentam as comparações? | Estado da unidade compradora de referência |
+| Rede bipartida | Quais universidades sustentam as comparações de cada classe? | Classe, universidade ou o vínculo entre ambas |
 
-Construir o dashboard sobre as tabelas consolidadas e os resultados exploratórios reproduzidos. Incluir filtros de ano, classe, produto, unidade, conceito de preço e instituição. Exibir cobertura e exclusões junto aos resultados, permitir consultar IDs/fontes e distinguir distribuição exploratória de equivalência documental confirmada.
+Todas as marcas selecionáveis na visão entre universidades atuam sobre os mesmos filtros. Os seis gráficos, os indicadores e a tabela são atualizados juntos. O mapa de calor mostra a mediana de cada célula e a quantidade de comparações no detalhe. A rede mostra as classes e universidades com mais comparações na seleção, com espessura proporcional às contagens dos vínculos. Os filtros de estado e universidade selecionam comparações que incluem uma referência compatível com a seleção e conservam a mediana calculada sobre cada amostra original.
 
-O projeto termina quando as visualizações explicarem as disparidades observadas e as limitações da comparação no recorte escolhido, com metodologia e dados rastreáveis. Não exige auditar individualmente todos os materiais comprados.
+O filtro **Categoria** mostra grupos em linguagem direta, como Informática (grupo 70) e Alimentos e bebidas (grupo 89). O filtro **Classe dentro da categoria** lista os nomes oficiais e mantém o código entre parênteses. As buscas também reconhecem nomes e códigos. A versão offline usa 711 classes do catálogo oficial, obtidas nas duas páginas da API. [Catálogo de classes do Compras.gov.br](https://dadosabertos.compras.gov.br/modulo-material/2_consultarClasseMaterial)
+
+O filtro **Unidade de fornecimento** passou de 124 rótulos de origem para 95 opções na visão entre universidades e de 74 para 59 no histórico. A padronização combina grafias, abreviações e medidas equivalentes do mesmo recipiente, incluindo a capacidade publicada em campo próprio. Embalagem e pacote de mesma medida declarada compartilham uma opção de navegação. Caixa, frasco e outras apresentações têm opções próprias. Os preços e a composição das amostras continuam vinculados à apresentação usada na análise. O detalhe e o CSV exibem a unidade original e o rótulo padronizado.
+
+O mapa usa a UF da unidade compradora registrada na fonte oficial. Para as referências originais, o vínculo usa compra, UASG, item, fornecedor e sequência do resultado. Foram localizados **6.821 vínculos de referência** nas **27 UFs**. Minas Gerais aparece em 900 comparações e o Rio Grande do Sul em 682. O mapa conta cada comparação uma vez por UF e informa referências e universidades distintas ao passar sobre o estado. Uma comparação pode aparecer em mais de uma UF. A cor mede cobertura da amostra. O contorno destacado indica o Ceará, UF da UFC. [Malha territorial do IBGE](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html)
+
+A aba **Histórico da UFC** reúne **404 pares de anos**, com 152 aumentos da mediana posterior. A aba **Cobertura e triagem** mostra **10.434 observações**, com 6.371 preços incluídos, 421 excluídos com preço e 3.642 sem preço observado. Onze itens sem preço na base original ganharam um registro de preço no período ampliado. O levantamento de itens sem preço e a triagem documental partem da coleta original de 2023 a 2025. A fila mantém 850 evidências selecionáveis por valor, e o detalhe da cobertura preserva os 1.204 registros de evidência.
+
+As tabelas permitem consultar IDs de compra, item e comparação, quantidades, composição da amostra e localizadores de origem. A exportação CSV respeita a seleção atual. O painel usa D3 7.9.0 distribuído com licença no HTML, com código em `dashboard/` e dados oriundos dos snapshots locais. [Documentação do D3](https://d3js.org/getting-started)
+
+```sh
+uv run python scripts/build_dashboard.py \
+  --consolidated data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \
+  --disparities data/disparities/6cdcca694e2e4aa4adcd453c770fcba9 \
+  --triage data/triage/496135512e3246e3a693b569ebbd3114 \
+  --increment data/period-increment/71c2937bfffc48ad893b7e39da91f91c
+
+uv run python scripts/build_dashboard.py --verify
+```
+
+Abra `data/dashboard/index.html` diretamente no navegador. A geração verifica a filiação e a integridade dos snapshots. O manifesto local permite conferir os arquivos do painel e `dashboard_data.json` contém os dados usados pelos gráficos. Para atualizar a versão distribuída pelo repositório, copie o HTML verificado para `docs/painel/index.html`. Os arquivos brutos de auditoria ficam em `data/`.
+
+## Revisão antes da apresentação
+
+Usar a diferença de cobertura entre anos e o efeito do filtro de amostra para explicar os limites das comparações. Priorizar a conferência documental dos poucos itens em que unidade, embalagem ou modelo possam mudar a interpretação. A fila de valores altos sem CATMAT permanece disponível para revisão descritiva. Um benchmark comparativo para esses itens depende de descrições técnicas e referências compatíveis.

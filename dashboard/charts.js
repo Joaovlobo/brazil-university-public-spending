@@ -1,0 +1,356 @@
+"use strict";
+
+const DashboardCharts = (() => {
+  const m = DashboardModel;
+  const blue = "#344fce", softBlue = "#a0aff3", below = "#13766f", above = "#ab4231";
+  const coverageColors = ["#435bd1", "#8a6417", "#657a97"];
+  const triageColors = ["#435bd1", "#8a6417", "#657a97"];
+  const mapLegend = [
+    ["#e9edf5", "Sem referência"], ["#ccd9fc", "1–9"],
+    ["#9bb3f4", "10–49"], ["#6485e5", "50–99"], ["#344fce", "100 ou mais"],
+  ];
+  const orientedMaps = new WeakMap();
+  const label = (value, max = 32) => value.length > max ? value.slice(0, max - 1) + "…" : value;
+  const view = id => d3.select("#" + id);
+
+  function empty(id, message = "Sem dados para a seleção.") {
+    view(id).selectAll("*").remove();
+    view(id).append("p").attr("class", "empty").text(message);
+  }
+
+  function frame(id, height, title, minWidth = 286) {
+    const plot = view(id);
+    plot.selectAll("*").remove();
+    const width = Math.max(minWidth, plot.node().clientWidth);
+    const svg = plot.append("svg")
+      .attr("viewBox", [0, 0, width, height]).attr("height", height)
+      .attr("aria-label", title);
+    return { svg, width, height };
+  }
+
+  function marks(selection, tooltip, select, focusable = () => 0) {
+    const tip = document.getElementById("tooltip");
+    const reveal = (text, x, y) => {
+      tip.textContent = text;
+      tip.hidden = false;
+      const left = Math.max(5, Math.min(x + 13, innerWidth - tip.offsetWidth - 8));
+      const top = Math.max(5, Math.min(y + 11, innerHeight - tip.offsetHeight - 8));
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    };
+    const hide = () => { tip.hidden = true; };
+    return selection.classed("mark", true).attr("role", "button")
+      .attr("tabindex", focusable).attr("aria-label", tooltip)
+      .on("pointermove", (event, row) => reveal(tooltip(row), event.clientX, event.clientY))
+      .on("pointerleave blur", hide)
+      .on("focus", function (_, row) {
+        const { left, top, width } = this.getBoundingClientRect();
+        reveal(tooltip(row), left + width / 2, top);
+      })
+      .on("click", (event, row) => { event.stopPropagation(); hide(); select(row); })
+      .on("keydown", (event, row) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          hide();
+          select(row);
+        }
+      });
+  }
+
+  function axis(svg, transform, drawing, css = "axis") {
+    return svg.append("g").attr("class", css).attr("transform", transform).call(drawing);
+  }
+
+  function text(svg, x, y, value, css = "axis-label") {
+    return svg.append("text").attr("class", css).attr("x", x).attr("y", y).text(value);
+  }
+
+  function classBars(id, rows, apply) {
+    if (!rows.length) return empty(id);
+    const groups = d3.rollups(rows, group => group.length, r => r.classCode)
+      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0])).slice(0, 7);
+    const { svg, width, height } = frame(id, 235, "Barras de comparações por classe");
+    const left = Math.min(190, Math.round(width * .40));
+    const x = d3.scaleLinear().domain([0, d3.max(groups, g => g[1])]).nice().range([left, width - 38]);
+    const y = d3.scaleBand().domain(groups.map(g => g[0])).range([8, height - 30]).padding(.28);
+    axis(svg, "translate(0," + (height - 30) + ")", d3.axisBottom(x).ticks(4).tickFormat(m.number));
+    groups.forEach(([code]) => {
+      text(svg, left - 7, y(code) + y.bandwidth() / 2, label(m.classShort(code), left > 145 ? 23 : 16))
+        .attr("text-anchor", "end").attr("dominant-baseline", "middle");
+    });
+    const series = marks(svg.selectAll("g.class-mark").data(groups).join("g").attr("class", "class-mark"),
+      ([code, count]) => m.classLabel(code) + "\n" + m.number(count) + " comparações",
+      ([code]) => apply({ classCode: code }));
+    series.append("rect").attr("class", "hit").attr("x", left)
+      .attr("y", ([code]) => y(code)).attr("height", y.bandwidth()).attr("rx", 4)
+      .attr("width", ([, count]) => Math.max(x(count) - left, 1)).attr("fill", blue);
+    series.append("text").attr("class", "mark-text").attr("fill", "#263550")
+      .attr("x", ([, count]) => x(count) + 4).attr("y", ([code]) => y(code) + y.bandwidth() / 2)
+      .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
+  }
+
+  function timeline(id, rows, history, apply, years) {
+    if (!rows.length) return empty(id);
+    const { svg, width, height } = frame(id, 235, "Linha de medianas das diferenças por período");
+    const margin = { left: 64, right: 27, top: 12, bottom: 40 };
+    const key = row => history ? row.year : row.date.slice(0, 7);
+    const periods = history ? years : years.flatMap(year =>
+      d3.range(1, 13).map(month => year + "-" + String(month).padStart(2, "0")));
+    const data = d3.rollup(rows, group => ({ count: group.length, value: d3.median(group, r => r.delta) }), key);
+    const points = periods.map(period => ({ period, ...data.get(period) }));
+    const plotted = points.filter(point => point.count);
+    if (!plotted.length) return empty(id, "Seleção sem datas disponíveis.");
+    const x = d3.scalePoint().domain(periods).range([margin.left, width - margin.right]).padding(.3);
+    const min = Math.min(-10, d3.min(plotted, d => d.value));
+    const max = Math.max(10, d3.max(plotted, d => d.value));
+    const y = d3.scaleLinear().domain([min, max]).nice().range([height - margin.bottom, margin.top]);
+    const ticks = (history ? periods : periods.filter(period =>
+      period.endsWith("-01") || (width >= 450 && period.endsWith("-07"))));
+    axis(svg, "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).ticks(4).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
+    svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#8293b0").attr("stroke-dasharray", "4 4");
+    axis(svg, "translate(" + margin.left + ",0)", d3.axisLeft(y).ticks(4).tickFormat(d => m.compact.format(d) + "%"));
+    axis(svg, "translate(0," + (height - margin.bottom) + ")",
+      d3.axisBottom(x).tickValues(ticks).tickFormat(p => history ? p : (
+        p.endsWith("-01") ? p.slice(0, 4) : "jul.")));
+    const line = d3.line().defined(d => d.count).x(d => x(d.period)).y(d => y(d.value));
+    svg.append("path").attr("d", line(points)).attr("fill", "none").attr("stroke", blue).attr("stroke-width", 2);
+    const point = marks(svg.selectAll("circle.period-mark").data(plotted).join("circle")
+      .attr("class", "period-mark hit"),
+      d => d.period + "\nMediana: " + m.pct(d.value) + " · " + m.number(d.count) + " comparações",
+      d => apply(history ? { year: d.period } : { period: d.period, year: d.period.slice(0, 4) }));
+    point.attr("cx", d => x(d.period)).attr("cy", d => y(d.value))
+      .attr("r", 6).attr("fill", blue).attr("stroke", "#fff").attr("stroke-width", 1.5);
+  }
+
+  function scatter(id, rows, history, apply) {
+    const basis = history ? "baseline" : "quantity";
+    const points = rows.filter(r => r[basis] > 0 && Number.isFinite(r.delta));
+    if (!points.length) return empty(id, "Seleção sem valores positivos no eixo horizontal.");
+    const { svg, width, height } = frame(id, 267, "Dispersão entre a diferença de preço e " +
+      (history ? "a mediana anterior" : "a quantidade"));
+    const margin = { left: 63, right: 18, top: 12, bottom: 51 };
+    const xmin = d3.min(points, d => d[basis]), xmax = d3.max(points, d => d[basis]);
+    const x = d3.scaleLog().domain([xmin / 1.14, xmax * 1.14])
+      .range([margin.left, width - margin.right]);
+    const y = d3.scaleSymlog().constant(20)
+      .domain([Math.min(-15, d3.min(points, d => d.delta)), Math.max(15, d3.max(points, d => d.delta))])
+      .range([height - margin.bottom, margin.top]);
+    const yticks = [-100, -50, -10, 0, 10, 50, 100, 500, 2000, 10000, 50000, 100000]
+      .filter(value => d3.min(y.domain()) <= value && value <= d3.max(y.domain()))
+      .filter((value, _, all) => !all.some(previous => previous < value && y(previous) - y(value) < 15));
+    const xticks = x.ticks(5).filter(value => {
+      const exponent = Math.log10(value);
+      return Math.abs(exponent - Math.round(exponent)) < .000001;
+    });
+    axis(svg, "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).tickValues(yticks).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
+    svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#8293b0").attr("stroke-dasharray", "4 4");
+    axis(svg, "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).tickValues(yticks).tickFormat(d => m.compact.format(d) + "%"));
+    axis(svg, "translate(0," + (height - margin.bottom) + ")",
+      d3.axisBottom(x).tickValues(xticks.length ? xticks : [xmin]).tickFormat(d => m.compact.format(d)));
+    text(svg, (margin.left + width - margin.right) / 2, height - 8,
+      history ? "Mediana anterior em R$ · escala log" : "Quantidade · escala log").attr("text-anchor", "middle");
+    const series = marks(svg.selectAll("circle.scatter-point").data(points).join("circle")
+      .attr("class", "scatter-point hit"),
+      row => label(row.description || "Item", 88) + "\n" + m.pct(row.delta) + " · " +
+        (history ? m.money(row.baseline) : m.number(row.quantity) + " " + (row.unit || "")),
+      row => apply({ product: row.product }), (_, index) => index < 24 ? 0 : -1);
+    series.attr("cx", d => x(d[basis])).attr("cy", d => y(d.delta))
+      .attr("r", points.length > 120 ? 3.9 : 5.6).attr("opacity", points.length > 120 ? .67 : .88)
+      .attr("fill", d => d.delta === 0 ? "#676d85" : d.delta > 0 ? above : below)
+      .attr("stroke", "#fff").attr("stroke-width", .75);
+  }
+
+  function heatmap(id, rows, apply, years) {
+    if (!rows.length) return empty(id);
+    const classes = d3.rollups(rows, subset => subset.length, r => r.classCode)
+      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0])).slice(0, 6).map(([code]) => code);
+    const visibleYears = years.filter(year => rows.some(r => r.year === year));
+    const aggregate = d3.rollup(rows, cell => ({
+      count: cell.length, median: d3.median(cell, r => r.delta),
+    }), r => r.classCode, r => r.year);
+    const cells = classes.flatMap(code => visibleYears.map(year => ({
+      code, year, ...aggregate.get(code)?.get(year),
+    })));
+    const { svg, width, height } = frame(id, 267, "Mapa de calor por classe e ano");
+    const left = Math.min(186, Math.round(width * .39));
+    const x = d3.scaleBand().domain(visibleYears).range([left, width - 8]).padding(.06);
+    const y = d3.scaleBand().domain(classes).range([26, height - 38]).padding(.09);
+    const fill = d3.scaleLinear().domain([-100, 0, 100]).range(["#a6d8cf", "#f1f4fa", "#efb2a4"]).clamp(true);
+    for (const code of classes) {
+      text(svg, left - 7, y(code) + y.bandwidth() / 2, label(m.classShort(code), left > 145 ? 22 : 15))
+        .attr("text-anchor", "end").attr("dominant-baseline", "middle");
+    }
+    visibleYears.forEach(year => text(svg, x(year) + x.bandwidth() / 2, 15, year).attr("text-anchor", "middle"));
+    const series = svg.selectAll("g.heat-cell").data(cells).join("g")
+      .attr("class", "heat-cell").attr("transform", d => "translate(" + x(d.year) + "," + y(d.code) + ")");
+    series.append("rect").attr("class", "hit").attr("width", x.bandwidth()).attr("height", y.bandwidth())
+      .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "#f7f8fc");
+    series.append("text").attr("class", "mark-text").attr("fill", "#283651")
+      .attr("x", x.bandwidth() / 2).attr("y", y.bandwidth() / 2)
+      .attr("dominant-baseline", "middle").attr("text-anchor", "middle").text(d => d.count ? m.pct(d.median) : "—");
+    marks(series.filter(d => d.count),
+      d => m.classLabel(d.code) + " · " + d.year + "\nMediana: " + m.pct(d.median) + " · " + m.number(d.count) + " comparações",
+      d => apply({ classCode: d.code, year: d.year }));
+    const legends = [[-100, "−100%"], [0, "0%"], [100, "+100% ou mais"]];
+    const guide = svg.append("g").attr("transform", "translate(" + Math.max(7, width - 261) + "," + (height - 16) + ")");
+    legends.forEach(([value, title], i) => {
+      const offset = [0, 74, 128][i];
+      guide.append("rect").attr("x", offset).attr("y", -10).attr("width", 12).attr("height", 12)
+        .attr("rx", 2).attr("fill", fill(value));
+      text(guide, offset + 16, 1, title, "chart-legend");
+    });
+  }
+
+  function geographicMap(id, geography, entries, target, apply) {
+    if (!orientedMaps.has(geography)) {
+      // A projeção esférica do D3 espera exteriores no sentido horário e furos no oposto.
+      const polygon = rings => rings.map((ring, index) => {
+        const clockwise = d3.geoArea({ type: "Polygon", coordinates: [ring] }) < 2 * Math.PI;
+        return clockwise === (index === 0) ? ring : [...ring].reverse();
+      });
+      orientedMaps.set(geography, {
+        ...geography, features: geography.features.map(feature => ({
+          ...feature, geometry: {
+            ...feature.geometry,
+            coordinates: feature.geometry.type === "Polygon" ? polygon(feature.geometry.coordinates) :
+              feature.geometry.coordinates.map(polygon),
+          },
+        })),
+      });
+    }
+    const map = orientedMaps.get(geography);
+    const { svg, width } = frame(id, 380, "Mapa das referências por estado");
+    const height = width < 420 ? 325 : 420;
+    svg.attr("viewBox", [0, 0, width, height]);
+    const projection = d3.geoMercator().fitExtent([[14, 12], [width - 14, height - 12]], map);
+    const path = d3.geoPath(projection);
+    const states = new Map(entries.map(entry => [entry.uf, entry]));
+    const color = d3.scaleThreshold().domain([1, 10, 50, 100]).range(mapLegend.map(([fill]) => fill));
+    const name = ({ properties }) => properties.name + " · " + properties.uf;
+    const tooltip = feature => {
+      const stats = states.get(feature.properties.uf);
+      return name(feature) + "\n" + m.number(stats.comparisons) + " comparações\n" +
+        m.number(stats.universities) + " universidades · " + m.number(stats.references) + " referências distintas";
+    };
+    const choose = ({ properties }) => apply({ state: properties.uf });
+    const regions = svg.append("g").selectAll("path").data(map.features).join("path")
+      .attr("class", "map-state hit").attr("data-uf", d => d.properties.uf)
+      .attr("d", path).attr("fill", d => color(states.get(d.properties.uf)?.comparisons || 0))
+      .attr("stroke", "#fff").attr("stroke-width", 1.1);
+    marks(regions.filter(d => states.has(d.properties.uf)), tooltip, choose);
+    regions.filter(d => !states.has(d.properties.uf)).append("title")
+      .text(d => name(d) + " · Sem referência na seleção");
+    const home = map.features.find(feature => feature.properties.uf === target);
+    if (home) svg.append("path").attr("d", path(home)).attr("fill", "none")
+      .attr("stroke", "#172b70").attr("stroke-width", 2.2).attr("pointer-events", "none");
+    // O Distrito Federal tem uma área pequena na escala nacional.
+    if (states.has("DF")) {
+      const district = map.features.find(feature => feature.properties.uf === "DF");
+      const [x, y] = projection(district.properties.centroide);
+      marks(svg.append("circle").datum(district).attr("class", "map-district hit"),
+        tooltip, choose, () => -1).attr("cx", x).attr("cy", y).attr("r", 5)
+        .attr("fill", color(states.get("DF").comparisons)).attr("stroke", "#fff")
+        .attr("stroke-width", 1.25);
+    }
+    for (const feature of map.features) {
+      const { uf, centroide } = feature.properties;
+      const [x, y] = projection(centroide);
+      if ((path.area(feature) > 420 && states.has(uf)) || uf === target) {
+        text(svg, x, y + 4, uf, "state-name").attr("text-anchor", "middle");
+      }
+    }
+  }
+
+  function network(id, rows, institutions, filters, apply) {
+    if (!rows.length) return empty(id);
+    const graph = m.network(rows, filters);
+    if (!graph.links.length) return empty(id, "Seleção sem vínculos institucionais.");
+    const { svg, width, height } = frame(id, Math.max(215, graph.universities.length * 29 + 49),
+      "Rede entre classes de materiais e instituições de referência", 590);
+    const start = width * .28, end = width * .66;
+    const yClass = d3.scalePoint().domain(graph.classes.map(d => d[0])).range([41, height - 13]).padding(.22);
+    const yUniversity = d3.scalePoint().domain(graph.universities.map(d => d[0])).range([41, height - 13]).padding(.22);
+    const bend = d3.linkHorizontal().x(d => d[0]).y(d => d[1]);
+    const scale = d3.scaleSqrt().domain([1, Math.max(2, d3.max(graph.links, d => d.count))]).range([1, 13]);
+    const line = d => bend({ source: [start, yClass(d.classCode)], target: [end, yUniversity(d.institution)] });
+    const edge = marks(svg.selectAll("g.network-link").data(graph.links).join("g").attr("class", "network-link"),
+      d => m.classLabel(d.classCode) + " · " + institutions[d.institution] + "\n" + m.number(d.count) + " comparações",
+      d => apply({ classCode: d.classCode, institution: d.institution }));
+    edge.append("path").attr("class", "hit").attr("d", line).attr("fill", "none")
+      .attr("stroke", softBlue).attr("stroke-opacity", .7).attr("stroke-width", d => scale(d.count));
+    edge.append("path").attr("class", "link-hit").attr("d", line);
+    text(svg, start - 12, 18, "Classes").attr("text-anchor", "end").attr("font-weight", 700);
+    text(svg, end + 12, 18, "Universidades").attr("font-weight", 700);
+    function nodes(key, list, x, y, read, anchor) {
+      const left = anchor === "end";
+      const series = marks(svg.selectAll("g." + key + "-node").data(list).join("g").attr("class", key + "-node")
+        .attr("transform", d => "translate(" + x + "," + y(d[0]) + ")"),
+        d => read(d[0]) + "\n" + m.number(d[1]) + " comparações na seleção", d => apply({ [key]: d[0] }));
+      series.append("circle").attr("class", "hit").attr("r", 6.4).attr("fill", blue);
+      series.append("text").attr("class", "axis-label").attr("x", left ? -11 : 11)
+        .attr("text-anchor", anchor).attr("dominant-baseline", "middle")
+        .text(d => label(read(d[0]), left ? Math.floor(start / 7.4) - 2 : Math.floor((width - end) / 7.4) - 2));
+    }
+    nodes("classCode", graph.classes, start, yClass, m.classShort, "end");
+    nodes("institution", graph.universities, end, yUniversity, code => institutions[code], "start");
+  }
+
+  function coverageBars(id, rows, apply) {
+    if (!rows.length) return empty(id);
+    const keys = Object.keys(m.coverageNames);
+    const grouped = d3.rollup(rows, group => group.length, m.scopeYear, r => r.coverage);
+    const counts = [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([year, group]) => ({
+      year, ...Object.fromEntries(keys.map(key => [key, group.get(key) || 0])),
+    }));
+    const { svg, width, height } = frame(id, 243, "Barras empilhadas de cobertura por ano");
+    const left = width > 420 ? 92 : 73, right = 12, bottom = 49;
+    const x = d3.scaleLinear().domain([0, d3.max(counts, d => d3.sum(keys, key => d[key]))])
+      .nice().range([left, width - right]);
+    const y = d3.scaleBand().domain(counts.map(d => d.year)).range([6, height - bottom]).padding(.28);
+    axis(svg, "translate(0," + (height - bottom) + ")", d3.axisBottom(x).ticks(4).tickFormat(m.number));
+    counts.forEach(row => text(svg, left - 8, y(row.year) + y.bandwidth() / 2, m.labelForYear(row.year))
+      .attr("text-anchor", "end").attr("dominant-baseline", "middle"));
+    const pile = d3.stack().keys(keys)(counts);
+    const segments = pile.flatMap((part, i) => part.filter(d => d[1] > d[0])
+      .map(d => ({ start: d[0], end: d[1], year: d.data.year, key: part.key, color: coverageColors[i] })));
+    marks(svg.selectAll("rect.coverage-mark").data(segments).join("rect").attr("class", "coverage-mark hit"),
+      d => m.labelForYear(d.year) + " · " + m.coverageNames[d.key] + "\n" + m.number(d.end - d.start) + " observações",
+      d => apply({ year: d.year, coverage: d.key }))
+      .attr("x", d => x(d.start)).attr("y", d => y(d.year)).attr("height", y.bandwidth())
+      .attr("width", d => Math.max(1, x(d.end) - x(d.start))).attr("fill", d => d.color);
+    text(svg, left, height - 6, "Observações da UFC");
+  }
+
+  function triageDonut(id, rows, apply) {
+    const missing = rows.filter(r => r.triage);
+    if (!missing.length) return empty(id, "Nenhum item da triagem nesta seleção.");
+    const keys = Object.keys(m.triageNames);
+    const data = d3.rollup(missing, group => group.length, r => r.triage);
+    const { svg, width, height } = frame(id, 243, "Rosca de encaminhamento dos itens da triagem");
+    const radius = Math.min(width * .26, 91);
+    const center = [radius + 8, height / 2];
+    const wedges = d3.pie().sort(null).value(d => d.count)(keys
+      .map((key, i) => ({ key, count: data.get(key) || 0, color: triageColors[i] })).filter(d => d.count));
+    const arc = d3.arc().innerRadius(radius * .64).outerRadius(radius).padAngle(.016);
+    marks(svg.append("g").attr("transform", "translate(" + center.join(",") + ")")
+      .selectAll("path").data(wedges).join("path").attr("class", "triage-mark hit"),
+      d => m.triageNames[d.data.key] + "\n" + m.number(d.data.count) + " itens",
+      d => apply({ triage: d.data.key }))
+      .attr("d", arc).attr("fill", d => d.data.color);
+    text(svg, center[0], center[1] + 6, m.number(missing.length), "mark-text")
+      .attr("text-anchor", "middle").attr("fill", "#283651");
+    keys.forEach((key, i) => {
+      const x = center[0] + radius + 11, y = 84 + i * 34;
+      svg.append("rect").attr("x", x).attr("y", y - 11).attr("width", 11).attr("height", 11)
+        .attr("rx", 2).attr("fill", triageColors[i]);
+      text(svg, x + 16, y - 1, label(m.triageNames[key], width > 395 ? 28 : 17) + " (" + m.number(data.get(key) || 0) + ")");
+    });
+  }
+
+  return { classBars, coverageBars, geographicMap, heatmap, mapLegend, network, scatter, timeline, triageDonut };
+})();

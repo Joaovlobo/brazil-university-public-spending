@@ -1,6 +1,10 @@
 # Public Spending Intelligence — aquisição e exploração de preços
 
-Pipeline Python para compras da UFC de **2023, 2024 e 2025**, voltada à preparação de comparações de preços entre itens equivalentes e outras universidades. [Objetivo e recorte](docs/analysis_scope.md). Escopo atual: coleta, consolidação, exploração e visualizações reproduzíveis; o painel interativo permanece como próxima etapa. UASG 153045 e órgão cadastral 26233 confirmados em 09/11/2026 na API oficial. [Inventário técnico](docs/api_inventory.md) contém parâmetros, campos, paginação e limitações.
+Pipeline Python e painel interativo em D3 para analisar compras da UFC de **2022 a 30/11/2026**. O painel reúne comparações com outras universidades, histórico da UFC, cobertura e triagem de valores. UASG 153045 e órgão cadastral 26233 confirmados em 09/11/2026 na API oficial. [Objetivo e recorte original](docs/analysis_scope.md) · [Ampliação para 2022–2026](documentacao/incremento-2022-2026.md)
+
+## Painel interativo
+
+Na página do arquivo HTML no GitHub, use **Download raw file** e abra o arquivo baixado no navegador. A versão inicial funciona offline e inclui gráficos coordenados, mapa de cobertura por estado, categorias por nome, unidades de fornecimento padronizadas e exportação CSV. O código da interface está em `dashboard/`. [Painel em HTML](docs/painel/index.html) · [Resultados, reprodução e verificação](docs/next_steps.md#painel-entregue-para-a-disciplina)
 
 ## Exploração e primeiras visualizações concluídas
 
@@ -21,7 +25,7 @@ O relatório está em `data/exploration/56a8ad04027344068de36773c6c1537e/report.
 
 ## Triagem dos itens sem preço consolidado
 
-O comando offline `triage` recupera resultados homologados e itens de contrato por vínculo exato. A execução atual levou **791 itens sem CATMAT** à fila de revisão por valor, com quantidade, tipo de preço, situação e fonte consultável. As quatro tabelas em CSV e Parquet registram a cobertura e a origem dos valores. [Tabelas, critérios e comandos de reprodução](docs/next_steps.md#triagem-dos-itens-sem-preço-na-base-consolidada)
+O comando offline `triage` recupera resultados homologados e itens de contrato por vínculo exato. A execução atual levou **791 itens sem CATMAT** à fila de revisão por valor, com quantidade, tipo de preço, situação e fonte consultável. As quatro tabelas em CSV e Parquet servem ao painel de cobertura e à revisão dos valores. [Tabelas, critérios e comandos de reprodução](docs/next_steps.md#triagem-dos-itens-sem-preço-na-base-consolidada)
 
 ## Consolidação concluída
 
