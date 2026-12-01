@@ -73,6 +73,7 @@ def months(start: date, end: date) -> list[str]:
     return result
 
 
+# Identifica os períodos divulgados para download pelo Portal da Transparência.
 def announced_months(html: str) -> set[str]:
     return {
         year + month
@@ -164,6 +165,7 @@ def archive_rows(path: Path, dataset: str, month: str, uasg: str, url: str):
             )
 
 
+# Interpreta a representação numérica do portal como valor decimal.
 def decimal_br(value: str | None) -> Decimal | None:
     if not value:
         return None
@@ -174,6 +176,7 @@ def decimal_br(value: str | None) -> Decimal | None:
         return None
 
 
+# Vincula as linhas do portal aos itens usando os identificadores disponíveis.
 def link_rows(rows, source: Path, run_id: str):
     directory = source / "processed" / run_id
     items = {}
@@ -217,6 +220,7 @@ def link_rows(rows, source: Path, run_id: str):
         }
 
 
+# Organiza os arquivos mensais do portal e registra a origem dos vínculos encontrados.
 def collect_transparency(
     source: Path, run_id: str, output: Path, *, offline: bool = False
 ) -> dict[str, Any]:
@@ -354,6 +358,7 @@ def collect_transparency(
                                 except httpx.TransportError:
                                     if attempt == 2:
                                         raise
+                            # Registra o ZIP concluído pelo hash e atualiza o ponteiro usado na próxima execução.
                             checksum = digest(partial)
                             path = cache / f"{dataset}-{month}-{checksum}.zip"
                             partial.replace(path)
@@ -403,6 +408,7 @@ def collect_transparency(
                     for r in records(source / "processed" / run_id / f"{name}.parquet")
                 }
             )
+        # A cobertura de cada item considera apenas vínculos exatos entre item e compra.
         linked_counts = Counter(
             r["item_id"] for r in links if r["link_status"] == "exact_item_and_purchase"
         )

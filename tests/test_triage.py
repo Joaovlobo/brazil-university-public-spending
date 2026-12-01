@@ -10,6 +10,7 @@ from public_spending.analysis.triage import (
 )
 
 
+# Exercita os campos de valor do portal e as repetições de um evento contratual.
 def test_portal_unit_total_and_repeated_contract_observations():
     item = {
         "item_id": "I-1",
@@ -76,6 +77,7 @@ def test_portal_unit_total_and_repeated_contract_observations():
     ]
 
 
+# Apresenta valores conflitantes para conferir o encaminhamento do contrato à revisão.
 def test_conflicting_versions_of_a_contract_require_review():
     first = {
         "event_id": "event",
@@ -97,6 +99,7 @@ def test_conflicting_versions_of_a_contract_require_review():
     assert all(r["reasons"] == ["contract_versions_differ"] for r in rows)
 
 
+# Varia a descrição, o tipo de preço e a identidade da compra para testar os agrupamentos.
 def test_candidate_groups_depend_on_text_price_type_and_distinct_purchases(
     tmp_path: Path,
 ):

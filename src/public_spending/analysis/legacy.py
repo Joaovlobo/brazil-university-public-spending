@@ -54,6 +54,7 @@ FIELDS = (
 )
 
 
+# Interpreta somente os formatos numéricos reconhecidos na fonte legada.
 def number(value: Any) -> Decimal | None:
     # O contrato observado usa ponto decimal; separadores ambíguos não são inferidos.
     if value is None or not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", str(value).strip()):
@@ -65,6 +66,7 @@ def number(value: Any) -> Decimal | None:
         return None
 
 
+# Extrai o documento do fornecedor quando ele está explícito no registro.
 def supplier_identifier(value: Any) -> str | None:
     text = str(value or "").strip()
     if re.fullmatch(r"\d{11}|\d{14}", text):
@@ -118,6 +120,7 @@ def proposed_identity(
     return candidate, evidence
 
 
+# Avalia cada compra legada e registra a evidência e os motivos da decisão.
 def inspect_legacy(
     observation: dict[str, Any],
     items: list[dict[str, Any]],
@@ -313,6 +316,7 @@ def inspect_legacy(
     }
 
 
+# Verifica os arquivos usados na recuperação antes de ler as observações.
 def checked_inputs(analysis: Path, enrichment: Path, documents: Path) -> dict[str, Any]:
     base = verified_analysis(analysis)
     extra = verified_artifact(enrichment, "enrichment_manifest.json")
@@ -338,6 +342,7 @@ def checked_inputs(analysis: Path, enrichment: Path, documents: Path) -> dict[st
     return base
 
 
+# Recupera a evidência legada e exporta as decisões com a origem de cada registro.
 def recover_legacy(
     analysis: Path,
     enrichment: Path,

@@ -25,6 +25,7 @@ PARAMETERS = {
 }
 
 
+# Prepara uma observação-base para exercitar as regras da consolidação.
 def canonical(oid="t1", role="target", **updates):
     factory = reference if role == "reference" else observation
     row = observation_record(
@@ -168,6 +169,7 @@ def test_price_concepts_years_and_packaging_stay_separate(inputs, tmp_path):
     assert summary["validated_benchmarks"] == 0
 
 
+# Verifica a contagem por evento e o tratamento de versões com valores conflitantes.
 @pytest.mark.parametrize("conflict", [False, True])
 def test_repeated_event_is_never_counted_twice_and_conflicts_are_excluded(
     inputs, tmp_path, conflict
@@ -189,6 +191,7 @@ def test_repeated_event_is_never_counted_twice_and_conflicts_are_excluded(
         assert result["counts"]["target_included"] == 1
 
 
+# Altera os artefatos de teste para verificar se a conferência identifica mudanças.
 def test_verification_detects_changed_outputs_and_inputs(inputs, tmp_path):
     analysis, stage2 = inputs
     result = consolidate(analysis, stage2, tmp_path / "output")

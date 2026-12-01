@@ -19,6 +19,7 @@ from public_spending.analysis.run import analyze, deduplicate_references, digest
 START, END = "2023-01-01", "2025-12-31"
 
 
+# Prepara uma observação-base que pode receber variações específicas para cada caso.
 def observation(**updates):
     row = {
         "item_id": "target",
@@ -127,6 +128,7 @@ def test_conflicting_unit_evidence_is_not_converted():
     assert unit(observation(structured_unit_capacity=Decimal(-1)))["status"] != "known"
 
 
+# Distingue divergência explícita de especificação de casos que precisam de revisão.
 def test_exact_specification_conflict_is_rejected_but_ranges_need_review():
     target = observation(description_original="Computador, memória RAM: 16 GB")
     ref = reference(description_original="Computador, memória RAM: 8 GB")
@@ -241,6 +243,7 @@ def test_duplicate_observation_preserves_origins_and_does_not_create_independenc
     assert deduplicate_references([first, second])[0]["duplicate_conflict"]
 
 
+# Prepara o conjunto local que reproduz os insumos de uma execução analítica.
 def snapshot(root):
     directory = root / "processed/test"
     reports = root / "reports"

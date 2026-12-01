@@ -23,6 +23,7 @@ def save(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, default=str))
 
 
+# Prepara um parecer-base com as dimensões e evidências exigidas pela segunda etapa.
 def review(tmp_path: Path, decision: str = "accepted", author: str = "primary") -> dict:
     proof = tmp_path / "official.json"
     proof.write_text('{"item":"i1","unit":"litro"}')
@@ -95,6 +96,7 @@ def test_structured_page_locator_is_preserved_in_independent_evidence(tmp_path):
     validate_review(row, row, {})
 
 
+# Exercita a independência dos revisores e o tratamento de decisões conflitantes.
 def test_distinct_reviewers_and_unresolved_disagreement(tmp_path):
     a = review(tmp_path)
     with pytest.raises(ValueError, match="distintos"):
@@ -113,6 +115,7 @@ def test_coverage_does_not_label_unreviewed_pairs_as_documentary_findings():
     )
 
 
+# Prepara uma análise local com os insumos esperados pela liberação da etapa.
 @pytest.fixture
 def snapshot(tmp_path):
     analysis, packet, text = (
@@ -268,6 +271,7 @@ def change_decision(snapshot: dict, decision: str) -> None:
     save(directory / "freeze.json", pin)
 
 
+# Confere a liberação por observação e a cobertura do conjunto de itens-alvo.
 def test_release_is_individual_keeps_prices_types_and_full_target_coverage(snapshot):
     result = finalize(**snapshot)
     dest = Path(result["directory"])

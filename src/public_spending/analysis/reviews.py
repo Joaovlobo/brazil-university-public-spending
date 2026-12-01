@@ -46,6 +46,7 @@ REVIEW_FIELDS = (
 )
 
 
+# Verifica as decisões, as dimensões avaliadas e os vínculos com a evidência de cada par.
 def validate_reviews(
     pairs: list[dict[str, Any]],
     history: list[dict[str, Any]],
@@ -154,6 +155,7 @@ def validate_reviews(
     return active, documents
 
 
+# Incorpora os pareceres validados às tabelas da análise e preserva o histórico.
 def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]:
     source, review_file, output = (
         source.resolve(),

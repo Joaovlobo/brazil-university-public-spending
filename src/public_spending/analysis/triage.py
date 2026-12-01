@@ -166,6 +166,7 @@ def amount_text(value: str | None):
     return None
 
 
+# Extrai os campos usados para avaliar a evidência dos registros oficiais de compras.
 def official_evidence(row: dict, item: dict, source: Path) -> dict:
     raw = json.loads(row["original_fields"])
     value = row["homologated_unit_price"]
@@ -206,6 +207,7 @@ def official_evidence(row: dict, item: dict, source: Path) -> dict:
     }
 
 
+# Extrai os campos correspondentes dos arquivos do Portal da Transparência.
 def portal_evidence(row: dict, item: dict, headers: list[dict]) -> dict:
     raw = json.loads(row["original_fields"])
     contract = row["resource"] == "ITEMCOMPRA"
@@ -271,6 +273,7 @@ def portal_evidence(row: dict, item: dict, headers: list[dict]) -> dict:
     }
 
 
+# Avalia o que os campos disponíveis sustentam sobre o preço observado.
 def assess_evidence(row: dict, start: str, end: str) -> None:
     reasons = row["reasons"]
     flags = []
@@ -303,6 +306,7 @@ def assess_evidence(row: dict, start: str, end: str) -> None:
     )
 
 
+# Agrupa as observações contratuais e encaminha as versões conflitantes para revisão.
 def resolve_contract_events(evidence: list[dict]) -> None:
     contracts = defaultdict(list)
     for row in evidence:
@@ -352,6 +356,7 @@ def comparison_key(row: dict) -> tuple | None:
     )
 
 
+# Forma grupos candidatos mantendo distintos os tipos de preço e as compras.
 def comparison_candidates(
     eligible: list[dict], consolidated: Path, source: Path, parameters: dict
 ) -> list[dict]:
@@ -424,6 +429,7 @@ def describe_coverage(items: list[dict], evidence: list[dict]) -> list[dict]:
     return coverage
 
 
+# Monta a fila de pendências da triagem com os motivos de cada caso.
 def make_queue(eligible: list[dict]) -> list[dict]:
     buckets = defaultdict(list)
     for row in eligible:
@@ -439,12 +445,14 @@ def make_queue(eligible: list[dict]) -> list[dict]:
     ]
 
 
+# Reúne os registros de origem usados para conferir os casos.
 def collect_evidence(
     consolidated: Path, source: Path, processed: Path, portal: Path, parameters: dict
 ) -> tuple[list[dict], list[dict]]:
     items = {}
     for name in ("direct_items", "legacy_items", "items"):
         items.update({item_key(r): r for r in records(processed / f"{name}.parquet")})
+    # Parte dos itens excluídos da consolidação para investigar a falta de preço na base limpa.
     cohort = {}
     for row in records(consolidated / "excluded_observations.parquet"):
         if row["role"] != "target" or positive(row["price_original"]):
@@ -483,6 +491,7 @@ def collect_evidence(
         for row in records(processed / "results.parquet")
         if item_key(row) in cohort
     ]
+    # Seleciona os vínculos de itens usados para acrescentar evidência do Portal da Transparência.
     linked_rows = [
         r
         for r in records(portal / "portal_item_links.parquet")
@@ -555,6 +564,7 @@ def verify_files(paths: dict[str, str]) -> None:
             raise ValueError(f"Arquivo de origem alterado: {location}")
 
 
+# Produz o inventário, as decisões da triagem e o manifesto de rastreabilidade.
 def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
     consolidated, portal, output = (p.resolve() for p in (consolidated, portal, output))
     verify_consolidation(consolidated)
@@ -602,6 +612,7 @@ def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
         consolidated, source, processed, portal, parameters
     )
     eligible = [r for r in evidence if r["evidence_status"] == "triage_ready"]
+    # Gera os grupos candidatos com as evidências que passaram pelos critérios da triagem.
     candidates = comparison_candidates(eligible, consolidated, source, parameters)
     queue = make_queue(eligible)
     coverage = describe_coverage(items, evidence)
@@ -616,6 +627,7 @@ def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
         r["raw_path"] for r in evidence if r.get("member") and r["raw_path"]
     }
     inputs.update({path: archives[path] for path in portal_paths})
+    # Inclui no manifesto os arquivos brutos citados pelas evidências e pelos candidatos.
     raw_paths = {r["raw_path"] for r in evidence + candidates if r["raw_path"]} | {
         r["item_raw_path"] for r in coverage if r["item_raw_path"]
     }
@@ -685,6 +697,7 @@ def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
     return {"directory": str(dest), "triage_run_id": triage_id, **summary}
 
 
+# Reconfere a integridade dos arquivos resultantes e de suas entradas registradas.
 def verify_triage(directory: Path) -> dict:
     manifest = verified_artifact(directory, MANIFEST)
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

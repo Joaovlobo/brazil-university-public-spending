@@ -56,6 +56,7 @@ def number(value) -> str:
     return f"{value:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+# Finaliza a figura e grava o arquivo no destino do relatório.
 def finish(fig, dest: Path, name: str, note: str) -> None:
     # Reserve a physical margin so footnotes never share tick/axis labels.
     bottom = 0.55 / fig.get_figheight()
@@ -78,6 +79,7 @@ def unit_label(code: str) -> str:
     }.get(code, code)
 
 
+# Mostra a cobertura das observações nas categorias registradas pela análise.
 def coverage_plot(dest: Path, rows: list[dict]) -> None:
     years = sorted({r["analysis_year"] for r in rows})
     statuses = (
@@ -123,6 +125,7 @@ def coverage_plot(dest: Path, rows: list[dict]) -> None:
     )
 
 
+# Visualiza como as observações se distribuem pelas categorias de material.
 def category_plot(dest: Path, rows: list[dict]) -> None:
     shown = rows[:10]
     labels = [r["catalog_class"] for r in shown]
@@ -156,6 +159,7 @@ def category_plot(dest: Path, rows: list[dict]) -> None:
     )
 
 
+# Mostra a disponibilidade de dados nos recortes usados no relatório.
 def availability_plot(dest: Path, rows: list[dict]) -> None:
     keys = sorted({(r["analysis_year"], r["price_type"]) for r in rows})
     statuses = (
@@ -201,6 +205,7 @@ def panel_title(group: dict) -> str:
     )
 
 
+# Apresenta as distribuições de preços e quantidades dos grupos selecionados.
 def product_plots(dest: Path, selection: list[dict], observations: list[dict]) -> None:
     selected = [r for r in selection if r["selected"]]
     by_group: dict[str, list[dict]] = defaultdict(list)
@@ -354,6 +359,7 @@ def table(headers: list[str], rows: list[list], *, searchable: bool = False) -> 
     return f"<div class='table-wrap'><table{attrs}><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
 
 
+# Formata os registros de exemplo para permitir a conferência das observações.
 def observation_table(members: list[dict]) -> str:
     headers = (
         "Órgão",
@@ -394,6 +400,7 @@ def observation_table(members: list[dict]) -> str:
     )
 
 
+# Monta figuras, tabelas e texto a partir das saídas da exploração.
 def render(directory: Path, summary: dict) -> None:
     figures = directory / "figures"
     figures.mkdir()

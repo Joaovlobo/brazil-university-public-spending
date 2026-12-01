@@ -21,6 +21,7 @@ ROUTES = {
 }
 
 
+# Encapsula a paginação e o reaproveitamento local das consultas ao Compras.gov.br.
 class Compras:
     def __init__(
         self,
@@ -46,6 +47,7 @@ class Compras:
         url = BASE + ROUTES[resource]
         query = self.store.query_id(resource, url, params, self.snapshot)
         self.store.bind(self.run_id, query, resource)
+        # As rotas de detalhe por ID têm regras diferentes das rotas de listagem.
         paginated = resource not in (
             "items",
             "results",
@@ -59,6 +61,7 @@ class Compras:
         seen_pages: set[str] = set()
         while True:
             request_params = {**params, **({"pagina": page} if paginated else {})}
+            # Reaproveita a resposta registrada quando a consulta permite usar o cache.
             saved = (
                 None
                 if self.refresh
@@ -82,6 +85,7 @@ class Compras:
                 raise ValueError(f"{resource}: totalPaginas inválido")
             from public_spending.storage import fingerprint
 
+            # Identifica páginas repetidas que poderiam inflar o total de registros.
             digest = fingerprint(value["resultado"])
             if digest in seen_pages and value["resultado"]:
                 raise ValueError(f"{resource}: página repetida, operação incompleta")

@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 
+# Reúne os parâmetros da coleta, como período, unidade compradora e uso das fontes.
 @dataclass(frozen=True)
 class Config:
     uasg: str = "153045"
@@ -48,6 +49,7 @@ class Config:
         if not self.uasg.isdigit() or len(self.uasg) != 6:
             raise ValueError("UASG deve ter seis dígitos")
 
+    # Lê a configuração do ambiente, aplicando os valores padrão do projeto quando cabível.
     @classmethod
     def from_env(cls) -> "Config":
         e = os.environ

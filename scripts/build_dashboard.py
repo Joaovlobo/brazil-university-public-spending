@@ -221,6 +221,7 @@ def raw_location(value: str | None, directory: Path | None) -> str | None:
     )
 
 
+# Prepara os campos que permitem rastrear uma observação até sua fonte.
 def audit(row: dict, source: Path, *, with_description: bool = True) -> dict:
     source_fields = {
         "publicationDate": (row.get("publication_date") or "")[:10],
@@ -258,6 +259,7 @@ def product(row: dict, supply_unit: str | None) -> str:
     )[:24]
 
 
+# Prepara as comparações com os campos necessários à exibição e à conferência.
 def price_analysis(
     disparities: Path, source: Path, increment: Path | None
 ) -> tuple[list[dict], list[dict], dict, dict]:
@@ -445,6 +447,7 @@ def evidence_source_id(row: dict) -> str:
     return source_id
 
 
+# Monta os dados usados nos gráficos e filtros de cobertura.
 def coverage_data(
     consolidated: Path, triage: Path, source: Path, increment: Path | None
 ) -> tuple[list[dict], list[dict]]:
@@ -527,6 +530,7 @@ def coverage_data(
     return coverage, evidence
 
 
+# Reúne os artefatos verificados do projeto e empacota o painel para abrir localmente.
 def build(
     consolidated: Path,
     disparities: Path,
@@ -544,6 +548,7 @@ def build(
         if path
     ):
         raise ValueError("A saída deve ficar fora dos snapshots de entrada")
+    # Confere se consolidação, triagem e diferenças de preço pertencem à mesma base verificada.
     verified = verify_consolidation(consolidated)
     triage_counts = verify_triage(triage)
     disparity_manifest = verified_artifact(disparities, "disparity_manifest.json")
@@ -658,6 +663,7 @@ def build(
         )
     if any(expected[key] != count for key, count in reported_comparisons.items()):
         raise ValueError("Indicadores de disparidades divergentes do manifesto")
+    # Aplica as revisões de unidade e os pareceres de preço antes de publicar os dados.
     unit_reviews = json.loads(PRICE_UNIT_REVIEWS.read_text())
     price_review.review_comparisons(
         external,
@@ -679,6 +685,7 @@ def build(
         ),
     }
     units_registry = parquet(processed, "uasg")
+    # Usa o cadastro da unidade compradora para identificar a UF da UFC no mapa.
     registered = [json.loads(row["original_fields"]) for row in units_registry]
     target_ufs = {
         row.get("siglaUf")
@@ -713,7 +720,9 @@ def build(
     data = json.dumps(
         payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False
     )
+    # Escapa o sinal de menor para que dados textuais não encerrem o elemento de script.
     javascript = "const DASHBOARD_DATA=" + data.replace("<", r"\u003c") + ";"
+    # Combina o HTML com a folha de estilos, as bibliotecas locais e os dados da análise.
     template = (SOURCE / "index.html").read_text()
     sources = [
         SOURCE / "vendor" / "d3.min.js",
@@ -787,6 +796,7 @@ def build(
     }
 
 
+# Confere os arquivos gerados com os registros do manifesto do painel.
 def verify_dashboard(output: Path) -> dict:
     manifest = json.loads((output / "dashboard_manifest.json").read_text())
     verify_files(manifest["inputs_sha256"])

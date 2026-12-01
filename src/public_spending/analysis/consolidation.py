@@ -81,6 +81,7 @@ def positive(value: Any) -> bool:
         return False
 
 
+# Agrupa observações que representam o mesmo evento de compra para conferir repetições.
 def event_key(row: dict) -> tuple:
     return tuple(
         row.get(k)
@@ -113,6 +114,7 @@ def signature(row: dict) -> str:
     )
 
 
+# Identifica divergências entre observações atribuídas ao mesmo evento.
 def duplicate_conflicts(path: Path) -> set[tuple]:
     signatures: dict[tuple, str] = {}
     identities: dict[str, tuple] = {}
@@ -128,6 +130,7 @@ def duplicate_conflicts(path: Path) -> set[tuple]:
     return conflicts
 
 
+# Aplica os critérios de inclusão da consolidação e registra os motivos de exclusão.
 def classify(row: dict, parameters: dict, concerns: dict, conflicts: set) -> dict:
     reasons = set(json.loads(row["reasons"]))
     if not row["eligible"] and not reasons:
@@ -205,6 +208,7 @@ def classify(row: dict, parameters: dict, concerns: dict, conflicts: set) -> dic
     }
 
 
+# Acumula as contagens usadas para resumir a cobertura.
 def add_aggregate(groups: dict, key: tuple, row: dict) -> None:
     if key not in groups:
         groups[key] = {
@@ -241,10 +245,12 @@ def aggregate_counts(group: dict) -> dict:
     }
 
 
+# Reúne as observações das fontes disponíveis e calcula a cobertura da base consolidada.
 def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
     source = analysis / "price_observations.parquet"
     conflicts = duplicate_conflicts(source)
     concerns: dict[str, set[str]] = defaultdict(set)
+    # Associa apontamentos da revisão documental às observações em que aparecem.
     for pair in records(stage2 / "stage2_pairs.parquet"):
         if pair["final_decision"] not in {"not_reviewed", "accepted"}:
             for side in ("target", "reference"):
@@ -257,6 +263,7 @@ def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
     targets, excluded = [], []
     seen, seen_ids = set(), set()
 
+    # Remove repetições, classifica a elegibilidade e acumula as contagens em uma leitura.
     def clean_rows():
         for original in records(source):
             counts[original["role"] + "_source_rows"] += 1
@@ -281,6 +288,7 @@ def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
             counts[role + "_included"] += 1
             flags.update(row["quality_flags"])
             add_aggregate(categories, tuple(row[k] for k in CATEGORY_KEYS), row)
+            # A tabela de grupos candidatos usa o recorte que também atende aos critérios de comparação.
             if row["comparison_eligible"]:
                 counts[role + "_comparison_eligible"] += 1
                 add_aggregate(
@@ -303,6 +311,7 @@ def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
     write_rows(dest / "excluded_observations.parquet", excluded, FIELDS)
     cohort_rows = []
     reference_counts: Counter[tuple] = Counter()
+    # Resume cada grupo candidato por papel da observação e relação institucional.
     for key, group in cohorts.items():
         row = dict(zip((*GROUP_KEYS, "role", "scope"), key, strict=True))
         cohort_rows.append(
@@ -326,6 +335,7 @@ def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
         (*CATEGORY_KEYS, *COUNT_FIELDS),
     )
     coverage = []
+    # Registra a situação de cada observação-alvo, inclusive quando ela fica fora da base limpa.
     for target in targets:
         row = {**target, "target_observation_id": target["observation_id"]}
         for relation in ("same", "other"):
@@ -390,6 +400,7 @@ def consolidate(analysis: Path, stage2: Path, output: Path) -> dict:
     analysis, stage2, output = (p.resolve() for p in (analysis, stage2, output))
     base = verified_analysis(analysis)
     reviews = verified_artifact(stage2, "stage2_manifest.json")
+    # Exige que a revisão seja da mesma execução analítica usada para consolidar os preços.
     if reviews["analysis_run_id"] != base["analysis_run_id"]:
         raise ValueError("Revisão pertence a outra análise")
     for source in (analysis, stage2, Path(base["source_directory"]).resolve()):
@@ -458,6 +469,7 @@ def consolidate(analysis: Path, stage2: Path, output: Path) -> dict:
     return {"directory": str(dest), "consolidation_run_id": run_id, **summary}
 
 
+# Confere os arquivos resultantes e a integridade dos insumos registrados.
 def verify_consolidation(directory: Path) -> dict:
     manifest = verified_artifact(directory, "consolidation_manifest.json")
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

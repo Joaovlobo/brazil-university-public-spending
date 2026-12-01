@@ -14,6 +14,7 @@ from public_spending.analysis.rules import search_text, unit
 MATCH = "preco_quantidade_e_unidade_coincidem_pncp"
 
 
+# Extrai o fornecedor e a sequência do resultado a partir da chave específica da fonte.
 def identity(row):
     key = json.loads(row["source_key"])
     if len(key) == 5:
@@ -36,6 +37,7 @@ def read_json(path):
     return json.loads(path.read_text(), parse_float=Decimal)
 
 
+# Cruza a observação auditada com as respostas do PNCP e registra os campos conferidos.
 def crosscheck(source, queue, directory):
     item = source["item_id"]
     row = {

@@ -67,6 +67,7 @@ def recovered(parent, *, unit="UNIDADE", **result_updates):
     return check
 
 
+# Monta um recorte local com observações e evidências para testar a exploração.
 @pytest.fixture
 def dataset(inputs, tmp_path):  # noqa: F811
     analysis, stage2 = inputs
@@ -154,6 +155,7 @@ def test_cached_success_does_not_override_conflicts_in_official_records(
     assert row is None and reasons
 
 
+# Exercita as dimensões que devem permanecer distintas nos agrupamentos.
 def test_group_identity_never_merges_price_concepts_years_units_or_descriptions():
     row = canonical()
     for update in (
@@ -241,6 +243,7 @@ def test_descriptive_statistics_use_exact_values_and_keep_purchases_distinct():
     assert result["distinct_suppliers"] == 2 and not result["benchmark_validated"]
 
 
+# Confere a rastreabilidade e as contagens nas saídas usadas pelo relatório.
 def test_end_to_end_report_and_tables_preserve_sources_and_denominators(
     dataset, tmp_path
 ):

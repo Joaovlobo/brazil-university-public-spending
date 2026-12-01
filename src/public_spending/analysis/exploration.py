@@ -102,6 +102,7 @@ STAT_FIELDS = (
 )
 
 
+# Uniformiza o texto usado no agrupamento, preservando sinais relevantes à especificação.
 def description_key(text: str | None) -> str:
     normalized = search_text(text)
     # Preserve 1,5 / 15, ranges and every qualifier. No semantic synonym inference.
@@ -114,6 +115,7 @@ def usable_description(text: str | None) -> bool:
     return bool(value and not re.match(r"^(OBJETO\b|AQUISICAO\b|CONTRATACAO\b)", value))
 
 
+# Combina descrição, unidade e demais atributos que definem um grupo de produto.
 def product_key(row: dict) -> tuple:
     # Recompute from actual fields, rather than trusting a stale candidate hash.
     return (
@@ -242,6 +244,7 @@ def coverage_state(row: dict) -> str:
     )
 
 
+# Resume a cobertura das observações e os estados de disponibilidade.
 def aggregate_coverage(
     targets: list[dict], excluded: list[dict], coverage: list[dict]
 ) -> tuple[list[dict], list[dict], list[dict]]:
@@ -318,6 +321,7 @@ def aggregate_coverage(
     )
 
 
+# Calcula as estatísticas descritivas do grupo e contabiliza as compras distintas.
 def group_statistics(gid: str, rows: list[dict]) -> list[dict]:
     by_scope: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
@@ -423,6 +427,7 @@ def select_groups(groups: dict, categories: list[dict], limit: int) -> list[dict
     )
 
 
+# Monta as tabelas de cobertura e os grupos que alimentam a exploração descritiva.
 def build_exploration(
     consolidated: Path,
     enrichment: Path | None,
@@ -462,6 +467,7 @@ def build_exploration(
     parents = {}
     blocked_parents = set()
     match_exclusions: Counter[str] = Counter()
+    # Procura o registro de origem também nas observações excluídas para respeitar os impedimentos já encontrados.
     for table in ("analysis_observations", "excluded_observations"):
         for row in records(consolidated / f"{table}.parquet"):
             if row["role"] != "reference":
@@ -519,6 +525,7 @@ def build_exploration(
     variants: dict[tuple, set[str]] = defaultdict(set)
     for row in official:
         variants[event_key(row)].add(signature(row))
+    # Marca eventos oficiais com versões divergentes antes de eliminar repetições.
     conflicts = {key for key, values in variants.items() if len(values) > 1}
     unique = {}
     for row in official:
@@ -536,6 +543,7 @@ def build_exploration(
         row.update(exploratory_group_id=identifier(*key), description_key=key[-1])
         if usable_description(row["description_original"]) and key in groups:
             groups[key].append(row)
+    # Escolhe quais grupos serão detalhados nas tabelas e figuras.
     selection = select_groups(groups, categories, category_limit)
     selected_ids = {r["exploratory_group_id"] for r in selection if r["selected"]}
     selected: list[dict] = []
@@ -614,6 +622,7 @@ def build_exploration(
         "official_observations": (official, PLOT_FIELDS),
         "official_result_audit": (audit, AUDIT_FIELDS),
     }
+    # Exporta cada tabela com o esquema declarado para manter suas colunas mesmo quando não há linhas.
     for name, (rows, fields) in tables.items():
         write_rows(dest / f"{name}.parquet", rows, fields)
         export_csv(dest / f"{name}.parquet")
@@ -763,6 +772,7 @@ def explore(
     return {"directory": str(dest), "exploration_run_id": run_id, **summary}
 
 
+# Confere os insumos e os arquivos produzidos para o relatório exploratório.
 def verify_exploration(directory: Path) -> dict:
     manifest = verified_artifact(directory, "exploration_manifest.json")
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

@@ -3,6 +3,7 @@
 <title>Preços de compras da UFC • apresentação de andamento</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2f4;color:#193449;font:18px system-ui,sans-serif}
+/* Mostra somente a seção ativa durante a apresentação. */
 main{max-width:1400px;margin:auto;padding:32px 48px 85px}section{display:none}section.active{display:block}
 .eyebrow{font-size:15px;letter-spacing:.10em;text-transform:uppercase;color:#526c7d}h1{font-size:38px;line-height:1.12;margin:16px 0}h2{font-size:27px}
 .sub{color:#526c7d;margin:0 0 22px}.stats{display:flex;gap:16px;margin:24px 0}.stat{background:white;border-radius:12px;padding:15px 24px;flex:1}
@@ -13,8 +14,10 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#193449;color:white;paddin
 button{border:1px solid #66899f;border-radius:7px;padding:9px 17px;background:#284c63;color:white;cursor:pointer;font:inherit}button:focus-visible{outline:3px solid #ffca80}button:disabled{opacity:.4;cursor:default}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}.card{background:white;border-radius:12px;padding:24px 30px}.card p{line-height:1.55}.next{padding:20px;background:#dfe9f0;border-radius:12px;margin-top:24px;line-height:1.6}
 @media(max-width:850px){main{padding:20px 20px 90px}h1{font-size:30px}.stats,.columns{display:block}.stat{margin-bottom:10px}table{font-size:14px}th,td{padding:9px}.chart{max-height:none}}
+/* Na impressão, exibe todas as seções e oculta os botões de navegação. */
 @media print{section{display:block!important;break-after:page}nav{display:none}main{padding:0}.chart{max-height:80vh}}
 </style><main>
+<!-- Cada seção representa uma tela e usa os dados ou figuras exportados para a apresentação. -->
 <section class="active" aria-label="Tabela de dados">
 <p class="eyebrow">01 / 04 · 0:00–1:00 · Dados obtidos</p>
 <h1>Preços de compras da UFC entre 2023 e 2025</h1>
@@ -49,9 +52,11 @@ As diferenças observadas orientam investigação; não comprovam superfaturamen
 <span id="position" aria-live="polite">1 / 4 · Use as setas do teclado</span><button id="next" type="button" aria-label="Próxima tela">Próxima →</button></nav>
 <script>
 const slides=[...document.querySelectorAll('section')];let current=0;
+// Limita a navegação à primeira e à última tela e atualiza o indicador de posição.
 function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));
 document.getElementById('position').textContent=`${current+1} / ${slides.length} · Use as setas do teclado`;
 document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;window.scrollTo(0,0)}
 document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);
+// As teclas de direção, Page Up e Page Down usam a mesma navegação dos botões.
 document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current+(['ArrowRight','PageDown'].includes(e.key)?1:-1))}});show(0);
 </script></html>

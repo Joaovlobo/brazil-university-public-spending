@@ -7,6 +7,7 @@ from typing import Any
 from public_spending.analysis.tables import digest
 
 
+# Carrega uma execução analítica pela verificação do manifesto e dos arquivos declarados.
 def verified_analysis(directory: Path) -> dict[str, Any]:
     manifest = json.loads((directory / "analysis_manifest.json").read_text())
     if manifest.get("state") != "complete" or not manifest.get("inputs_unchanged"):

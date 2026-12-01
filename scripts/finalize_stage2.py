@@ -6,6 +6,7 @@ from pathlib import Path
 
 from public_spending.analysis.stage2 import finalize
 
+# Encaminha os caminhos das análises e dos pareceres para a finalização da segunda etapa.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis", required=True, type=Path)

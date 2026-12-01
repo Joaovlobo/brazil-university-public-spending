@@ -16,6 +16,7 @@ from public_spending.analysis.tables import identifier, provenance
 from public_spending.pipeline.prepare import records
 
 
+# Lê as observações que representam os itens-alvo da UFC.
 def targets(directory: Path) -> list[dict[str, Any]]:
     items: dict[str, dict[str, Any]] = {}
     origins: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -117,6 +118,7 @@ def targets(directory: Path) -> list[dict[str, Any]]:
     return result
 
 
+# Seleciona os códigos de material usados no piloto a partir dos itens elegíveis.
 def pilot_codes(
     rows: list[dict[str, Any]], eligible: set[str], limit: int
 ) -> list[str]:
@@ -140,6 +142,7 @@ def pilot_codes(
     )[:limit]
 
 
+# Reúne as origens das referências repetidas para evitar contá-las como independentes.
 def deduplicate_references(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
@@ -177,6 +180,7 @@ def deduplicate_references(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return unique
 
 
+# Monta o par candidato e registra os critérios aplicados na comparação.
 def pair_record(
     target: dict[str, Any],
     ref: dict[str, Any],

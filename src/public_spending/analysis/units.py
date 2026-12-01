@@ -49,6 +49,7 @@ PACKAGING = {
 }
 
 
+# Interpreta a unidade de fornecimento e registra o conteúdo e a evidência da conversão.
 def unit(row: dict[str, Any]) -> dict[str, Any]:
     # Local import avoids a cycle while retaining the public rules.unit entry point.
     from public_spending.analysis.rules import VERSION, search_text
@@ -74,6 +75,7 @@ def unit(row: dict[str, Any]) -> dict[str, Any]:
     if capacity is not None and capacity < 0:
         result["status"] = "unit_capacity_requires_review"
         return result
+    # Lê o conteúdo expresso no rótulo, como caixa com 12 unidades, ou usa a capacidade estruturada.
     match = re.fullmatch(
         r"([A-Z-]+)\s+(?:COM\s+)?(\d+(?:[.,]\d+)?)\s*([A-Z]+)", normalized
     )
@@ -131,6 +133,7 @@ def unit(row: dict[str, Any]) -> dict[str, Any]:
         or amount <= 0
     ):
         return result
+    # Calcula o conteúdo da embalagem na unidade-base e confere a concordância das duas fontes.
     dimension, base, factor = UNIT_ALIASES[symbol]
     if match and capacity is not None and capacity > 0:
         content = UNIT_ALIASES.get(search_text(capacity_unit))

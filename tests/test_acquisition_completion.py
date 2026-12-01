@@ -19,6 +19,7 @@ from public_spending.pipeline.transparency import (
 )
 
 
+# Exercita unidades e embalagens encontradas nas fontes reais, com suas evidências.
 @pytest.mark.parametrize(
     ("label", "dimension", "factor"),
     [
@@ -155,6 +156,7 @@ def test_mart_outputs_full_universe_and_excludes_target_from_external_groups(tmp
     )
 
 
+# Monta um ZIP de exemplo para testar o leitor do portal sem depender de downloads.
 def portal_archive(path: Path, headers=None, rows=None):
     headers = headers or [
         "Código UG",
@@ -179,6 +181,7 @@ def portal_archive(path: Path, headers=None, rows=None):
         )
 
 
+# Confere se o vínculo com o item preserva a distinção entre os valores das duas fontes.
 def test_portal_csv_filter_exact_item_link_and_price_non_substitution(tmp_path):
     path = tmp_path / "portal.zip"
     portal_archive(path)

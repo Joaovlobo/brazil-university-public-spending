@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Análise exploratória das compras da Universidade Federal do Ceará.">
   <title>Compras da UFC · Observatório de preços</title>
+  <!-- Define o tema inicial antes da renderização para evitar troca de cores ao abrir o painel. -->
   <script>
     (() => {
       let choice;
@@ -16,6 +17,7 @@
     })();
   </script>
   <style>:root {
+  /* As variáveis deste bloco definem a paleta padrão e a tipografia do painel. */
   color-scheme: light;
   --ink: #211d1b;
   --accent: #922b44;
@@ -55,6 +57,7 @@
   font-family: "Segoe UI", system-ui, sans-serif;
 }
 
+/* Sobrescreve as cores quando o navegador ou o controle da interface ativa o tema escuro. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #f5efe7;
@@ -79,12 +82,13 @@
   --heat-neutral: #332c30;
   --heat-high: #704622;
   --heat-empty: #272325;
-  --map-0: #332d30;
-  --map-1: #32555c;
+  /* Mantém contraste entre as duas faixas de menor cobertura e o contorno preto. */
+  --map-0: #62575c;
+  --map-1: #3b626b;
   --map-2: #3e7781;
   --map-3: #65aab3;
   --map-4: #9bdae0;
-  --map-edge: #d8d0cd;
+  --map-edge: #000;
   --backdrop: #0b090bd0;
 }
 
@@ -195,6 +199,7 @@ h1 em { color: var(--accent); }
 .views button:focus-visible { outline-offset: -4px; }
 
 .dashboard-main { min-width: 0; }
+/* Organiza os filtros principais e a área que se expande com as opções adicionais. */
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -263,6 +268,7 @@ select {
   text-align: left;
 }
 
+/* Distribui os indicadores que resumem a seleção atual. */
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -278,6 +284,7 @@ select {
 .price-review-note button { margin: .2rem 0 .2rem .35rem; }
 .chart-help { margin-bottom: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 
+/* Define a disposição dos gráficos e o espaço que cada bloco ocupa na grade. */
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -297,6 +304,7 @@ select {
 .legend .legend-up { background: var(--above); clip-path: polygon(50% 3%, 99% 93%, 1% 93%); }
 .legend .legend-down { background: var(--below); clip-path: polygon(1% 7%, 99% 7%, 50% 97%); }
 .legend .legend-zero { background: var(--zero); border-radius: 50%; }
+/* Estiliza os SVGs e as marcas interativas geradas por D3. */
 .plot { min-width: 0; margin-top: .9rem; overflow: auto; }
 .plot svg { display: block; width: 100%; overflow: hidden; }
 .plot .axis .domain, .plot .axis .tick line { stroke: var(--outline); }
@@ -315,8 +323,11 @@ select {
 .plot .network-link:is(:focus-visible, :hover) .hit { stroke: var(--focus); stroke-opacity: 1; stroke-width: 4px; }
 .plot .mark-text { pointer-events: none; font-weight: 660; font-size: 14px; }
 #heat-chart .mark-text { font-size: 12px; }
+/* Organiza o mapa e seu resumo textual lado a lado quando há espaço disponível. */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(220px, .62fr); gap: clamp(.5rem, 2vw, 1.55rem); align-items: start; }
 #map-chart svg { height: auto; }
+/* Reforça as divisas no tema escuro e preserva a prioridade do realce de foco e de mouse. */
+:where([data-theme="dark"]) :is(.map-state, .map-district) { stroke-width: 1.8px; }
 .map-summary { padding: .35rem 0 .35rem 1rem; margin-top: .9rem; border-left: 1px solid var(--line); min-width: 0; }
 .map-summary h3 { font: 700 1.08rem/1.35 var(--heading); }
 .map-summary .legend { margin: .65rem 0 .85rem; }
@@ -339,6 +350,7 @@ select {
 .state-button:hover { background: var(--wash); }
 .state-name { font: 700 12px system-ui, sans-serif; fill: var(--map-label); paint-order: stroke; stroke: var(--map-halo); stroke-width: 2.7px; pointer-events: none; }
 .empty { padding: 2rem .55rem; text-align: center; color: var(--muted); }
+/* Formata a tabela, seus controles e a navegação por páginas. */
 .records { margin-top: 1.4rem; border-top: 3px double var(--ink); }
 .records-head { display: flex; justify-content: space-between; gap: .9rem; align-items: end; padding-bottom: .95rem; flex-wrap: wrap; }
 .table-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; }
@@ -365,6 +377,7 @@ td small { display: block; margin-top: .22rem; color: var(--muted); font-size: .
 .method details div { margin-top: .45rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); padding: 1rem 0; font-size: .88rem; }
 
+/* Estiliza os detalhes de compra e os elementos de conferência exibidos no diálogo. */
 dialog { width: min(870px, calc(100vw - 28px)); max-height: calc(100vh - 32px); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ink); padding: 1.15rem; }
 dialog::backdrop { background: var(--backdrop); }
 .dialog-head { display: flex; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
@@ -382,6 +395,7 @@ dialog::backdrop { background: var(--backdrop); }
 .source-links span { display: block; margin-top: .12rem; color: var(--muted); }
 .tooltip { position: fixed; z-index: 10; padding: .55rem .68rem; background: var(--ink); color: var(--paper); max-width: min(315px, 90vw); border-radius: 3px; box-shadow: 0 4px 12px var(--backdrop); font-size: .87rem; white-space: pre-line; line-height: 1.4; }
 
+/* Adapta a distribuição dos blocos e controles às larguras menores. */
 @media (max-width: 1170px) {
   .headline-break { display: none; }
 }
@@ -425,6 +439,7 @@ dialog::backdrop { background: var(--backdrop); }
   .plot.network svg { min-width: 590px; }
 }
 
+/* Ajusta o foco e os controles quando o sistema força cores de alto contraste. */
 @media (forced-colors: active) {
   select, [data-theme="dark"] select { appearance: auto; background-image: none; padding-inline-end: .62rem; }
   .legend i, .plot svg { forced-color-adjust: none; }
@@ -472,6 +487,7 @@ dialog::backdrop { background: var(--backdrop); }
     </section>
 
     <div class="shell">
+      <!-- As abas alternam a comparação externa, o histórico e a visão de cobertura. -->
       <nav class="views" aria-label="Visões do painel">
         <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
         <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
@@ -481,6 +497,7 @@ dialog::backdrop { background: var(--backdrop); }
       <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
       <p id="loading" role="status">Carregando dados e gráficos…</p>
       <div id="dashboard" class="dashboard-layout" hidden>
+        <!-- Reúne os controles compartilhados pelas visualizações e pela tabela. -->
         <section class="filters" aria-label="Filtros da análise">
           <div class="filter-quick">
             <label class="search-field">Buscar item ou código
@@ -513,6 +530,7 @@ dialog::backdrop { background: var(--backdrop); }
           <p class="reading-note price-review-note" id="price-review-note" aria-live="polite" hidden></p>
           <p class="chart-help"><span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span> <a href="#registros">Ir para os dados em tabela</a>.</p>
 
+          <!-- Os contêineres recebem os gráficos de comparação renderizados pelo D3. -->
           <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
             <article class="card" id="time-card">
               <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
@@ -545,6 +563,7 @@ dialog::backdrop { background: var(--backdrop); }
             </article>
           </section>
 
+          <!-- Reúne os gráficos usados na visão de cobertura e triagem. -->
           <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
             <article class="card">
               <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
@@ -557,6 +576,7 @@ dialog::backdrop { background: var(--backdrop); }
             </article>
           </section>
 
+          <!-- A tabela recebe os registros filtrados e permite exportar a seleção. -->
           <section class="card wide records" id="registros" aria-labelledby="results-title" tabindex="-1">
             <div class="records-head">
               <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
@@ -592,6 +612,7 @@ dialog::backdrop { background: var(--backdrop); }
     </div>
   </main>
 
+  <!-- O painel preenche o diálogo com a composição da amostra e os dados de origem. -->
   <dialog id="detail-dialog" aria-labelledby="detail-title">
     <div class="dialog-head"><h2 id="detail-title">Detalhe do registro</h2><form method="dialog"><button class="secondary-button" id="close-dialog">Fechar</button></form></div>
     <div id="detail-body"></div>
@@ -619,6 +640,7 @@ THIS SOFTWARE.
 </script>
 <script>"use strict";
 
+// Centraliza rótulos, filtros e agregações usados pela tabela e pelos gráficos.
 const DashboardModel = (catalog => {
   const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const precise = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
@@ -699,6 +721,7 @@ const DashboardModel = (catalog => {
   const catalogSearch = "https://catalogo.compras.gov.br/cnbs-web/busca";
   const transparency = "https://portaldatransparencia.gov.br";
 
+  // Organiza as origens que podem ser abertas para conferir o registro.
   function sourceLinks(row) {
     const parts = /^(\d{6})\d{2}(\d{5})(\d{4})$/.exec(row.purchase || "");
     const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17)) ?
@@ -760,6 +783,7 @@ const DashboardModel = (catalog => {
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
 
+  // Aplica os filtros à seleção mantendo os valores de comparação calculados na análise.
   function filter(rows, filters) {
     const query = norm(filters.query);
     return rows.filter(row =>
@@ -780,6 +804,7 @@ const DashboardModel = (catalog => {
       (!query || searchText(row).includes(query)));
   }
 
+  // Conta comparações, referências e universidades distintas por estado.
   function stateCoverage(rows, filters) {
     const states = new Map();
     let unlocated = 0;
@@ -806,6 +831,7 @@ const DashboardModel = (catalog => {
     return { entries, unlocated };
   }
 
+  // Conta as ligações entre classes de material e universidades na seleção.
   function network(rows, filters) {
     const links = new Map();
     const universityCounts = new Map();
@@ -834,6 +860,7 @@ const DashboardModel = (catalog => {
     };
   }
 
+  // Exporta decimais com vírgula e protege campos textuais que planilhas poderiam interpretar como fórmulas.
   function csv(columns, rows) {
     const cell = value => {
       if (value == null) return "";
@@ -859,6 +886,7 @@ if (typeof module !== "undefined") module.exports = DashboardModel;
 </script>
 <script>"use strict";
 
+// Desenha as visualizações em SVG com D3 e envia seleções de volta aos filtros do painel.
 const DashboardCharts = (() => {
   const m = DashboardModel;
   const seriesColor = "var(--data)", connectionColor = "var(--data-connection)";
@@ -884,6 +912,7 @@ const DashboardCharts = (() => {
     view(id).append("p").attr("class", "empty").text(message);
   }
 
+  // Prepara o SVG com dimensões e título acessível para cada gráfico.
   function frame(id, height, title, minWidth = 286) {
     const plot = view(id);
     plot.selectAll("*").remove();
@@ -894,6 +923,7 @@ const DashboardCharts = (() => {
     return { svg, width, height };
   }
 
+  // Centraliza os eventos de interação com as marcas por mouse, toque e teclado.
   function marks(selection, tooltip, select) {
     const nodes = selection.nodes();
     let tabStop = nodes[0];
@@ -952,6 +982,7 @@ const DashboardCharts = (() => {
     return svg.append("text").attr("class", css).attr("x", x).attr("y", y).text(value);
   }
 
+  // Conta as comparações por classe de material e usa as barras como filtros.
   function classBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const groups = d3.rollups(rows, group => group.length, r => r.classCode)
@@ -976,6 +1007,7 @@ const DashboardCharts = (() => {
       .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
   }
 
+  // Agrega as comparações ao longo do tempo de acordo com a visão ativa.
   function timeline(id, rows, history, apply, years) {
     if (!rows.length) return empty(id);
     const { svg, width, height } = frame(id, 235, "Linha de medianas das diferenças por período");
@@ -1011,6 +1043,7 @@ const DashboardCharts = (() => {
       .attr("r", 6).attr("fill", seriesColor).attr("stroke", "var(--paper)").attr("stroke-width", 1.5);
   }
 
+  // Posiciona as comparações individualmente para mostrar a dispersão e permitir seleção.
   function scatter(id, rows, history, apply) {
     const basis = history ? "baseline" : "quantity";
     const points = rows.filter(r => r[basis] > 0 && Number.isFinite(r.delta));
@@ -1056,6 +1089,7 @@ const DashboardCharts = (() => {
       .attr("stroke", "var(--paper)").attr("stroke-width", .7);
   }
 
+  // Combina classe e ano para mostrar em cada célula a mediana das diferenças.
   function heatmap(id, rows, apply, years) {
     if (!rows.length) return empty(id);
     const classes = d3.rollups(rows, subset => subset.length, r => r.classCode)
@@ -1113,6 +1147,7 @@ const DashboardCharts = (() => {
       (scale < 1 ? " scale(" + scale + ")" : ""));
   }
 
+  // Desenha os estados e representa a cobertura das referências na seleção.
   function geographicMap(id, geography, entries, target, apply) {
     if (!orientedMaps.has(geography)) {
       // A projeção esférica do D3 espera exteriores no sentido horário e furos no oposto.
@@ -1174,6 +1209,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Desenha as conexões entre classes de material e universidades.
   function network(id, rows, institutions, filters, apply) {
     if (!rows.length) return empty(id);
     const graph = m.network(rows, filters);
@@ -1208,6 +1244,7 @@ const DashboardCharts = (() => {
     nodes("institution", graph.universities, end, yUniversity, code => institutions[code], "start");
   }
 
+  // Empilha as situações de cobertura para cada ano do recorte.
   function coverageBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const keys = Object.keys(m.coverageNames);
@@ -1235,6 +1272,7 @@ const DashboardCharts = (() => {
     text(svg, left, height - 6, "Observações da UFC");
   }
 
+  // Mostra a distribuição dos encaminhamentos entre os itens com informação de triagem.
   function triageDonut(id, rows, apply) {
     const missing = rows.filter(r => r.triage);
     if (!missing.length) return empty(id, "Nenhum item da triagem nesta seleção.");
@@ -1269,6 +1307,7 @@ const DashboardCharts = (() => {
 
 (() => {
   const $ = id => document.getElementById(id);
+  // Sincroniza o botão de tema com a preferência ativa no navegador.
   const themeToggle = $("theme-toggle");
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
@@ -1301,6 +1340,7 @@ const DashboardCharts = (() => {
 
   const data = DASHBOARD_DATA, m = DashboardModel, charts = DashboardCharts;
   const years = d3.range(+data.metadata.start.slice(0, 4), +data.metadata.end.slice(0, 4) + 1).map(String);
+  // Guarda os filtros de cada visão para recuperá-los ao trocar de aba.
   const states = { external: {}, history: {}, coverage: {} };
   const itemKind = { service: "Serviço", material: "Material", unknown: "Categoria a conferir" };
   const formatDate = value => value ? value.slice(0, 10).split("-").reverse().join("/") : "—";
@@ -1334,6 +1374,7 @@ const DashboardCharts = (() => {
   const stateLabel = code => stateNames[code] + " (" + code + ")";
   const institutionOptions = Object.entries(data.institutions).sort(([, a], [, b]) => a.localeCompare(b, "pt-BR"));
   const coverageId = row => row.coverageObservation || row.observation;
+  // Indexa as evidências pelo item de cobertura para montar os detalhes.
   const evidenceByItem = d3.group(data.evidence, coverageId);
   const coverageItems = new Map(data.coverage.map(r => [r.id, r]));
   const materialClass = row => (coverageItems.get(coverageId(row)) || row).classCode;
@@ -1355,6 +1396,7 @@ const DashboardCharts = (() => {
       ...values.map(([key, value]) => new Option(value, key)));
   }
 
+  // Atualiza as classes de material disponíveis para o filtro de categoria.
   function classOptions() {
     const category = state().category;
     const select = $("class-filter");
@@ -1375,6 +1417,7 @@ const DashboardCharts = (() => {
     }));
   }
 
+  // Ajusta os controles e gráficos visíveis conforme a aba selecionada.
   function configureMode() {
     const coverageMode = mode === "coverage";
     const history = mode === "history";
@@ -1429,6 +1472,7 @@ const DashboardCharts = (() => {
     $("sort-filter").value = sort;
   }
 
+  // Reflete o estado dos filtros nos campos e nas opções de remoção.
   function syncFilters() {
     const filters = state();
     if ($("class-filter").dataset.category !== String(filters.category || "") ||
@@ -1469,6 +1513,7 @@ const DashboardCharts = (() => {
     $("reset-filters").disabled = !Object.values(filters).some(Boolean);
   }
 
+  // Aplica mudanças de filtro e alterna seleções disparadas pelos próprios gráficos.
   function apply(patch, fromChart = true) {
     const filters = state();
     const entries = Object.entries(patch);
@@ -1494,6 +1539,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Calcula os indicadores da seleção conforme a visão ativa.
   function metrics(rows) {
     let values;
     if (mode === "coverage") {
@@ -1525,6 +1571,7 @@ const DashboardCharts = (() => {
     }));
   }
 
+  // Encaminha a seleção aos gráficos correspondentes à visão ativa.
   function draw(rows) {
     if (mode === "coverage") {
       charts.coverageBars("coverage-chart", rows, apply);
@@ -1545,6 +1592,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Mostra as contagens estaduais e os registros cuja localização ficou indefinida.
   function mapSummary({ entries, unlocated }) {
     const summary = $("map-summary");
     const legend = el("div", null, "legend");
@@ -1596,6 +1644,7 @@ const DashboardCharts = (() => {
     return { key, label, read: row => format(row[key], row) };
   }
 
+  // Escolhe as colunas de acordo com o tipo de registro apresentado.
   function tableColumns() {
     if (modelType() === "triage") return [
       tableColumn("description", "Item"), tableColumn("year", "Ano da evidência"),
@@ -1628,6 +1677,7 @@ const DashboardCharts = (() => {
     return value || DASH;
   }
 
+  // Mostra a página atual da tabela e atualiza os controles de navegação.
   function renderTable() {
     const columns = tableColumns();
     const heading = $("table-head");
@@ -1679,6 +1729,7 @@ const DashboardCharts = (() => {
     $("download").disabled = !renderedRows.length;
   }
 
+  // Usa a mesma seleção para atualizar os controles, a tabela e as visualizações.
   function refresh(resetPage = true) {
     if (resetPage) page = 0;
     syncFilters();
@@ -1688,6 +1739,7 @@ const DashboardCharts = (() => {
       "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão." :
       "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
     const rows = m.filter(sourceRows(), state());
+    // Mantém as pendências consultáveis na tabela e limita os indicadores a comparações com diferença calculada.
     const available = mode === "coverage" ? rows : rows.filter(row => row.delta != null);
     const pending = rows.length - available.length;
     const reviewNote = $("price-review-note");
@@ -1737,6 +1789,7 @@ const DashboardCharts = (() => {
     target.append(list);
   }
 
+  // Monta o detalhe com valores, critérios de revisão e referências do registro.
   function details(row) {
     const dialog = $("detail-dialog"), body = $("detail-body");
     const kind = modelType();
@@ -1855,6 +1908,7 @@ const DashboardCharts = (() => {
     $("close-dialog").focus();
   }
 
+  // Exibe as observações individuais que compõem a amostra de comparação.
   function renderMembers(body, row, history) {
     body.append(el("h3", history ? "Observações dos dois períodos" : "Referências da comparação"));
     for (const ref of [...row.members, ...(row.excludedMembers || [])]) {
@@ -1882,6 +1936,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Exporta toda a seleção filtrada com os campos de origem e os valores exatos disponíveis.
   function download() {
     const info = [
       ["id", "ID do registro"], ["item", "ID do item"], ["purchase", "ID da compra"],
@@ -1929,6 +1984,7 @@ const DashboardCharts = (() => {
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  // Liga as abas aos estados de filtro e à atualização da interface.
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       mode = button.dataset.mode;

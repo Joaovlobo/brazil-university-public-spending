@@ -9,6 +9,7 @@ from public_spending.analysis.tables import digest
 from public_spending.pipeline.prepare import records
 
 
+# Confere a integridade da execução analítica com base nos insumos e nas saídas registrados.
 def verify(directory: Path) -> dict:
     manifest = json.loads((directory / "analysis_manifest.json").read_text())
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

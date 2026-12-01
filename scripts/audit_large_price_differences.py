@@ -20,10 +20,12 @@ VIEWS = ("external", "history")
 LIMIT = Decimal(100)
 
 
+# Localiza o arquivo bruto associado à observação.
 def source_path(row, field):
     return Path(row.get("source_raw_root") or ".") / row[field]
 
 
+# Lê os registros brutos para a conferência dos campos originais.
 def source_records(rows):
     locations = defaultdict(set)
     for row in rows.values():
@@ -64,6 +66,7 @@ def source_records(rows):
     return records, hashes
 
 
+# Extrai os identificadores usados para encontrar o registro no JSON de origem.
 def json_identity(raw, row):
     return (
         str(raw.get("idCompra")) == row["purchase_id"]
@@ -179,6 +182,7 @@ def source_fields(row, records):
     }
 
 
+# Reconstitui a observação a partir da origem para conferir o preço exibido.
 def audit_observation(row, records, hashes):
     price_path = source_path(row, "price_raw_path")
     item_path = source_path(row, "item_raw_path")
@@ -247,6 +251,7 @@ def audit_observation(row, records, hashes):
         ):
             if recalculated != Decimal(row[field]):
                 differences.append(field)
+    # Registra divergências internas da fonte separadamente das diferenças em relação à análise.
     source_total = raw.get("source_total")
     flags = []
     if (
@@ -289,6 +294,7 @@ def delta(row):
     return Decimal(row["deltaExact"]) if row["deltaExact"] is not None else None
 
 
+# Identifica as comparações que entram na auditoria de diferenças elevadas.
 def cases(payload, *, pending=False):
     for view in VIEWS:
         for row in payload[view]:
@@ -328,11 +334,13 @@ def compare(view, target, members, results):
     return current_price, baseline * factor, percent(current, baseline)
 
 
+# Cruza a composição da amostra com os valores usados no cálculo da diferença.
 def audit_comparison(view, comparison, rows, results):
     target_id = comparison["observation"]
     target = rows[target_id]
     retained = comparison["members"]
     excluded = comparison.get("excludedMembers", [])
+    # Inclui os membros retirados pela revisão para permitir a conferência da composição original.
     members = retained + excluded
     links = []
     if view == "external":

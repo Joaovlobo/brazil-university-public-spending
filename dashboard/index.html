@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Análise exploratória das compras da Universidade Federal do Ceará.">
   <title>Compras da UFC · Observatório de preços</title>
+  <!-- Define o tema inicial antes da renderização para evitar troca de cores ao abrir o painel. -->
   <script>
     (() => {
       let choice;
@@ -55,6 +56,7 @@
     </section>
 
     <div class="shell">
+      <!-- As abas alternam a comparação externa, o histórico e a visão de cobertura. -->
       <nav class="views" aria-label="Visões do painel">
         <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
         <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
@@ -64,6 +66,7 @@
       <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
       <p id="loading" role="status">Carregando dados e gráficos…</p>
       <div id="dashboard" class="dashboard-layout" hidden>
+        <!-- Reúne os controles compartilhados pelas visualizações e pela tabela. -->
         <section class="filters" aria-label="Filtros da análise">
           <div class="filter-quick">
             <label class="search-field">Buscar item ou código
@@ -96,6 +99,7 @@
           <p class="reading-note price-review-note" id="price-review-note" aria-live="polite" hidden></p>
           <p class="chart-help"><span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span> <a href="#registros">Ir para os dados em tabela</a>.</p>
 
+          <!-- Os contêineres recebem os gráficos de comparação renderizados pelo D3. -->
           <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
             <article class="card" id="time-card">
               <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
@@ -128,6 +132,7 @@
             </article>
           </section>
 
+          <!-- Reúne os gráficos usados na visão de cobertura e triagem. -->
           <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
             <article class="card">
               <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
@@ -140,6 +145,7 @@
             </article>
           </section>
 
+          <!-- A tabela recebe os registros filtrados e permite exportar a seleção. -->
           <section class="card wide records" id="registros" aria-labelledby="results-title" tabindex="-1">
             <div class="records-head">
               <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
@@ -175,6 +181,7 @@
     </div>
   </main>
 
+  <!-- O painel preenche o diálogo com a composição da amostra e os dados de origem. -->
   <dialog id="detail-dialog" aria-labelledby="detail-title">
     <div class="dialog-head"><h2 id="detail-title">Detalhe do registro</h2><form method="dialog"><button class="secondary-button" id="close-dialog">Fechar</button></form></div>
     <div id="detail-body"></div>

@@ -16,6 +16,7 @@ def extractor(monkeypatch):
     return importlib.import_module("extract_document_text")
 
 
+# Prepara o caso e a evidência que serão usados no teste de extração.
 @pytest.fixture
 def directed_packet(tmp_path):
     packet = tmp_path / "packet"
@@ -75,6 +76,7 @@ def directed_packet(tmp_path):
     return packet, plan
 
 
+# Simula um anexo aninhado para conferir a recuperação da página e do arquivo de origem.
 def test_nested_pdf_keeps_container_and_page_without_using_member_path(
     extractor, directed_packet, tmp_path
 ):
@@ -106,6 +108,7 @@ def test_plan_requires_substantive_gap_and_pair_link(
         extractor.extract(packet, tmp_path / "output", plan)
 
 
+# Altera um documento após registrá-lo para exercitar a verificação por hash.
 def test_changed_original_is_not_read_as_valid_evidence(
     extractor, directed_packet, tmp_path
 ):

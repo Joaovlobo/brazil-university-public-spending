@@ -11,6 +11,7 @@ SCALE_LIMIT = 100
 LARGE_INCREASE_LIMIT = 100
 
 
+# Guarda uma versão numérica para o painel e uma representação decimal exata para a exportação.
 def export_price(row, name, value):
     row[name] = float(value) if value is not None else None
     row[name + "Exact"] = format(value, "f") if value is not None else None
@@ -77,6 +78,7 @@ def review_comparisons(external, history, observations, evidence, validations=No
             for member in row["members"]:
                 record = observations[member["id"]]
                 review = evidence.get(member["id"], evidence.get(member["item"]))
+                # Um parecer específico só exclui o membro quando o item incompatível está no outro lado da comparação.
                 if review and (incompatible := review.get("incompatibleWith")):
                     compared_items = (
                         historical_items[
@@ -150,6 +152,7 @@ def review_comparisons(external, history, observations, evidence, validations=No
                 reasons.append("missing_comparable_sample")
             else:
                 earlier, later = median(reference), median(current)
+                # Aplica a validação documental quando o parecer corresponde à composição atual da amostra.
                 validated = validations and validations.get(row["id"])
                 if (
                     validated
@@ -161,6 +164,7 @@ def review_comparisons(external, history, observations, evidence, validations=No
                         key: validated[key] for key in ("note", "sources")
                     }
                 else:
+                    # Verifica a escala de todos os preços e, separadamente, o aumento entre medianas.
                     prices = reference + current
                     if max(prices) >= min(prices) * SCALE_LIMIT:
                         reasons.append("price_scale_review")
@@ -170,6 +174,7 @@ def review_comparisons(external, history, observations, evidence, validations=No
             if not reasons and not excluded:
                 continue
 
+            # Preserva os valores anteriores ao recálculo ou à suspensão da diferença.
             row["originalComparison"] = {
                 field: row[field]
                 for field in (
@@ -197,6 +202,7 @@ def review_comparisons(external, history, observations, evidence, validations=No
                 row["mean"] = float(sum(reference) / len(reference) * factor)
 
 
+# Resume os resultados das revisões para o relatório de publicação.
 def review_counts(payload):
     return {
         section: {

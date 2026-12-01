@@ -29,6 +29,7 @@ def same_partition(prefix, wanted="development"):
     )
 
 
+# Prepara as tabelas locais que representam uma execução do piloto.
 def pilot_mart(tmp_path):
     source = tmp_path / "source"
     snapshot(source)
@@ -65,6 +66,7 @@ def pilot_mart(tmp_path):
     return dest
 
 
+# Confere o recorte por ano e a inclusão de controles na seleção dirigida.
 def test_directed_pilot_has_three_years_controls_and_no_price_ranking(tmp_path):
     dest = pilot_mart(tmp_path)
     selection, pairs = select_pilot(dest)
@@ -160,6 +162,7 @@ def test_coverage_does_not_call_automatic_rejection_documentary_rejection(tmp_pa
     assert summary["status_counts"] == {"rejected": 1}
 
 
+# Prepara respostas oficiais de exemplo para verificar o enriquecimento da referência.
 @pytest.fixture
 def official_case():
     ref = observation_record(reference(), "reference", START, END, "153045", "26233")
@@ -183,6 +186,7 @@ def official_case():
     return ref, item, result, institution
 
 
+# Confere até onde o resultado oficial sustenta a interpretação do preço.
 def test_official_result_does_not_certify_price_semantics(official_case):
     ref, item, result, institution = official_case
     check = check_reference(ref, [item], [result], [institution], START, END)
@@ -389,6 +393,7 @@ def test_document_collection_replays_and_verifier_detects_tampering(
         verifier.verify(Path(offline["directory"]))
 
 
+# Usa arquivos inválidos ou maiores que o limite para exercitar a inspeção de anexos.
 def test_archive_crc_corruption_and_size_limit(tmp_path, monkeypatch):
     import importlib
 

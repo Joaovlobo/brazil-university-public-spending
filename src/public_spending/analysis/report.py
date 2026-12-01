@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 
+# Registra as contagens e os critérios que sustentam a avaliação de qualidade da análise.
 def write_quality(
     dest: Path, summary: dict[str, Any], pairs: list[dict[str, Any]]
 ) -> None:

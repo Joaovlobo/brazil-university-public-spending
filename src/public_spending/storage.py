@@ -19,12 +19,14 @@ def decode(body: bytes) -> Any:
     return json.loads(body, parse_float=Decimal)
 
 
+# Gera uma chave reproduzível para associar o registro ao conteúdo usado como entrada.
 def fingerprint(value: object) -> str:
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, default=str).encode()
     ).hexdigest()
 
 
+# Mantém o estado das requisições no SQLite e associa cada página ao arquivo bruto.
 class Store:
     def __init__(self, root: Path) -> None:
         self.root = root
@@ -125,6 +127,7 @@ class Store:
         )
         self.db.commit()
 
+    # Vincula a execução ao arquivo bruto efetivamente usado naquela página.
     def pin(self, run_id: str, query: str, page: int, resource: str, path: str) -> None:
         self.db.execute(
             """INSERT OR REPLACE INTO run_pages

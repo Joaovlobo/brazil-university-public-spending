@@ -10,6 +10,7 @@ from public_spending.analysis.tables import write_rows
 from public_spending.pipeline.prepare import records
 
 
+# Registra a cobertura da revisão documental no universo de casos da análise.
 def write_review_coverage(
     source: Path,
     dest: Path,

@@ -22,6 +22,7 @@ BASE = "https://pncp.gov.br/api/pncp/v1"
 CONTROL = re.compile(r"(\d{14})-1-(\d{6})/(\d{4})")
 
 
+# Monta o endereço do documento a partir da identificação retornada pela fonte.
 def document_url(control: str) -> str:
     match = CONTROL.fullmatch(control)
     if not match or int(match[2]) < 1:
@@ -29,6 +30,7 @@ def document_url(control: str) -> str:
     return f"{BASE}/orgaos/{match[1]}/compras/{match[3]}/{int(match[2])}/arquivos"
 
 
+# Gerencia os arquivos e metadados da coleta documental, incluindo o reaproveitamento local.
 class Archive:
     def __init__(self, root: Path, http: HttpClient, offline: bool):
         self.root, self.http, self.offline = root, http, offline
@@ -64,6 +66,7 @@ class Archive:
         return body, entry
 
 
+# Busca e registra os documentos associados às compras selecionadas no piloto.
 def collect(
     analysis: Path, enrichment: Path, output: Path, limit: int, offline: bool
 ) -> dict:

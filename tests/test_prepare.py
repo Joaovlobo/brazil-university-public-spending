@@ -10,6 +10,7 @@ from public_spending.pipeline.prepare import prepare, university_name
 from public_spending.storage import Store
 
 
+# Prepara registros locais para conferir o vínculo exato do preço e o recorte das instituições.
 def test_precise_price_join_and_other_university_scope(tmp_path):
     store = Store(tmp_path)
     effective = {
@@ -113,6 +114,7 @@ def test_precise_price_join_and_other_university_scope(tmp_path):
     store.db.close()
 
 
+# Exercita o reconhecimento de universidades com base no nome oficial do órgão.
 def test_university_indicator_uses_official_organ_name():
     assert university_name("UNIVERSIDADE FEDERAL DO CEARA")
     assert not university_name("EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES")

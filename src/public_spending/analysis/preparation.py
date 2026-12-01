@@ -34,6 +34,7 @@ SELECTION_FIELDS = (
 )
 
 
+# Define a partição de um registro com uma chave reproduzível.
 def partition(purchase_id: str) -> str:
     # A compra permanece na mesma partição, inclusive quando aparece nos dois papéis.
     return (
@@ -41,6 +42,7 @@ def partition(purchase_id: str) -> str:
     )
 
 
+# Resume a disponibilidade das observações e das referências antes da seleção do piloto.
 def diagnose(directory: Path) -> dict[str, Any]:
     groups: dict[tuple, dict[str, Any]] = {}
     totals: Counter[str] = Counter()
@@ -109,6 +111,7 @@ def diagnose(directory: Path) -> dict[str, Any]:
     return summary
 
 
+# Seleciona os casos do piloto por estrato e prepara os controles para revisão.
 def select_pilot(
     directory: Path, per_stratum: int = 1, references_per_target: int = 2
 ) -> tuple[list[dict[str, Any]], list[tuple[str, str]]]:

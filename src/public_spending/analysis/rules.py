@@ -22,6 +22,7 @@ def search_text(value: str | None) -> str:
     return " ".join(text.upper().split())
 
 
+# Extrai da descrição os atributos técnicos que podem ser usados na comparação.
 def attributes(row: dict[str, Any]) -> dict[str, Any]:
     original = row.get("description_original") or ""
     evidence = []
@@ -78,6 +79,7 @@ def attributes(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# Enumera os motivos pelos quais uma observação fica fora do recorte comparável.
 def eligibility(
     row: dict[str, Any], start: str, end: str, *, reference: bool = False
 ) -> list[str]:
@@ -157,6 +159,7 @@ def institution(row: dict[str, Any], uasg: str, orgao: str) -> tuple[str, str]:
     return "other_federal_institution", "cadastro_identity_and_response_esfera_F"
 
 
+# Aplica os critérios técnicos ao par e registra o motivo do encaminhamento.
 def triage(
     target: dict[str, Any],
     ref: dict[str, Any],
@@ -182,6 +185,7 @@ def triage(
     rejected.extend("target_" + r for r in eligibility(target, start, end))
     if (target.get("result_date") or "")[:4] != (ref.get("purchase_date") or "")[:4]:
         rejected.append("outside_time_window")
+    # Quando as duas unidades são conhecidas, verifica se a dimensão e a embalagem são compatíveis.
     tu, ru = unit(target), unit(ref)
     if tu["status"] == ru["status"] == "known":
         if tu["dimension"] != ru["dimension"]:
@@ -243,6 +247,7 @@ def triage(
     )
 
 
+# Expressa preço e quantidade na unidade comparável quando o conteúdo é conhecido.
 def converted_values(
     row: dict[str, Any], normalized_unit: dict[str, Any]
 ) -> dict[str, Any]:

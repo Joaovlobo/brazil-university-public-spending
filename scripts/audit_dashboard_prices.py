@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 from public_spending.analysis.disparities import median
 
 
+# Indexa as observações que servem de base para conferir os preços do painel.
 def observations(directory: Path, table: str) -> dict:
     columns = [
         "observation_id",
@@ -29,6 +30,7 @@ def observations(directory: Path, table: str) -> dict:
     }
 
 
+# Recupera o valor registrado na fonte usada pela análise.
 def snapshot_price(row: dict) -> Decimal:
     factor = Decimal(row["conversion_factor"])
     price = Decimal(row["price_original"]) / factor
@@ -40,6 +42,7 @@ def snapshot_price(row: dict) -> Decimal:
     return price
 
 
+# Confere preços e amostras das comparações com as observações de origem.
 def check_comparisons(payload: dict, records: dict) -> tuple[list[dict], dict]:
     flags = []
     counts: dict[str, Counter] = {}

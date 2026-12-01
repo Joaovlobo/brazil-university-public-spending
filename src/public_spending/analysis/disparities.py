@@ -37,6 +37,7 @@ def median(values: list[Decimal]) -> Decimal:
         return (values[n // 2] + values[(n - 1) // 2]) / 2
 
 
+# Expressa a diferença como excesso percentual em relação à referência.
 def percent(price: Decimal, baseline: Decimal) -> Decimal:
     if not price.is_finite() or not baseline.is_finite() or baseline <= 0:
         raise ValueError("Base da comparação deve ser positiva e finita")
@@ -45,6 +46,7 @@ def percent(price: Decimal, baseline: Decimal) -> Decimal:
         return (price / baseline - 1) * 100
 
 
+# Define a identidade do grupo para comparar o mesmo produto entre anos.
 def history_key(row: dict) -> tuple:
     key = product_key(row)
     return key[:1] + key[2:]  # Only calendar year is removed.
@@ -247,10 +249,12 @@ def cached_references(
     }
 
 
+# Compara o preço da UFC com as referências externas que atendem ao recorte.
 def compare_universities(
     targets: list[dict], references: list[dict]
 ) -> tuple[list[dict], list[dict]]:
     index: dict[tuple, list[dict]] = defaultdict(list)
+    # Indexa as referências por grupo de produto antes de procurar a amostra de cada alvo.
     for row in references:
         if row["scope"] == "other_university_candidate" and usable_description(
             row["description_original"]
@@ -258,6 +262,7 @@ def compare_universities(
             index[product_key(row)].append(row)
     comparisons: list[dict] = []
     members: list[dict] = []
+    # Calcula a diferença individual usando a mediana das referências comparáveis.
     for target in targets:
         refs = index.get(product_key(target), [])
         if not refs:
@@ -328,12 +333,14 @@ def compare_universities(
     ), members
 
 
+# Compara medianas de anos diferentes para grupos com a mesma identidade.
 def compare_years(targets: list[dict]) -> tuple[list[dict], list[dict]]:
     grouped: dict[tuple, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for row in targets:
         grouped[history_key(row)][row["analysis_year"]].append(row)
     comparisons: list[dict] = []
     members: list[dict] = []
+    # Obtém as medianas de cada ano do grupo antes de comparar os períodos.
     for key, years in grouped.items():
         ordered = sorted(years)
         for older_year, newer_year in zip(ordered, ordered[1:]):
@@ -395,6 +402,7 @@ def compare_years(targets: list[dict]) -> tuple[list[dict], list[dict]]:
     ), members
 
 
+# Prepara as tabelas de diferenças e registra as fontes usadas no cálculo.
 def assess(consolidated: Path, enrichment: Path, output: Path) -> dict:
     consolidated, enrichment, output = (
         p.resolve() for p in (consolidated, enrichment, output)

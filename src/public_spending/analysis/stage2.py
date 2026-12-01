@@ -46,6 +46,7 @@ def review_evidence(review: dict) -> list[dict]:
     return list(unique.values())
 
 
+# Confere a decisão, as dimensões avaliadas e a evidência atribuída a cada lado do par.
 def validate_review(review: dict, pair: dict, file_hashes: dict[str, str]) -> None:
     for field in (
         "pair_id",
@@ -166,6 +167,7 @@ def frozen_reviews(
     return reviewed, meta
 
 
+# Compara as decisões do revisor principal e do independente para o mesmo par.
 def consensus(primary: dict, independent: dict) -> str:
     if primary["reviewer_id"] == independent["reviewer_id"]:
         raise ValueError("Revisores devem ser distintos")
@@ -190,6 +192,7 @@ def institutional_checks(observation: dict, packet_observation: dict) -> list[st
     return reasons
 
 
+# Determina a situação do item a partir da elegibilidade e das decisões dos pares.
 def coverage_status(eligible: bool, pairs: list[dict], selected: bool) -> str:
     if not eligible:
         return "ineligible"
@@ -211,6 +214,7 @@ def coverage_status(eligible: bool, pairs: list[dict], selected: bool) -> str:
     return "reviewed_insufficient_evidence"
 
 
+# Confere a revisão documental e prepara a liberação das observações aprovadas.
 def finalize(
     analysis: Path,
     packet: Path,
@@ -269,6 +273,7 @@ def finalize(
             "Limites de liberação alterados; requer nova versão do protocolo"
         )
     cases = {r["pair_id"]: r for r in checked_json(packet / "evaluation_cases.json")}
+    # Preserva a relação de casos reservados para avaliação antes de incorporar novos lotes.
     reserved_cases = dict(cases)
     original_pairs = {
         r["pair_id"]: r for r in records(analysis / "comparison_pairs.parquet")
@@ -283,6 +288,7 @@ def finalize(
     partitions = {
         r["target_observation_id"]: r["evaluation_partition"] for r in selection
     }
+    # Confere a separação por compra primeiro entre os alvos e depois também entre as referências.
     partition_purchases: dict[str, set[str]] = defaultdict(set)
     for row in selection:
         partition_purchases[row["evaluation_partition"]].add(row["purchase_id"])
@@ -302,6 +308,7 @@ def finalize(
     )
     if set(primary) != set(cases) or set(independent) != set(cases):
         raise ValueError("Todos os pares reservados precisam das duas avaliações")
+    # Guarda os pareceres iniciais para calcular as métricas antes dos complementos.
     histories = {"primary": dict(primary), "independent": dict(independent)}
     if bool(primary_amendment) != bool(independent_amendment):
         raise ValueError("Complemento exige nova avaliação de ambos os revisores")
@@ -387,6 +394,7 @@ def finalize(
         independent.update(extra_independent)
         cases.update(batch_cases)
         additional.update(batch_cases)
+    # Verifica a procedência do material extraído usado como evidência pelos pareceres.
     text_manifest = verified_artifact(text_directory, "text_manifest.json")
     if Path(text_manifest["packet_directory"]).resolve() != packet:
         raise ValueError("Extração textual de outro pacote")
@@ -485,6 +493,7 @@ def finalize(
                     independent[pid]["reviewer_id"],
                 ],
             )
+            # Mesmo após o consenso, a liberação exige elegibilidade, origem institucional e compras distintas.
             if state == "accepted":
                 target, reference = (
                     mart[pair["target_observation_id"]],
@@ -570,6 +579,7 @@ def finalize(
                 "eligibility_reasons": target["reasons"],
             }
         )
+    # Monta a saída a partir das decisões individuais e conserva o vínculo com os pareceres.
     released = []
     for row in dispositions:
         if row["final_decision"] == "accepted":
