@@ -1,5 +1,6 @@
 "use strict";
 
+// Desenha as visualizações em SVG com D3 e envia seleções de volta aos filtros do painel.
 const DashboardCharts = (() => {
   const m = DashboardModel;
   const seriesColor = "var(--data)", connectionColor = "var(--data-connection)";
@@ -25,6 +26,7 @@ const DashboardCharts = (() => {
     view(id).append("p").attr("class", "empty").text(message);
   }
 
+  // Prepara o SVG com dimensões e título acessível para cada gráfico.
   function frame(id, height, title, minWidth = 286) {
     const plot = view(id);
     plot.selectAll("*").remove();
@@ -35,6 +37,7 @@ const DashboardCharts = (() => {
     return { svg, width, height };
   }
 
+  // Centraliza os eventos de interação com as marcas por mouse, toque e teclado.
   function marks(selection, tooltip, select) {
     const nodes = selection.nodes();
     let tabStop = nodes[0];
@@ -93,6 +96,7 @@ const DashboardCharts = (() => {
     return svg.append("text").attr("class", css).attr("x", x).attr("y", y).text(value);
   }
 
+  // Conta as comparações por classe de material e usa as barras como filtros.
   function classBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const groups = d3.rollups(rows, group => group.length, r => r.classCode)
@@ -117,6 +121,7 @@ const DashboardCharts = (() => {
       .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
   }
 
+  // Agrega as comparações ao longo do tempo de acordo com a visão ativa.
   function timeline(id, rows, history, apply, years) {
     if (!rows.length) return empty(id);
     const { svg, width, height } = frame(id, 235, "Linha de medianas das diferenças por período");
@@ -152,6 +157,7 @@ const DashboardCharts = (() => {
       .attr("r", 6).attr("fill", seriesColor).attr("stroke", "var(--paper)").attr("stroke-width", 1.5);
   }
 
+  // Posiciona as comparações individualmente para mostrar a dispersão e permitir seleção.
   function scatter(id, rows, history, apply) {
     const basis = history ? "baseline" : "quantity";
     const points = rows.filter(r => r[basis] > 0 && Number.isFinite(r.delta));
@@ -197,6 +203,7 @@ const DashboardCharts = (() => {
       .attr("stroke", "var(--paper)").attr("stroke-width", .7);
   }
 
+  // Combina classe e ano para mostrar em cada célula a mediana das diferenças.
   function heatmap(id, rows, apply, years) {
     if (!rows.length) return empty(id);
     const classes = d3.rollups(rows, subset => subset.length, r => r.classCode)
@@ -254,6 +261,7 @@ const DashboardCharts = (() => {
       (scale < 1 ? " scale(" + scale + ")" : ""));
   }
 
+  // Desenha os estados e representa a cobertura das referências na seleção.
   function geographicMap(id, geography, entries, target, apply) {
     if (!orientedMaps.has(geography)) {
       // A projeção esférica do D3 espera exteriores no sentido horário e furos no oposto.
@@ -315,6 +323,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Desenha as conexões entre classes de material e universidades.
   function network(id, rows, institutions, filters, apply) {
     if (!rows.length) return empty(id);
     const graph = m.network(rows, filters);
@@ -349,6 +358,7 @@ const DashboardCharts = (() => {
     nodes("institution", graph.universities, end, yUniversity, code => institutions[code], "start");
   }
 
+  // Empilha as situações de cobertura para cada ano do recorte.
   function coverageBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const keys = Object.keys(m.coverageNames);
@@ -376,6 +386,7 @@ const DashboardCharts = (() => {
     text(svg, left, height - 6, "Observações da UFC");
   }
 
+  // Mostra a distribuição dos encaminhamentos entre os itens com informação de triagem.
   function triageDonut(id, rows, apply) {
     const missing = rows.filter(r => r.triage);
     if (!missing.length) return empty(id, "Nenhum item da triagem nesta seleção.");

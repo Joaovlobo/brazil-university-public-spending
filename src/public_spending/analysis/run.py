@@ -40,6 +40,7 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import now
 
 
+# Guarda a decisão de elegibilidade junto da identificação e origem da observação.
 def eligibility_record(
     row: dict[str, Any],
     start: str,
@@ -69,6 +70,7 @@ def eligibility_record(
     }
 
 
+# Registra a versão e os hashes do código que produziu a execução.
 def source_inventory() -> dict[str, Any]:
     root = Path(__file__).resolve().parents[3]
     paths = sorted((root / "src").rglob("*.py")) + [
@@ -89,6 +91,7 @@ def source_inventory() -> dict[str, Any]:
     }
 
 
+# Confere a coleta de origem e organiza as saídas e o manifesto da análise.
 def analyze(
     source: Path,
     run_id: str,
@@ -202,6 +205,7 @@ def analyze(
     return {"analysis_run_id": analysis_id, "directory": str(dest), **summary}
 
 
+# Prepara as observações, seleciona o piloto e avalia os pares candidatos.
 def build(
     directory: Path,
     dest: Path,
@@ -214,6 +218,7 @@ def build(
     pilot_per_stratum: int = 1,
     references_per_target: int = 2,
 ) -> dict[str, Any]:
+    # Enriquece o universo de itens e determina quais entram na seleção do piloto.
     catalog = catalog_index(directory)
     rows = [enrich_catalog(r, catalog) for r in targets(directory)]
     eligible_rows = [
@@ -275,6 +280,7 @@ def build(
         reference_eligibility(),
         ELIGIBILITY_FIELDS,
     )
+    # Consolida referências repetidas antes de avaliar os pares.
     refs = deduplicate_references(selected_refs)
     pilot = [
         r
@@ -302,6 +308,7 @@ def build(
             for t, r in planned_pairs
         ]
     write_rows(dest / "comparison_pairs.parquet", pairs, PAIR_FIELDS)
+    # Registra os valores normalizados e as conversões aplicadas a alvos e referências.
     normalized = []
     conversions = []
     for role, observations in (("target", rows), ("reference", refs)):
@@ -367,6 +374,7 @@ def build(
     return summary
 
 
+# Calcula o alcance da análise sobre o universo de itens e observações.
 def coverage(
     dest: Path,
     rows: list[dict[str, Any]],

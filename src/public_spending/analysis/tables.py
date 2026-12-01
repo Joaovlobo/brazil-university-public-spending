@@ -183,12 +183,14 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+# Gera um identificador estável a partir dos valores que identificam um registro.
 def identifier(*parts: Any) -> str:
     return hashlib.sha256(
         json.dumps(parts, default=str, ensure_ascii=False).encode()
     ).hexdigest()
 
 
+# Grava as linhas com o esquema da tabela, inclusive quando a saída está vazia.
 def write_rows(
     path: Path, rows: Iterable[dict[str, Any]], fields: tuple[str, ...]
 ) -> None:
@@ -228,6 +230,7 @@ def write_rows(
             writer.write_table(pa.Table.from_pylist(clean, schema=schema))
 
 
+# Organiza os metadados necessários para localizar o registro na fonte.
 def provenance(row: dict[str, Any]) -> dict[str, Any]:
     return {
         key: row.get(key)

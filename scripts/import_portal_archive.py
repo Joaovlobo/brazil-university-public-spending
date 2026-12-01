@@ -10,6 +10,7 @@ from public_spending.analysis.tables import digest
 from public_spending.pipeline.transparency import BASE, archive_rows
 from public_spending.storage import now
 
+# Recebe um arquivo local do Portal da Transparência para aproveitamento na coleta.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -25,6 +26,7 @@ if __name__ == "__main__":
     count = sum(
         1 for _ in archive_rows(args.archive, args.dataset, args.month, args.uasg, url)
     )
+    # Usa o hash no nome do ZIP e grava um ponteiro por conjunto e mês para recuperar a cópia.
     checksum = digest(args.archive)
     cache = args.output / "cache"
     cache.mkdir(parents=True, exist_ok=True)

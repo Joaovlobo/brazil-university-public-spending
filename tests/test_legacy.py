@@ -27,6 +27,7 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import Store
 
 
+# Monta a observação legada e a evidência local usadas nos testes de recuperação.
 @pytest.fixture
 def legacy_case():
     observation = observation_record(
@@ -73,6 +74,7 @@ def test_legacy_supplier_identifier_is_not_inferred_from_name():
     assert supplier_identifier("123") is None
 
 
+# Exercita a identificação de código com zero à esquerda quando há confirmação nas fontes.
 def test_leading_zero_identity_requires_source_and_official_confirmation(legacy_case):
     observation, _, _ = legacy_case
     observation.update(
@@ -199,6 +201,7 @@ def test_legacy_conflicts_and_invalid_dates_are_not_cleared(legacy_case):
     )
 
 
+# Confere o tratamento dado à estimativa de uma compra direta na recuperação do preço.
 def test_direct_purchase_estimate_is_not_used_as_award(legacy_case):
     observation, _, _ = legacy_case
     item = {
@@ -232,6 +235,7 @@ def test_legacy_award_id_route_never_adds_pagination(tmp_path):
     store.db.close()
 
 
+# Repete a recuperação para conferir a integridade das entradas e o reaproveitamento do cache.
 def test_legacy_recovery_preserves_snapshots_and_replays_cache(tmp_path, monkeypatch):
     root = tmp_path / "source"
     snapshot(root)

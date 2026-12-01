@@ -1,4 +1,5 @@
 :root {
+  /* As variáveis deste bloco definem a paleta padrão e a tipografia do painel. */
   color-scheme: light;
   --ink: #211d1b;
   --accent: #922b44;
@@ -38,6 +39,7 @@
   font-family: "Segoe UI", system-ui, sans-serif;
 }
 
+/* Sobrescreve as cores quando o navegador ou o controle da interface ativa o tema escuro. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #f5efe7;
@@ -62,12 +64,13 @@
   --heat-neutral: #332c30;
   --heat-high: #704622;
   --heat-empty: #272325;
-  --map-0: #332d30;
-  --map-1: #32555c;
+  /* Mantém contraste entre as duas faixas de menor cobertura e o contorno preto. */
+  --map-0: #62575c;
+  --map-1: #3b626b;
   --map-2: #3e7781;
   --map-3: #65aab3;
   --map-4: #9bdae0;
-  --map-edge: #d8d0cd;
+  --map-edge: #000;
   --backdrop: #0b090bd0;
 }
 
@@ -178,6 +181,7 @@ h1 em { color: var(--accent); }
 .views button:focus-visible { outline-offset: -4px; }
 
 .dashboard-main { min-width: 0; }
+/* Organiza os filtros principais e a área que se expande com as opções adicionais. */
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -246,6 +250,7 @@ select {
   text-align: left;
 }
 
+/* Distribui os indicadores que resumem a seleção atual. */
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -261,6 +266,7 @@ select {
 .price-review-note button { margin: .2rem 0 .2rem .35rem; }
 .chart-help { margin-bottom: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 
+/* Define a disposição dos gráficos e o espaço que cada bloco ocupa na grade. */
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -280,6 +286,7 @@ select {
 .legend .legend-up { background: var(--above); clip-path: polygon(50% 3%, 99% 93%, 1% 93%); }
 .legend .legend-down { background: var(--below); clip-path: polygon(1% 7%, 99% 7%, 50% 97%); }
 .legend .legend-zero { background: var(--zero); border-radius: 50%; }
+/* Estiliza os SVGs e as marcas interativas geradas por D3. */
 .plot { min-width: 0; margin-top: .9rem; overflow: auto; }
 .plot svg { display: block; width: 100%; overflow: hidden; }
 .plot .axis .domain, .plot .axis .tick line { stroke: var(--outline); }
@@ -298,8 +305,11 @@ select {
 .plot .network-link:is(:focus-visible, :hover) .hit { stroke: var(--focus); stroke-opacity: 1; stroke-width: 4px; }
 .plot .mark-text { pointer-events: none; font-weight: 660; font-size: 14px; }
 #heat-chart .mark-text { font-size: 12px; }
+/* Organiza o mapa e seu resumo textual lado a lado quando há espaço disponível. */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(220px, .62fr); gap: clamp(.5rem, 2vw, 1.55rem); align-items: start; }
 #map-chart svg { height: auto; }
+/* Reforça as divisas no tema escuro e preserva a prioridade do realce de foco e de mouse. */
+:where([data-theme="dark"]) :is(.map-state, .map-district) { stroke-width: 1.8px; }
 .map-summary { padding: .35rem 0 .35rem 1rem; margin-top: .9rem; border-left: 1px solid var(--line); min-width: 0; }
 .map-summary h3 { font: 700 1.08rem/1.35 var(--heading); }
 .map-summary .legend { margin: .65rem 0 .85rem; }
@@ -322,6 +332,7 @@ select {
 .state-button:hover { background: var(--wash); }
 .state-name { font: 700 12px system-ui, sans-serif; fill: var(--map-label); paint-order: stroke; stroke: var(--map-halo); stroke-width: 2.7px; pointer-events: none; }
 .empty { padding: 2rem .55rem; text-align: center; color: var(--muted); }
+/* Formata a tabela, seus controles e a navegação por páginas. */
 .records { margin-top: 1.4rem; border-top: 3px double var(--ink); }
 .records-head { display: flex; justify-content: space-between; gap: .9rem; align-items: end; padding-bottom: .95rem; flex-wrap: wrap; }
 .table-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; }
@@ -348,6 +359,7 @@ td small { display: block; margin-top: .22rem; color: var(--muted); font-size: .
 .method details div { margin-top: .45rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); padding: 1rem 0; font-size: .88rem; }
 
+/* Estiliza os detalhes de compra e os elementos de conferência exibidos no diálogo. */
 dialog { width: min(870px, calc(100vw - 28px)); max-height: calc(100vh - 32px); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ink); padding: 1.15rem; }
 dialog::backdrop { background: var(--backdrop); }
 .dialog-head { display: flex; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
@@ -365,6 +377,7 @@ dialog::backdrop { background: var(--backdrop); }
 .source-links span { display: block; margin-top: .12rem; color: var(--muted); }
 .tooltip { position: fixed; z-index: 10; padding: .55rem .68rem; background: var(--ink); color: var(--paper); max-width: min(315px, 90vw); border-radius: 3px; box-shadow: 0 4px 12px var(--backdrop); font-size: .87rem; white-space: pre-line; line-height: 1.4; }
 
+/* Adapta a distribuição dos blocos e controles às larguras menores. */
 @media (max-width: 1170px) {
   .headline-break { display: none; }
 }
@@ -408,6 +421,7 @@ dialog::backdrop { background: var(--backdrop); }
   .plot.network svg { min-width: 590px; }
 }
 
+/* Ajusta o foco e os controles quando o sistema força cores de alto contraste. */
 @media (forced-colors: active) {
   select, [data-theme="dark"] select { appearance: auto; background-image: none; padding-inline-end: .62rem; }
   .legend i, .plot svg { forced-color-adjust: none; }

@@ -6,6 +6,7 @@ from public_spending.analysis.reviews import DIMENSIONS, validate_reviews
 from public_spending.analysis.tables import digest
 
 
+# Prepara o par, os documentos e o parecer local para os testes da revisão.
 @pytest.fixture
 def case(tmp_path):
     document = tmp_path / "result.txt"
@@ -84,6 +85,7 @@ def test_invalid_review(case, field, value):
         validate_reviews([pair], [review], manifest, base)
 
 
+# Confere o vínculo entre decisões sucessivas e a preservação da anterior.
 def test_history_is_explicit_and_preserved(case):
     pair, manifest, review, base = case
     second = copy.deepcopy(review)
@@ -103,6 +105,7 @@ def test_history_is_explicit_and_preserved(case):
         validate_reviews([pair], [review, review], manifest, base)
 
 
+# Altera a evidência para verificar o controle de integridade dos pareceres.
 def test_document_tampering_and_internal_reference(case):
     pair, manifest, review, base = case
     pair["scope"] = "target_institution"

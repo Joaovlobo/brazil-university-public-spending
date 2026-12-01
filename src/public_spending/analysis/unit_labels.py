@@ -26,6 +26,7 @@ def decimal_label(amount: Decimal) -> str:
     return (text.rstrip("0").rstrip(".") if "." in text else text).replace(".", ",")
 
 
+# Formata o conteúdo da embalagem para exibição.
 def content_label(base: str, amount: Decimal) -> str:
     if base == "kg":
         if amount >= 1:
@@ -55,6 +56,7 @@ def content_label(base: str, amount: Decimal) -> str:
     return f"{decimal_label(amount)} {single if amount == 1 else plural}"
 
 
+# Prepara rótulos de fornecimento a partir da unidade e do conteúdo disponível.
 def supply_unit_labels(row: dict) -> tuple[str | None, str | None]:
     original = row.get("unit_original")
     if not original or not original.strip():

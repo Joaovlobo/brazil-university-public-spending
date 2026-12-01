@@ -31,6 +31,7 @@ def test_supply_unit_labels(original, label, group):
     assert supply_unit_labels({"unit_original": original}) == (label, group)
 
 
+# Confere como os campos estruturados de conteúdo afetam o rótulo exibido.
 def test_supply_unit_uses_structured_content_when_available():
     assert supply_unit_labels(
         {
@@ -43,6 +44,7 @@ def test_supply_unit_uses_structured_content_when_available():
     ) == ("Frasco de 50 mL", "Frasco de 50 mL")
 
 
+# Usa campos de unidade divergentes para exercitar o encaminhamento à revisão.
 def test_conflicting_unit_fields_are_kept_for_review():
     label, group = supply_unit_labels(
         {

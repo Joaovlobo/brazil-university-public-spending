@@ -2,6 +2,7 @@
 
 (() => {
   const $ = id => document.getElementById(id);
+  // Sincroniza o botão de tema com a preferência ativa no navegador.
   const themeToggle = $("theme-toggle");
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
@@ -34,6 +35,7 @@
 
   const data = DASHBOARD_DATA, m = DashboardModel, charts = DashboardCharts;
   const years = d3.range(+data.metadata.start.slice(0, 4), +data.metadata.end.slice(0, 4) + 1).map(String);
+  // Guarda os filtros de cada visão para recuperá-los ao trocar de aba.
   const states = { external: {}, history: {}, coverage: {} };
   const itemKind = { service: "Serviço", material: "Material", unknown: "Categoria a conferir" };
   const formatDate = value => value ? value.slice(0, 10).split("-").reverse().join("/") : "—";
@@ -67,6 +69,7 @@
   const stateLabel = code => stateNames[code] + " (" + code + ")";
   const institutionOptions = Object.entries(data.institutions).sort(([, a], [, b]) => a.localeCompare(b, "pt-BR"));
   const coverageId = row => row.coverageObservation || row.observation;
+  // Indexa as evidências pelo item de cobertura para montar os detalhes.
   const evidenceByItem = d3.group(data.evidence, coverageId);
   const coverageItems = new Map(data.coverage.map(r => [r.id, r]));
   const materialClass = row => (coverageItems.get(coverageId(row)) || row).classCode;
@@ -88,6 +91,7 @@
       ...values.map(([key, value]) => new Option(value, key)));
   }
 
+  // Atualiza as classes de material disponíveis para o filtro de categoria.
   function classOptions() {
     const category = state().category;
     const select = $("class-filter");
@@ -108,6 +112,7 @@
     }));
   }
 
+  // Ajusta os controles e gráficos visíveis conforme a aba selecionada.
   function configureMode() {
     const coverageMode = mode === "coverage";
     const history = mode === "history";
@@ -162,6 +167,7 @@
     $("sort-filter").value = sort;
   }
 
+  // Reflete o estado dos filtros nos campos e nas opções de remoção.
   function syncFilters() {
     const filters = state();
     if ($("class-filter").dataset.category !== String(filters.category || "") ||
@@ -202,6 +208,7 @@
     $("reset-filters").disabled = !Object.values(filters).some(Boolean);
   }
 
+  // Aplica mudanças de filtro e alterna seleções disparadas pelos próprios gráficos.
   function apply(patch, fromChart = true) {
     const filters = state();
     const entries = Object.entries(patch);
@@ -227,6 +234,7 @@
     }
   }
 
+  // Calcula os indicadores da seleção conforme a visão ativa.
   function metrics(rows) {
     let values;
     if (mode === "coverage") {
@@ -258,6 +266,7 @@
     }));
   }
 
+  // Encaminha a seleção aos gráficos correspondentes à visão ativa.
   function draw(rows) {
     if (mode === "coverage") {
       charts.coverageBars("coverage-chart", rows, apply);
@@ -278,6 +287,7 @@
     }
   }
 
+  // Mostra as contagens estaduais e os registros cuja localização ficou indefinida.
   function mapSummary({ entries, unlocated }) {
     const summary = $("map-summary");
     const legend = el("div", null, "legend");
@@ -329,6 +339,7 @@
     return { key, label, read: row => format(row[key], row) };
   }
 
+  // Escolhe as colunas de acordo com o tipo de registro apresentado.
   function tableColumns() {
     if (modelType() === "triage") return [
       tableColumn("description", "Item"), tableColumn("year", "Ano da evidência"),
@@ -361,6 +372,7 @@
     return value || DASH;
   }
 
+  // Mostra a página atual da tabela e atualiza os controles de navegação.
   function renderTable() {
     const columns = tableColumns();
     const heading = $("table-head");
@@ -412,6 +424,7 @@
     $("download").disabled = !renderedRows.length;
   }
 
+  // Usa a mesma seleção para atualizar os controles, a tabela e as visualizações.
   function refresh(resetPage = true) {
     if (resetPage) page = 0;
     syncFilters();
@@ -421,6 +434,7 @@
       "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão." :
       "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
     const rows = m.filter(sourceRows(), state());
+    // Mantém as pendências consultáveis na tabela e limita os indicadores a comparações com diferença calculada.
     const available = mode === "coverage" ? rows : rows.filter(row => row.delta != null);
     const pending = rows.length - available.length;
     const reviewNote = $("price-review-note");
@@ -470,6 +484,7 @@
     target.append(list);
   }
 
+  // Monta o detalhe com valores, critérios de revisão e referências do registro.
   function details(row) {
     const dialog = $("detail-dialog"), body = $("detail-body");
     const kind = modelType();
@@ -588,6 +603,7 @@
     $("close-dialog").focus();
   }
 
+  // Exibe as observações individuais que compõem a amostra de comparação.
   function renderMembers(body, row, history) {
     body.append(el("h3", history ? "Observações dos dois períodos" : "Referências da comparação"));
     for (const ref of [...row.members, ...(row.excludedMembers || [])]) {
@@ -615,6 +631,7 @@
     }
   }
 
+  // Exporta toda a seleção filtrada com os campos de origem e os valores exatos disponíveis.
   function download() {
     const info = [
       ["id", "ID do registro"], ["item", "ID do item"], ["purchase", "ID da compra"],
@@ -662,6 +679,7 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  // Liga as abas aos estados de filtro e à atualização da interface.
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       mode = button.dataset.mode;

@@ -16,6 +16,7 @@ from public_spending.storage import now
 DIMENSIONS = ("identity", "product", "unit", "conditions", "price_semantics")
 
 
+# Resume os documentos e demais fontes disponíveis para os casos do piloto.
 def evidence(obs: dict, root: Path) -> list[dict]:
     sources = list(obs.get("target_source_records", []))
     research = obs.get("research_source_record")
@@ -109,6 +110,7 @@ def evidence(obs: dict, root: Path) -> list[dict]:
     return results
 
 
+# Mede a cobertura das fontes por caso e registra as lacunas antes da revisão documental.
 def assess(packet: Path, cases_path: Path | None = None) -> list[dict]:
     manifest = json.loads((packet / "packet_manifest.json").read_text())
     for name, checksum in manifest["outputs_sha256"].items():

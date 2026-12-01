@@ -40,6 +40,7 @@ FIELDS = (
 )
 
 
+# Monta o pacote de revisão com casos, observações, política e hashes dos arquivos.
 def prepare() -> dict:
     base = verified_analysis(ANALYSIS)
     policy = ROOT / "docs/stage2_quality_policy.json"
@@ -66,6 +67,7 @@ def prepare() -> dict:
         for p in pairs
         for k in ("target_observation_id", "reference_observation_id")
     }
+    # Reúne os registros dos pares selecionados para dar aos revisores o contexto das duas observações.
     observations = {
         r["observation_id"]: {k: r.get(k) for k in FIELDS}
         for r in records(ANALYSIS / "price_observations.parquet")
@@ -93,6 +95,7 @@ def prepare() -> dict:
             }
     source = Path(base["source_directory"])
     processed = source / "processed" / base["extraction_run_id"]
+    # Cruza os itens com os registros de origem para anexar evidências ao pacote.
     by_item = {}
     for resource in ("direct_items", "legacy_items", "items", "results", "references"):
         for r in records(processed / (resource + ".parquet")):
@@ -155,6 +158,7 @@ def prepare() -> dict:
         (dest / filename).write_text(
             json.dumps(value, ensure_ascii=False, indent=2, default=str)
         )
+    # Registra a origem e os hashes dos arquivos usados para conferir o pacote posteriormente.
     manifest = {
         "created_at": now(),
         "analysis_run_id": base["analysis_run_id"],

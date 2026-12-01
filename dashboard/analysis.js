@@ -1,5 +1,6 @@
 "use strict";
 
+// Centraliza rótulos, filtros e agregações usados pela tabela e pelos gráficos.
 const DashboardModel = (catalog => {
   const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const precise = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
@@ -80,6 +81,7 @@ const DashboardModel = (catalog => {
   const catalogSearch = "https://catalogo.compras.gov.br/cnbs-web/busca";
   const transparency = "https://portaldatransparencia.gov.br";
 
+  // Organiza as origens que podem ser abertas para conferir o registro.
   function sourceLinks(row) {
     const parts = /^(\d{6})\d{2}(\d{5})(\d{4})$/.exec(row.purchase || "");
     const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17)) ?
@@ -141,6 +143,7 @@ const DashboardModel = (catalog => {
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
 
+  // Aplica os filtros à seleção mantendo os valores de comparação calculados na análise.
   function filter(rows, filters) {
     const query = norm(filters.query);
     return rows.filter(row =>
@@ -161,6 +164,7 @@ const DashboardModel = (catalog => {
       (!query || searchText(row).includes(query)));
   }
 
+  // Conta comparações, referências e universidades distintas por estado.
   function stateCoverage(rows, filters) {
     const states = new Map();
     let unlocated = 0;
@@ -187,6 +191,7 @@ const DashboardModel = (catalog => {
     return { entries, unlocated };
   }
 
+  // Conta as ligações entre classes de material e universidades na seleção.
   function network(rows, filters) {
     const links = new Map();
     const universityCounts = new Map();
@@ -215,6 +220,7 @@ const DashboardModel = (catalog => {
     };
   }
 
+  // Exporta decimais com vírgula e protege campos textuais que planilhas poderiam interpretar como fórmulas.
   function csv(columns, rows) {
     const cell = value => {
       if (value == null) return "";

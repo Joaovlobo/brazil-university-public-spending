@@ -1,6 +1,7 @@
 from public_spending.analysis.price_review import review_comparisons, sample_signature
 
 
+# Define o caso-base usado para testar a revisão da amostra e o recálculo da comparação.
 def comparison():
     row = {
         "observation": "ufc",
@@ -72,6 +73,7 @@ def test_scale_guard_keeps_source_records_even_when_factors_are_equal():
     assert "excludedMembers" not in row
 
 
+# Usa uma amostra cuja mediana pode ocultar um valor discrepante entre seus membros.
 def test_scale_guard_screens_members_even_when_median_is_near_target():
     row, records = comparison()
     row["members"].append(
@@ -122,6 +124,7 @@ def test_documented_incompatibility_applies_only_to_the_named_pair():
     assert len(other["members"]) == 1 and "excludedMembers" not in other
 
 
+# Confere se a validação continua restrita à composição documentada da amostra.
 def test_documentary_validation_requires_exact_unchanged_sample():
     row, records = comparison()
     row["id"] = "verified"

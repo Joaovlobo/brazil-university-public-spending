@@ -48,6 +48,7 @@ def newer_version(previous: dict[str, Any], current: dict[str, Any]) -> dict[str
     return current if current["collected_at"] >= previous["collected_at"] else previous
 
 
+# Traduz os campos das fontes para o formato comum usado nas tabelas processadas.
 def canonical(resource: str, row: dict[str, Any]) -> dict[str, Any]:
     def first(*names: str) -> Any:
         return next((row[n] for n in names if row.get(n) is not None), None)
@@ -155,6 +156,7 @@ def canonical(resource: str, row: dict[str, Any]) -> dict[str, Any]:
     return r
 
 
+# Lê as páginas da execução e produz tabelas Parquet com campos e origens padronizados.
 def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
     store = Store(config.output)
     run = store.db.execute(
@@ -172,6 +174,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
         (run[0],),
     ).fetchall()
     tables: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+    # Mantém o índice de referências no SQLite para processar um volume maior de registros.
     store.db.execute(
         "CREATE TEMP TABLE ref_rows (key TEXT PRIMARY KEY,payload TEXT NOT NULL, original TEXT NOT NULL)"
     )
@@ -181,6 +184,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
     conflicts: Counter[str] = Counter()
     outside: Counter[str] = Counter()
     year_counts: Counter[str] = Counter()
+    # Percorre as páginas registradas e associa cada linha aos metadados da coleta.
     for resource, path, url, params, fetched, query, page in pages:
         envelope = decode((config.output / path).read_bytes())
         rows = [envelope] if resource == "pncp" else envelope["resultado"]
@@ -246,6 +250,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
                 for name, value in list(row.items()):
                     if name not in NUMBERS and value is not None:
                         row[name] = str(value)
+                # Guarda a chave, o caminho bruto e os campos originais junto com o registro normalizado.
                 row.update(
                     source="pncp" if resource == "pncp" else "compras.gov.br",
                     resource=resource,
@@ -288,6 +293,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
                     tables[resource][key] = (
                         newer_version(previous, row) if previous else row
                     )
+            # Guarda os registros inválidos para auditoria e continua processando a página.
             except (ValueError, InvalidOperation, TypeError) as exc:
                 quarantine.append(
                     {
@@ -342,6 +348,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
         "pdm",
         "process_id",
     )
+    # Exporta as tabelas e contabiliza a qualidade dos campos aplicáveis a cada recurso.
     for resource in resources:
         records = (
             reference_records()
@@ -392,6 +399,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
             }
             for field in coverage_fields
         }
+    # Cruza os identificadores das compras para registrar vínculos com o PNCP.
     purchase_controls = {
         r["pncp_control"]
         for r in tables.get("purchases", {}).values()

@@ -16,6 +16,7 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import now
 
 
+# Inspeciona a integridade e o formato do anexo com os limites de leitura definidos.
 def inspect(path: Path, max_uncompressed: int) -> dict:
     with path.open("rb") as stream:
         header = stream.read(16)
@@ -90,6 +91,7 @@ def inspect(path: Path, max_uncompressed: int) -> dict:
     }
 
 
+# Reúne o resultado das verificações de anexos e atualiza o registro de evidências.
 def check(source: Path, output: Path, max_uncompressed_mb: int = 1024) -> dict:
     source, output = source.resolve(), output.resolve()
     if output == source or source in output.parents or max_uncompressed_mb < 1:

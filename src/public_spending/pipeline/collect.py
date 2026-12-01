@@ -16,6 +16,7 @@ from public_spending.storage import Store, fingerprint, now
 LOG = logging.getLogger(__name__)
 
 
+# Divide o período solicitado em janelas de consulta consecutivas.
 def windows(start: date, end: date) -> Iterator[tuple[str, str]]:
     while start <= end:
         stop = min(end, start + timedelta(days=364))
@@ -23,6 +24,7 @@ def windows(start: date, end: date) -> Iterator[tuple[str, str]]:
         start = stop + timedelta(days=1)
 
 
+# Confirma que o cadastro retornado identifica a unidade compradora configurada.
 def verify(client: Compras, config: Config) -> dict[str, Any]:
     rows = client.rows("uasg", {"codigoUasg": config.uasg, "statusUasg": "true"})
     matches = [
@@ -36,11 +38,13 @@ def verify(client: Compras, config: Config) -> dict[str, Any]:
     return matches[0]
 
 
+# Coordena as consultas por recurso e mantém o estado da execução para retomada.
 def collect(
     config: Config, sample: bool = False, refresh: bool = False, stage: str = "all"
 ) -> str:
     store, http = Store(config.output), HttpClient(config)
     run_id = uuid.uuid4().hex
+    # Usa apenas os parâmetros públicos para identificar o escopo e registrá-lo.
     public_config = {k: v for k, v in asdict(config).items() if k != "transparency_key"}
     scope = fingerprint([public_config, sample])
     client = Compras(http, store, scope, refresh, run_id)
@@ -53,6 +57,7 @@ def collect(
     state = "failed"
     pncp_available = config.pncp_enabled
 
+    # Registra a falha de cada consulta e permite que as demais fontes sejam processadas.
     def fetch(
         resource: str, params: dict[str, Any], small: bool = sample
     ) -> list[dict[str, Any]]:
@@ -120,6 +125,7 @@ def collect(
                     },
                 )
             )
+        # Separa os materiais encontrados dos que precisam de referências para comparação.
         codes: set[str] = set()
         reference_codes: set[str] = set()
         pdms: dict[str, str] = {}
@@ -139,6 +145,7 @@ def collect(
                 results = fetch(
                     "results", {"tipo": "idCompra", "codigo": identity}, False
                 )
+                # Usa as homologações ativas com preço positivo para escolher os materiais modernos a comparar.
                 awarded_ids = {
                     r["idCompraItem"]
                     for r in results
@@ -172,6 +179,7 @@ def collect(
                         errors.append(
                             f"PNCP: {exc}; demais consultas complementares suspensas nesta execução"
                         )
+                        # Suspende novas consultas ao PNCP nesta execução após uma falha nessa fonte.
                         pncp_available = False
             else:
                 identity = purchase.get("id_compra") or purchase.get("idCompra")

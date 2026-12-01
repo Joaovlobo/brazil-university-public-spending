@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation, localcontext
 from typing import Any
 
 
+# Converte valores numéricos para a representação decimal adotada pelo pipeline.
 def decimal_value(value: Any) -> Decimal | None:
     if value is None:
         return None
@@ -25,6 +26,7 @@ def decimal_value(value: Any) -> Decimal | None:
     return result
 
 
+# Padroniza datas válidas para o formato ISO usado nas tabelas.
 def iso_date(value: Any) -> str | None:
     if value is None:
         return None

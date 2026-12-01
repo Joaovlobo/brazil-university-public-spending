@@ -17,6 +17,7 @@ from public_spending.analysis.triage import verify_triage
 from public_spending.pipeline.prepare import records
 
 
+# Confere o resultado da validação e seus vínculos com a análise de origem.
 def verify(directory: Path) -> dict:
     if (directory / TRIAGE_MANIFEST).is_file():
         return verify_triage(directory)
@@ -153,6 +154,7 @@ def verify(directory: Path) -> dict:
     }
 
 
+# Verifica se os anexos registrados correspondem aos arquivos coletados.
 def verify_documents(directory: Path, manifest: dict) -> dict:
     analysis = verified_analysis(Path(manifest["analysis_directory"]))
     extra = verify(Path(manifest["enrichment_directory"]))
@@ -226,6 +228,7 @@ def verify_documents(directory: Path, manifest: dict) -> dict:
     }
 
 
+# Confere o material extraído e os vínculos com os documentos originais.
 def verify_document_content(directory: Path, manifest: dict) -> dict:
     source = Path(manifest["source_directory"])
     upstream = verify(source)
@@ -271,6 +274,7 @@ def verify_document_content(directory: Path, manifest: dict) -> dict:
     }
 
 
+# Verifica os artefatos da recuperação de compras legadas.
 def verify_legacy(directory: Path, manifest: dict) -> dict:
     analysis = Path(manifest["analysis_directory"])
     enrichment = Path(manifest["enrichment_directory"])

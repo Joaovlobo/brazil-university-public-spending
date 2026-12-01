@@ -123,6 +123,7 @@ def decimal(value) -> Decimal | None:
     return parsed if parsed.is_finite() else None
 
 
+# Verifica se o registro pertence ao recorte usado para atualizar o painel.
 def in_scope(value: str | None, end: str) -> bool:
     try:
         return bool(
@@ -337,6 +338,7 @@ def official_rows(directory: Path, target_codes: set[str]):
         print(f"PNCP {suffix.removesuffix('.csv.zip')} processado", flush=True)
 
 
+# Extrai as observações de pesquisa de preços para o recorte adicional.
 def research_rows(directory: Path, target_codes: set[str]):
     for path in sorted(directory.glob("material_*.csv.zip")):
         for line, row in scan(
@@ -427,6 +429,7 @@ def api_rows(acquisition: Path, run: str):
         }
 
 
+# Adapta os registros adicionais ao formato usado pelas observações do painel.
 def normalized(row: dict, end: str) -> dict:
     # O formato de alvo normaliza ambos os conceitos. O papel final permanece explícito.
     record = observation_record(
@@ -488,6 +491,7 @@ def fingerprint_prices(row: dict) -> tuple:
     )
 
 
+# Agrupa os registros adicionais pela identidade e exclui versões conflitantes da mesma fonte.
 def select_new(rows, end: str) -> tuple[list[dict], list[dict]]:
     by_identity: dict[tuple, dict] = {}
     conflicts: set[tuple] = set()
@@ -526,6 +530,7 @@ def select_new(rows, end: str) -> tuple[list[dict], list[dict]]:
     )
 
 
+# Confere os arquivos de origem usados para preparar o incremento.
 def check_archives(directory: Path, end: str) -> list[Path]:
     archives = sorted(directory.glob("*.csv.zip"))
     available = {path.name for path in archives}
@@ -544,6 +549,7 @@ def write_observations(path: Path, data: list[dict]) -> None:
         export_csv(path)
 
 
+# Prepara os recortes incrementais e registra os insumos usados na atualização.
 def build(
     acquisition: Path, run: str, consolidated: Path, disparities: Path, output: Path
 ) -> dict:
@@ -589,6 +595,7 @@ def build(
             "Verifique a coleta da UFC com verify_collection.py --target-only"
         )
     directory = acquisition / "archives"
+    # Verifica a disponibilidade dos arquivos mensais para os períodos adicionais.
     archives = check_archives(directory, end)
     processed = acquisition / "processed" / run
     inputs = {
@@ -616,6 +623,7 @@ def build(
     research_targets = [
         r for r in research_rows(directory, set()) if in_scope(r["result_date"], end)
     ]
+    # Restringe as referências adicionais aos códigos de material presentes nos alvos.
     target_codes = {r["catmat"] for r in chain(api, research_targets) if r["catmat"]}
     all_new, exclusions = select_new(
         chain(
@@ -656,6 +664,7 @@ def build(
         disparities / "comparison_membership.parquet",
         filters=[("role", "=", "reference")],
     ).to_pylist()
+    # Reúne a composição das amostras para rastrear os valores de cada comparação.
     memberships = [*old_members, *new_members, *historic_members]
     comparison_ids = {
         r["comparison_id"] for r in chain(old_external, new_external, historic)
@@ -741,6 +750,7 @@ def build(
     return {"directory": str(dest), **summary}
 
 
+# Confere os artefatos e as fontes registradas para o incremento.
 def verify(directory: Path) -> dict:
     manifest = verified_artifact(directory, "period_manifest.json")
     verify_files(manifest["inputs_sha256"])

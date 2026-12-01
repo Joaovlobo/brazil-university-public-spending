@@ -19,6 +19,7 @@ parser.add_argument(
 )
 args = parser.parse_args()
 root = args.output_dir
+# Seleciona a execução no banco em modo somente leitura, usando a mais recente por padrão.
 with sqlite3.connect(f"file:{root / 'state.sqlite'}?mode=ro", uri=True) as metadata:
     run = (
         args.run_id
@@ -32,6 +33,7 @@ expected_state = "target_complete" if args.target_only else "complete"
 assert report["state"] == expected_state and not report["errors"]
 checks: collections.Counter[str] = collections.Counter()
 seen = set()
+# Confere o hash de cada resposta bruta e compara os registros com os filtros solicitados.
 for request in report["requests"]:
     path = root / request["raw_path"]
     if request["raw_path"] not in seen:
@@ -76,6 +78,7 @@ for request in report["requests"]:
             checks["target_purchase_id_filter_mismatch"] += str(
                 row.get("idCompra")
             ) != str(params["codigo"])
+# Valida a contagem de linhas pelo metadado dos arquivos Parquet.
 for resource, count in report["counts"].items():
     assert pq.ParquetFile(dest / f"{resource}.parquet").metadata.num_rows == count, (
         resource
@@ -93,6 +96,7 @@ assert (
     == ready["target_price_observations"]
 )
 checks["parquet_row_counts_verified"] += 1
+# Confirma que as consultas terminaram e receberam o total esperado de registros.
 c = sqlite3.connect(root / "state.sqlite")
 checks["complete_queries"] = c.execute(
     "select count(*) from query_status where run_id=? and state='complete'", (run,)

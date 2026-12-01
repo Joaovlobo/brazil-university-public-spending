@@ -60,6 +60,7 @@ def equal_number(left: Any, right: Any) -> bool:
         return False
 
 
+# Confere os campos da referência contra os registros de compra e resultado disponíveis.
 def check_reference(
     reference: dict[str, Any],
     items: list[dict[str, Any]],
@@ -166,6 +167,7 @@ def check_reference(
     }
 
 
+# Acrescenta evidências oficiais às observações escolhidas no piloto.
 def enrich_pilot(
     source: Path,
     output: Path,
@@ -224,6 +226,7 @@ def enrich_pilot(
         "statistical_analysis_ready": False,
     }
     checks, errors = [], []
+    # Reaproveita respostas e falhas por recurso e identificador durante o processamento do piloto.
     responses: dict[tuple[str, str], list[dict[str, Any]]] = {}
     failures: dict[tuple[str, str], str] = {}
     try:
@@ -271,6 +274,7 @@ def enrich_pilot(
             checks.append(check)
         write_rows(dest / "price_semantics_checks.parquet", checks, CHECK_FIELDS)
         export_csv(dest / "price_semantics_checks.parquet")
+        # Registra na fila também as referências que ficaram fora do limite desta execução.
         by_id = {c["reference_observation_id"]: c for c in checks}
         tasks = [
             {

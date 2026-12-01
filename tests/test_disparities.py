@@ -11,6 +11,7 @@ from public_spending.analysis.disparities import (
 )
 
 
+# Fixa a referência do cálculo percentual e exige aritmética decimal.
 def test_percent_is_excess_not_price_ratio_and_uses_decimal():
     assert percent(Decimal("400"), Decimal("100")) == 300
     assert percent(Decimal("50"), Decimal("100")) == -50
@@ -20,6 +21,7 @@ def test_percent_is_excess_not_price_ratio_and_uses_decimal():
         percent(Decimal(100), Decimal(0))
 
 
+# Verifica a composição da amostra externa antes do cálculo das medidas de preço.
 def test_external_mean_median_and_sample_do_not_mix_years_or_hospitals():
     t = canonical()
     a = {
@@ -54,6 +56,7 @@ def test_different_supply_sizes_and_descriptions_are_not_merged():
     )[0]
 
 
+# Usa uma unidade comum para conferir o cálculo das medianas anuais.
 def test_history_compares_annual_medians_in_a_common_supply_unit():
     old = canonical("a")
     old.update(

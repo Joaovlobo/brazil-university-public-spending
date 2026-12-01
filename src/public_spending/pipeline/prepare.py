@@ -16,6 +16,7 @@ from public_spending.config import Config
 from public_spending.storage import now
 
 
+# Lê as linhas do Parquet em lotes para processar as tabelas sem carregá-las de uma vez.
 def records(path: Path) -> Iterator[dict[str, Any]]:
     if path.exists():
         for batch in pq.ParquetFile(path).iter_batches(batch_size=1000):
@@ -27,6 +28,7 @@ def university_name(name: str | None) -> bool:
     return bool(name and re.search(r"\bUNIVERSIDADE\b|\bUNIVERS\.", name.upper()))
 
 
+# Deriva as observações de preço e cataloga as referências para a etapa de análise.
 def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
     effective = quality.get("effective_config", {})
     config = replace(
@@ -56,6 +58,7 @@ def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
     foreign_currency = 0
     reference_identity_mismatches = 0
     result_identity_mismatches = 0
+    # Identifica referências do próprio item e conta candidatos externos por CATMAT e ano.
     for ref in records(directory / "references.parquet"):
         if ref["item_id"] in material_items and ref["uasg"] == config.uasg:
             target_item = material_items[ref["item_id"]]
@@ -115,9 +118,11 @@ def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
             == 1
             and not json.loads(r["original_fields"]).get("dataCancelamentoPncp")
         ]
+        # Prioriza homologações ativas. Só usa a pesquisa de preços se o item estiver sem resultados.
         sources: list[dict[str, Any] | None] = list(
             active_awards or ([] if awards else refs)
         ) or [None]
+        # Mesmo sem uma fonte de preço, o item entra na tabela para compor a cobertura.
         has_price = False
         for outcome in sources:
             is_result = outcome is not None and outcome["resource"] == "results"

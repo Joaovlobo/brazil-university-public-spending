@@ -22,6 +22,7 @@ from public_spending.pipeline.transparency import collect_transparency
 from public_spending.storage import Store
 
 
+# Define os subcomandos e encaminha os argumentos para a etapa correspondente do projeto.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -98,6 +99,7 @@ def main() -> None:
         default="all",
         help="Coletar todas as fontes ou somente compras/itens/resultados UFC",
     )
+    # Valida as restrições comuns antes de encaminhar ao subcomando.
     args = parser.parse_args()
     if args.offline and args.command not in {
         "portal",
@@ -164,6 +166,7 @@ def main() -> None:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # Carrega os parâmetros do ambiente para os comandos que precisam da configuração da coleta.
     config = Config.from_env()
     if args.command == "enrich-legacy":
         if (
@@ -272,6 +275,7 @@ def main() -> None:
             raise SystemExit(1) from None
     else:
         run_id = args.run_id
+    # Processa a execução selecionada para gerar as tabelas e o relatório.
     report = normalize(config, run_id)
     prepare(config, report)
     print(json.dumps(report, indent=2, ensure_ascii=False))

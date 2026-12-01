@@ -159,6 +159,7 @@ def percentile(values: list[Decimal], fraction: Decimal) -> Decimal:
         )
 
 
+# Indexa a classificação do CATMAT para consulta durante a preparação das observações.
 def catalog_index(directory: Path) -> dict[str, dict[str, Any]]:
     candidates: dict[str, dict[str, dict[str, set[str]]]] = defaultdict(
         lambda: defaultdict(lambda: defaultdict(set))
@@ -182,6 +183,7 @@ def catalog_index(directory: Path) -> dict[str, dict[str, Any]]:
     return result
 
 
+# Acrescenta os campos da classificação de materiais à observação.
 def enrich_catalog(
     row: dict[str, Any], catalog: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -196,6 +198,7 @@ def enrich_catalog(
     return row
 
 
+# Prepara a observação analítica com a unidade, o preço e os identificadores de origem.
 def observation_record(row, role, start, end, uasg, orgao):
     normalized = unit(row)
     factor = normalized["factor"]
@@ -259,6 +262,7 @@ def observation_record(row, role, start, end, uasg, orgao):
     return record
 
 
+# Reúne as observações e calcula os resumos dos grupos para a análise.
 def build_mart(directory, dest, target_rows, start, end, uasg, orgao):
     # Full-universe output streams references; only eligible group members are retained.
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)

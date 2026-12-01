@@ -24,6 +24,7 @@ from public_spending.storage import now
 LIMIT = 128 * 1024**2
 
 
+# Percorre o conteúdo compactado com limites para localizar os PDFs internos.
 def zip_pdfs(
     archive: zipfile.ZipFile,
     depth: int = 0,
@@ -71,6 +72,7 @@ def zip_pdfs(
     return pdfs
 
 
+# Extrai texto por página para manter a localização de cada trecho no documento.
 def pdf_text(job: tuple[str, str]) -> dict:
     source, destination = map(Path, job)
     result = {"pdf_path": str(source), "pdf_sha256": digest(source)}
@@ -101,6 +103,7 @@ def pdf_text(job: tuple[str, str]) -> dict:
     return result
 
 
+# Identifica os PDFs disponíveis em cada tipo de arquivo coletado.
 def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]]]:
     with path.open("rb") as stream:
         header = stream.read(16)
@@ -172,6 +175,7 @@ def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]
     return details, entries
 
 
+# Confere os anexos de entrada e registra os resultados da extração no manifesto.
 def extract(
     packet: Path, output: Path, plan: Path, archive_tool: Path | None = None
 ) -> dict:
@@ -200,6 +204,7 @@ def extract(
     docs = [d for d in inventory if d["sha256"] in wanted]
     if wanted != {d["sha256"] for d in docs}:
         raise ValueError("Documento fora do pacote")
+    # Confere se o anexo pertence à contratação de algum dos lados do par declarado no plano.
     for request in requested:
         controls = {d["pncp_control"] for d in docs if d["sha256"] == request["sha256"]}
         for pair_id in request["pair_ids"]:
@@ -226,6 +231,7 @@ def extract(
     if archive_tool:
         archive_tool = archive_tool.resolve()
         inputs[str(archive_tool)] = digest(archive_tool)
+    # Extrai cada PDF uma vez por hash e mantém no índice os vínculos com seus anexos.
     index, jobs, cache = [], {}, {}
     for doc in docs:
         path = Path(doc["path"])
@@ -255,6 +261,7 @@ def extract(
                 }
         index.append({**doc, **cache[doc["sha256"]]})
     results = [pdf_text(job) for job in jobs.values()]
+    # Indexa o texto por documento e página para localizar a evidência na revisão.
     db = sqlite3.connect(dest / "search.sqlite")
     db.execute(
         "CREATE VIRTUAL TABLE pages USING fts5(pdf_sha256 UNINDEXED, page UNINDEXED, text)"

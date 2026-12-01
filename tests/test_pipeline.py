@@ -42,6 +42,7 @@ def test_windows_cover_leap_year():
             ).days == 1
 
 
+# Exercita a retomada com o cache existente e a atualização explícita da resposta.
 def test_checkpoint_resume_and_refresh(tmp_path):
     config = Config(output=tmp_path, rate=1e12, retries=0)
     calls = []
@@ -174,6 +175,7 @@ def test_no_credentials_in_config_repr():
     assert "secret-value" not in repr(Config(transparency_key="secret-value"))
 
 
+# Percorre o fluxo de coleta de uma amostra e confere o vínculo com o PNCP.
 def test_sample_orchestration_preserves_pncp_link(tmp_path, monkeypatch):
     from public_spending.pipeline import collect as pipeline
     from public_spending.pipeline.normalize import normalize
@@ -227,6 +229,7 @@ def test_sample_orchestration_preserves_pncp_link(tmp_path, monkeypatch):
     assert report["financial"]["state"] == "not_collected"
 
 
+# Simula uma falha para conferir o estado e o conteúdo do relatório correspondente.
 def test_failure_generates_report_without_financial_claim(tmp_path, monkeypatch):
     from public_spending.pipeline import collect as pipeline
     from public_spending.pipeline.normalize import normalize
