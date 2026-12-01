@@ -2,6 +2,19 @@
 
 (() => {
   const $ = id => document.getElementById(id);
+  const theme = $("theme-select");
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = () => {
+    const root = document.documentElement;
+    root.dataset.theme = theme.value === "system" ? (systemTheme.matches ? "dark" : "light") : theme.value;
+  };
+  theme.value = document.documentElement.dataset.themeChoice || "system";
+  systemTheme.addEventListener("change", applyTheme);
+  theme.addEventListener("change", () => {
+    applyTheme();
+    try { localStorage.setItem("ufc-color-theme", theme.value); } catch {}
+  });
+  $("theme-control").hidden = false;
   if (typeof DASHBOARD_DATA === "undefined" || typeof d3 === "undefined") {
     $("loading").textContent = "Gere o painel com scripts/build_dashboard.py e abra o HTML produzido em data/dashboard.";
     return;
@@ -17,7 +30,7 @@
   const controlFields = {
     "year-filter": "year", "class-filter": "classCode", "institution-filter": "institution",
     "type-filter": "type", "coverage-filter": "coverage", "unit-filter": "unit",
-    "category-filter": "category", "state-filter": "state",
+    "category-filter": "category", "state-filter": "state", "quality-filter": "quality",
   };
   const sortOptions = {
     comparison: [["up", "Maior diferença acima"], ["absolute", "Maior diferença absoluta"], ["down", "Maior diferença abaixo"], ["sample", "Mais referências"]],
@@ -105,6 +118,7 @@
     $("type-field").hidden = coverageMode || $("type-filter").options.length < 3;
     $("unit-field").hidden = coverageMode;
     $("coverage-field").hidden = !coverageMode;
+    $("quality-field").hidden = coverageMode;
     $("strength-field").hidden = mode !== "external";
     $("external-charts").hidden = coverageMode;
     $("coverage-charts").hidden = !coverageMode;
@@ -155,6 +169,7 @@
       product: key => (productLabels.get(key) || key).slice(0, 52),
       coverage: key => m.coverageNames[key],
       triage: key => m.triageNames[key], strong: () => "3 referências / 2 universidades",
+      quality: key => key === "pending" ? "Em revisão" : "Com mediana",
     };
     for (const [key, read] of Object.entries(chips)) {
       if (!filters[key]) continue;
@@ -167,7 +182,7 @@
         delete filters[key];
         if (key === "year") delete filters.period;
         refresh();
-        (list.querySelector("button") || $("reset-filters")).focus({ preventScroll: true });
+        (list.querySelector("button") || $("search-filter")).focus();
       });
       list.append(button);
     }
@@ -196,7 +211,7 @@
     refresh();
     if (fromChart) {
       const button = $("active-filters").querySelector("[data-filter='" + entries[0][0] + "']");
-      (button || $("search-filter")).focus({ preventScroll: true });
+      (button || $("search-filter")).focus();
     }
   }
 
@@ -211,14 +226,14 @@
       ];
     } else if (mode === "history") {
       values = [
-        ["Pares de anos na seleção", rows.length],
+        ["Pares de anos com mediana", rows.length],
         ["Mediana posterior maior", rows.filter(r => r.delta > 0).length],
         ["Mediana posterior menor", rows.filter(r => r.delta < 0).length],
         ["Mediana das variações", m.pct(d3.median(rows, r => r.delta))],
       ];
     } else {
       values = [
-        ["Comparações na seleção", rows.length],
+        ["Comparações com mediana", rows.length],
         ["Acima da mediana externa", rows.filter(r => r.delta > 0).length],
         ["Mais que o dobro da referência", rows.filter(r => r.delta > 100).length],
         ["Com ≥3 referências e ≥2 universidades", rows.filter(m.sampleLarge).length],
@@ -237,6 +252,7 @@
       charts.triageDonut("triage-chart", rows, apply);
       return;
     }
+    rows = rows.filter(row => row.delta != null);
     const history = mode === "history";
     charts.classBars("class-chart", rows, apply);
     charts.timeline("time-chart", rows, history, apply, years);
@@ -253,6 +269,7 @@
   function mapSummary({ entries, unlocated }) {
     const summary = $("map-summary");
     const legend = el("div", null, "legend");
+    legend.setAttribute("role", "group");
     legend.setAttribute("aria-label", "Comparações por estado");
     legend.append(...charts.mapLegend.map(([color, label]) => {
       const swatch = el("i");
@@ -266,17 +283,30 @@
     summary.replaceChildren(el("h3", title), legend);
     if (entries.length) {
       const list = el("ol");
-      for (const entry of entries.slice(0, 6)) {
-        const item = el("li"), button = el("button", null, "state-button");
-        button.type = "button";
-        button.dataset.uf = entry.uf;
-        button.append(el("span", stateLabel(entry.uf)), el("strong", m.number(entry.comparisons)));
-        button.title = m.number(entry.references) + " referências distintas · " + m.number(entry.universities) + " universidades";
-        button.addEventListener("click", () => apply({ state: entry.uf }));
-        item.append(button);
-        list.append(item);
+      const addStates = (list, entries) => {
+        for (const entry of entries) {
+          const item = el("li"), button = el("button", null, "state-button");
+          button.type = "button";
+          button.dataset.uf = entry.uf;
+          button.append(el("span", stateLabel(entry.uf)), el("strong", m.number(entry.comparisons)));
+          button.setAttribute("aria-label", stateLabel(entry.uf) + " · " + m.number(entry.comparisons) + " comparações · " +
+            m.number(entry.references) + " referências distintas · " + m.number(entry.universities) + " universidades");
+          button.addEventListener("click", () => apply({ state: entry.uf }));
+          item.append(button);
+          list.append(item);
+        }
+      };
+      addStates(list, entries.slice(0, 6));
+      summary.append(list);
+      if (entries.length > 6) {
+        const details = el("details");
+        const rest = el("ol");
+        rest.start = 7;
+        addStates(rest, entries.slice(6));
+        details.append(el("summary", "Ver mais " + m.number(entries.length - 6) + " UFs"), rest);
+        summary.append(details);
       }
-      summary.append(list, el("p", m.number(entries.length) + " UFs com referências na seleção. Uma comparação pode aparecer em mais de uma UF."));
+      summary.append(el("p", m.number(entries.length) + " UFs com referências na seleção. Uma comparação pode aparecer em mais de uma UF."));
     }
     if (unlocated) summary.append(el("p", m.number(unlocated) + " vínculos sem UF confirmada."));
     if (data.metadata.targetUF) summary.append(el("p", "O contorno destaca a UF da UFC (" +
@@ -312,6 +342,7 @@
 
   function displayCell(col, row) {
     const value = col.read(row);
+    if (col.key === "delta" && row.qualityReasons) return "Em revisão";
     if (col.key === "delta") return m.pct(value);
     if (["price", "baseline", "total"].includes(col.key)) return m.money(value);
     if (col.key === "quantity") return m.number(value);
@@ -347,6 +378,8 @@
             row.catalog ? "Código de catálogo " + row.catalog : "Item " + row.item));
           const classCode = materialClass(row);
           if (classCode && classCode !== "—") td.append(el("small", m.categoryName(m.categoryCode(classCode))));
+          if (modelType() === "comparison" && row.unit) td.append(el("small", "Preços por " + row.unit.toLocaleLowerCase("pt-BR")));
+          if (row.excludedMembers?.length && !row.qualityReasons) td.append(el("small", "Amostra revisada"));
         } else {
           td.textContent = displayCell(col, row);
           if (col.key === "delta") td.className = "delta-" + m.sign(row.delta);
@@ -361,7 +394,7 @@
       row.append(cell);
       body.append(row);
     }
-    $("page-label").textContent = renderedRows.length ? (page + 1) + " / " + (maxPage + 1) : "0 / 0";
+    $("page-label").textContent = renderedRows.length ? "Página " + (page + 1) + " de " + (maxPage + 1) : "Sem páginas";
     $("previous-page").disabled = page === 0;
     $("next-page").disabled = page >= maxPage;
     $("download").disabled = !renderedRows.length;
@@ -373,14 +406,31 @@
     $("chart-note").textContent = mode === "coverage" ?
       "Selecione um segmento para atualizar a cobertura, a triagem e a tabela." : mode === "history" ?
       "Selecione uma classe, um ano, um ponto ou uma célula para filtrar as visões." : (state().institution || state().state) ?
-      "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. A mediana de cada comparação mantém todas as suas referências originais." :
+      "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão." :
       "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
     const rows = m.filter(sourceRows(), state());
-    metrics(rows);
+    const available = mode === "coverage" ? rows : rows.filter(row => row.delta != null);
+    const pending = rows.length - available.length;
+    const reviewNote = $("price-review-note");
+    reviewNote.hidden = !pending;
+    reviewNote.textContent = pending ? m.number(pending) +
+      (pending === 1 ? " comparação em revisão. Consulte a tabela para ver a evidência." :
+        " comparações em revisão. Consulte a tabela para ver as evidências.") : "";
+    if (pending && state().quality !== "pending") {
+      const show = el("button", "Ver em revisão", "secondary-button");
+      show.type = "button";
+      show.addEventListener("click", () => {
+        apply({ quality: "pending" }, false);
+        $("registros").focus();
+      });
+      reviewNote.append(" ", show);
+    }
+    metrics(available);
     draw(rows);
     const allowed = new Set(rows.map(row => row.id));
     const tableRows = modelType() === "triage" ? triageRows.filter(row => allowed.has(coverageId(row))) : rows;
-    renderedRows = [...tableRows].sort((a, b) => sorting[sort](a, b) || a.id.localeCompare(b.id));
+    renderedRows = [...tableRows].sort((a, b) => Number(Boolean(a.qualityReasons)) - Number(Boolean(b.qualityReasons)) ||
+      sorting[sort](a, b) || a.id.localeCompare(b.id));
     renderTable();
   }
 
@@ -422,6 +472,20 @@
       parent.append(el("dt", label), el("dd", value));
     };
     if (kind === "comparison") {
+      if (row.qualityReasons) {
+        const reasons = {
+          documented_target_unit: "A unidade do preço da UFC precisa de confirmação documental.",
+          missing_comparable_sample: "Faltam registros comparáveis para calcular a mediana.",
+          price_scale_review: "Os valores na mesma unidade diferem em pelo menos " + data.metadata.priceScaleReviewLimit + " vezes.",
+        };
+        add("Situação", "Em revisão");
+        add("Motivos", row.qualityReasons.map(reason => reasons[reason]).join(" "));
+      }
+      if (row.excludedMembers?.length) add("Registros retirados do cálculo", m.number(row.excludedMembers.length));
+      if (row.unitReview) {
+        add("Conflito na unidade do preço", row.unitReview.note);
+        auditLink(body, row.unitReview.source, "Abrir documento da revisão");
+      }
       add(history ? "Mediana posterior" : "Preço da UFC", m.money(row.price));
       add(history ? "Mediana anterior" : "Mediana externa", m.money(row.baseline));
       if (!history) add("Média externa", m.money(row.mean));
@@ -433,6 +497,9 @@
       if (row.unitChanged) add("Unidade no histórico", "A unidade de fornecimento variou entre os períodos. Consulte as observações de cada ano.");
       add("ID da comparação", row.id);
       add("Observação UFC", row.observation);
+      if (row.originalComparison) {
+        add("Mediana calculada antes da revisão", m.money(Number(row.originalComparison.baselineExact)) + " / " + row.unit);
+      }
     } else {
       add("Preço unitário", m.money(row.price));
       add("Valor total", m.money(row.total));
@@ -502,11 +569,18 @@
 
   function renderMembers(body, row, history) {
     body.append(el("h3", history ? "Observações dos dois períodos" : "Referências da comparação"));
-    for (const ref of row.members) {
+    for (const ref of [...row.members, ...(row.excludedMembers || [])]) {
       const item = el("details");
       const name = history ? (ref.periodRole === "older" ? row.olderYear : row.year) :
         data.institutions[ref.institution] + (ref.uf ? " · " + ref.uf : "");
-      item.append(el("summary", name + " · " + m.money(ref.price) + (ref.unit ? " / " + ref.unit : "")));
+      item.append(el("summary", name + " · " + m.money(ref.price) + (ref.unit ? " / " + ref.unit : "") +
+        (ref.unitReview ? " · Fora do cálculo" : "")));
+      if (ref.unitReview) {
+        item.append(el("p", ref.unitReview.note));
+        auditLink(item, ref.unitReview.source, "Abrir documento da revisão");
+      } else if (ref.unit !== row.unit && ref.convertedPrice != null) {
+        item.append(el("p", "Equivalente na unidade da comparação: " + m.money(ref.convertedPrice) + " / " + row.unit));
+      }
       item.append(el("p", "Compra " + ref.purchase + " · item " + ref.item + " · quantidade " + m.number(ref.quantity)));
       if (ref.date) item.append(el("p", "Data do preço: " + formatDate(ref.date)));
       if (ref.publicationDate) item.append(el("p", "Data de publicação: " + formatDate(ref.publicationDate)));
@@ -538,6 +612,9 @@
       ["newerCount", "Registros posteriores"]] : modelType() === "triage" ?
       [["contract", "Contrato"], ["member", "CSV no ZIP"], ["line", "Linha"], ["flags", "Alertas"]] :
       [["reasons", "Motivos de exclusão"]];
+    if (modelType() === "comparison") {
+      more.push(["qualityReasons", "Motivos de revisão da comparação"]);
+    }
     const columns = tableColumns().map(col =>
       ["price", "baseline", "delta", "total", "quantity"].includes(col.key) ?
         { ...col, read: row => row[col.key + "Exact"] ? { exact: row[col.key + "Exact"] } : row[col.key] } : col);
@@ -583,14 +660,19 @@
     refresh();
   });
   $("sort-filter").addEventListener("change", event => { sort = event.target.value; refresh(); });
-  $("previous-page").addEventListener("click", () => { page--; renderTable(); });
-  $("next-page").addEventListener("click", () => { page++; renderTable(); });
+  for (const [id, step] of [["previous-page", -1], ["next-page", 1]]) {
+    $(id).addEventListener("click", event => {
+      page += step;
+      renderTable();
+      if (event.currentTarget.disabled) $("table-body").querySelector("button")?.focus();
+    });
+  }
   $("download").addEventListener("click", download);
   $("detail-dialog").addEventListener("close", () => {
     if (lastDialogFocus?.isConnected) lastDialogFocus.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") $("tooltip").hidden = true;
+    if (event.key === "Escape") charts.hideTooltip();
   });
   const snapshotLabels = {
     consolidated: "Consolidação", disparities: "Disparidades", triage: "Triagem",
@@ -612,7 +694,16 @@
   let resizeTimer;
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => draw(m.filter(sourceRows(), state())), 120);
+    resizeTimer = window.setTimeout(() => {
+      const focused = document.activeElement;
+      const plot = focused.closest(".plot");
+      const label = focused.getAttribute("aria-label");
+      draw(m.filter(sourceRows(), state()));
+      if (plot && label && !focused.isConnected) {
+        const marks = [...plot.querySelectorAll(".mark")];
+        (marks.find(mark => mark.getAttribute("aria-label") === label) || marks[0])?.focus({ preventScroll: true });
+      }
+    }, 120);
   });
   $("loading").hidden = true;
   $("dashboard").hidden = false;

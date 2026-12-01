@@ -136,6 +136,7 @@ const DashboardModel = (catalog => {
     year: "Ano", classCode: "Classe", institution: "Referência", type: "Tipo de preço", unit: "Unidade",
     category: "Categoria", state: "Estado da referência",
     period: "Mês", product: "Produto", coverage: "Cobertura", triage: "Triagem", strong: "Amostra",
+    quality: "Revisão de preços",
   };
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
@@ -154,6 +155,7 @@ const DashboardModel = (catalog => {
       (!filters.product || row.product === filters.product) &&
       (!filters.coverage || row.coverage === filters.coverage) &&
       (!filters.triage || row.triage === filters.triage) &&
+      (!filters.quality || (filters.quality === "pending") === (row.delta == null)) &&
       (!filters.strong || sampleLarge(row)) &&
       (!query || searchText(row).includes(query)));
   }

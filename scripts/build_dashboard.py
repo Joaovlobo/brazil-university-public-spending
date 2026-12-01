@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 import build_period_increment
 import pyarrow.parquet as pq
 
-from public_spending.analysis import rules, unit_labels, units
+from public_spending.analysis import price_review, rules, unit_labels, units
 from public_spending.analysis.consolidation import verify_consolidation
 from public_spending.analysis.snapshots import verified_artifact
 from public_spending.analysis.tables import digest, identifier
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "dashboard"
 CATALOG = SOURCE / "assets" / "catmat-classes.json"
 BRAZIL = SOURCE / "assets" / "brasil-ufs.geojson"
+PRICE_UNIT_REVIEWS = SOURCE / "assets" / "price-unit-reviews.json"
 STATES = {
     "11": ("RO", "Rondônia"),
     "12": ("AC", "Acre"),
@@ -119,7 +120,7 @@ def add_public_lookup(payload: dict, purchase_tables: list[Path]) -> None:
             ref
             for key in ("external", "history")
             for row in payload[key]
-            for ref in row["members"]
+            for ref in row["members"] + row.get("excludedMembers", [])
         ),
     ]
     controls: dict[str, set[str]] = defaultdict(set)
@@ -258,7 +259,7 @@ def product(row: dict, supply_unit: str | None) -> str:
 
 def price_analysis(
     disparities: Path, source: Path, increment: Path | None
-) -> tuple[list[dict], list[dict], dict]:
+) -> tuple[list[dict], list[dict], dict, dict]:
     analysis = increment or disparities
     targets = {r["observation_id"]: r for r in parquet(analysis, "target_observations")}
     membership = defaultdict(list)
@@ -399,7 +400,7 @@ def price_analysis(
                 "members": member_details,
             }
         )
-    return external, historical, names
+    return external, historical, names, {**targets, **refs}
 
 
 def coverage_row(row: dict, source: Path, included: bool, triage_item: dict) -> dict:
@@ -601,7 +602,9 @@ def build(
         start, end = increment_summary["period"]
         snapshots["increment"] = increment.name
 
-    external, historical, institutions = price_analysis(disparities, source, increment)
+    external, historical, institutions, observations = price_analysis(
+        disparities, source, increment
+    )
     coverage, evidence = coverage_data(consolidated, triage, source, increment)
     ready_count = sum(r["status"] == "triage_ready" for r in evidence)
     if ready_count != sum(triage_counts["ranked_evidence_by_price_type"].values()):
@@ -654,13 +657,18 @@ def build(
         )
     if any(expected[key] != count for key, count in reported_comparisons.items()):
         raise ValueError("Indicadores de disparidades divergentes do manifesto")
+    unit_reviews = json.loads(PRICE_UNIT_REVIEWS.read_text())
+    price_review.review_comparisons(external, historical, observations, unit_reviews)
+    priced_comparisons = [r for r in external if r["delta"] is not None]
     location_counts = {
-        "states": len({uf for row in external for uf in row["states"]}),
+        "states": len({uf for row in priced_comparisons for uf in row["states"]}),
         "linked": sum(
-            ref["uf"] is not None for row in external for ref in row["members"]
+            ref["uf"] is not None
+            for row in priced_comparisons
+            for ref in row["members"]
         ),
         "unlinked": sum(
-            ref["uf"] is None for row in external for ref in row["members"]
+            ref["uf"] is None for row in priced_comparisons for ref in row["members"]
         ),
     }
     units_registry = parquet(processed, "uasg")
@@ -683,6 +691,7 @@ def build(
             "targetUF": target_uf,
             "referenceLocations": location_counts,
             "portalState": triage_meta["portal_state"],
+            "priceScaleReviewLimit": price_review.SCALE_LIMIT,
         },
         "external": external,
         "history": historical,
@@ -692,6 +701,7 @@ def build(
         "coverage": coverage,
         "evidence": evidence,
     }
+    payload["metadata"]["priceReview"] = price_review.review_counts(payload)
     add_public_lookup(payload, purchase_tables)
     data = json.dumps(
         payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False
@@ -730,6 +740,7 @@ def build(
         "built_at": datetime.now(UTC).isoformat(),
         "snapshots": snapshots,
         "counts": counts,
+        "price_review": payload["metadata"]["priceReview"],
         "inputs_sha256": {
             str(p): digest(p)
             for p in (
@@ -738,6 +749,7 @@ def build(
                 triage / "triage_manifest.json",
                 Path(__file__),
                 Path(unit_labels.__file__),
+                Path(price_review.__file__),
                 Path(units.__file__),
                 Path(rules.__file__),
                 Path(build_period_increment.__file__),
@@ -747,6 +759,7 @@ def build(
                 license_path,
                 CATALOG,
                 BRAZIL,
+                PRICE_UNIT_REVIEWS,
                 *sources,
                 *([increment_manifest_path] if increment_manifest_path else []),
             )
@@ -759,7 +772,11 @@ def build(
     (output / "dashboard_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     )
-    return {"directory": str(output), **counts}
+    return {
+        "directory": str(output),
+        **counts,
+        "price_review": manifest["price_review"],
+    }
 
 
 def verify_dashboard(output: Path) -> dict:
@@ -776,18 +793,19 @@ def verify_dashboard(output: Path) -> dict:
     actual["triage"] = sum(
         row["status"] == "triage_ready" for row in payload["evidence"]
     )
-    actual["reference_states"] = len(
-        {uf for row in payload["external"] for uf in row["states"]}
-    )
+    usable = [r for r in payload["external"] if r["delta"] is not None]
+    actual["reference_states"] = len({uf for row in usable for uf in row["states"]})
     actual["references_without_state"] = sum(
-        ref["uf"] is None for row in payload["external"] for ref in row["members"]
+        ref["uf"] is None for row in usable for ref in row["members"]
     )
+    review = price_review.review_counts(payload)
     if (
         actual != manifest["counts"]
         or payload["metadata"]["snapshots"] != manifest["snapshots"]
+        or ("price_review" in manifest and manifest["price_review"] != review)
     ):
         raise ValueError("Contagem ou identidade do painel divergente")
-    return {"status": "verified", **actual}
+    return {"status": "verified", **actual, "price_review": review}
 
 
 def main() -> None:

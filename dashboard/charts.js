@@ -2,13 +2,19 @@
 
 const DashboardCharts = (() => {
   const m = DashboardModel;
-  const seriesColor = "#236773", connectionColor = "#81aab0", below = "#13766f", above = "#ab4231";
-  const coverageColors = ["#236773", "#8a6417", "#6b6b79"];
-  const triageColors = ["#236773", "#8a6417", "#6b6b79"];
+  const seriesColor = "var(--data)", connectionColor = "var(--data-connection)";
   const mapLegend = [
-    ["#e9e5df", "Sem referência"], ["#d1e5e4", "1–9"],
-    ["#a1cccc", "10–49"], ["#5ea4aa", "50–99"], ["#205e69", "100 ou mais"],
+    ["var(--map-0)", "Sem referência"], ["var(--map-1)", "1–9"],
+    ["var(--map-2)", "10–49"], ["var(--map-3)", "50–99"], ["var(--map-4)", "100 ou mais"],
   ];
+  const tip = document.getElementById("tooltip");
+  let tipTimer;
+  const hideTooltip = () => {
+    clearTimeout(tipTimer);
+    tip.hidden = true;
+  };
+  tip.addEventListener("pointerenter", () => clearTimeout(tipTimer));
+  tip.addEventListener("pointerleave", hideTooltip);
   const orientedMaps = new WeakMap();
   const label = (value, max = 32) => value.length > max ? value.slice(0, max - 1) + "…" : value;
   const view = id => d3.select("#" + id);
@@ -24,37 +30,73 @@ const DashboardCharts = (() => {
     const width = Math.max(minWidth, plot.node().clientWidth);
     const svg = plot.append("svg")
       .attr("viewBox", [0, 0, width, height]).attr("height", height)
-      .attr("aria-label", title);
+      .attr("role", "group").attr("aria-label", title).attr("aria-describedby", "chart-keyboard");
     return { svg, width, height };
   }
 
-  function marks(selection, tooltip, select, focusable = () => 0) {
-    const tip = document.getElementById("tooltip");
+  function marks(selection, tooltip, select) {
+    const nodes = selection.nodes();
+    let tabStop = nodes[0];
     const reveal = (text, x, y) => {
+      clearTimeout(tipTimer);
       tip.textContent = text;
       tip.hidden = false;
-      const left = Math.max(5, Math.min(x + 13, innerWidth - tip.offsetWidth - 8));
-      const top = Math.max(5, Math.min(y + 11, innerHeight - tip.offsetHeight - 8));
+      const left = Math.max(5, Math.min(x + 4, innerWidth - tip.offsetWidth - 8));
+      const top = Math.max(5, y + 5 + tip.offsetHeight < innerHeight ? y + 5 : y - tip.offsetHeight - 5);
       tip.style.left = left + "px";
       tip.style.top = top + "px";
     };
-    const hide = () => { tip.hidden = true; };
     return selection.classed("mark", true).attr("role", "button")
-      .attr("tabindex", focusable).attr("aria-label", tooltip)
-      .on("pointermove", (event, row) => reveal(tooltip(row), event.clientX, event.clientY))
-      .on("pointerleave blur", hide)
-      .on("focus", function (_, row) {
-        const { left, top, width } = this.getBoundingClientRect();
-        reveal(tooltip(row), left + width / 2, top);
+      .attr("tabindex", (_, i) => i === 0 ? 0 : -1).attr("aria-label", tooltip)
+      .on("pointerenter", (event, row) => {
+        if (event.pointerType !== "touch") reveal(tooltip(row), event.clientX, event.clientY);
       })
-      .on("click", (event, row) => { event.stopPropagation(); hide(); select(row); })
-      .on("keydown", (event, row) => {
+      .on("pointerleave", () => {
+        clearTimeout(tipTimer);
+        tipTimer = setTimeout(hideTooltip, 250);
+      })
+      .on("blur", hideTooltip)
+      .on("focus", function (_, row) {
+        if (tabStop !== this) {
+          tabStop.setAttribute("tabindex", "-1");
+          this.setAttribute("tabindex", "0");
+          tabStop = this;
+        }
+        if (this.matches(":focus-visible")) {
+          const { left, top, width } = this.getBoundingClientRect();
+          reveal(tooltip(row), left + width / 2, top);
+        }
+      })
+      .on("click", (event, row) => { event.stopPropagation(); hideTooltip(); select(row); })
+      .on("keydown", function (event, row) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          hide();
+          hideTooltip();
           select(row);
+          return;
         }
+        const steps = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1, PageUp: -10, PageDown: 10 };
+        const index = nodes.indexOf(this);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? nodes.length - 1 : index + steps[event.key];
+        if (!Number.isFinite(next)) return;
+        event.preventDefault();
+        nodes[Math.max(0, Math.min(next, nodes.length - 1))].focus();
       });
+  }
+
+  function categoricalFills(svg, id) {
+    const defs = svg.append("defs");
+    const pattern = (name, base) => {
+      const tile = defs.append("pattern").attr("id", id + "-" + name)
+        .attr("patternUnits", "userSpaceOnUse").attr("width", 6).attr("height", 6);
+      tile.append("rect").attr("width", 6).attr("height", 6).attr("fill", base);
+      return tile;
+    };
+    pattern("stripes", "var(--excluded)").append("path").attr("d", "M-1,5L5,-1M1,7L7,1")
+      .attr("stroke", "var(--pattern)").attr("stroke-width", 1);
+    pattern("dots", "var(--zero)").append("circle").attr("cx", 3).attr("cy", 3).attr("r", 1.25)
+      .attr("fill", "var(--pattern)");
+    return [seriesColor, "url(#" + id + "-stripes)", "url(#" + id + "-dots)"];
   }
 
   function axis(svg, transform, drawing, css = "axis") {
@@ -84,7 +126,7 @@ const DashboardCharts = (() => {
     series.append("rect").attr("class", "hit").attr("x", left)
       .attr("y", ([code]) => y(code)).attr("height", y.bandwidth()).attr("rx", 4)
       .attr("width", ([, count]) => Math.max(x(count) - left, 1)).attr("fill", seriesColor);
-    series.append("text").attr("class", "mark-text").attr("fill", "#352c29")
+    series.append("text").attr("class", "mark-text").attr("fill", "var(--ink)")
       .attr("x", ([, count]) => x(count) + 4).attr("y", ([code]) => y(code) + y.bandwidth() / 2)
       .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
   }
@@ -109,7 +151,7 @@ const DashboardCharts = (() => {
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).ticks(4).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
     svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#91837e").attr("stroke-dasharray", "4 4");
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--outline)").attr("stroke-dasharray", "4 4");
     axis(svg, "translate(" + margin.left + ",0)", d3.axisLeft(y).ticks(4).tickFormat(d => m.compact.format(d) + "%"));
     axis(svg, "translate(0," + (height - margin.bottom) + ")",
       d3.axisBottom(x).tickValues(ticks).tickFormat(p => history ? p : (
@@ -121,7 +163,7 @@ const DashboardCharts = (() => {
       d => d.period + "\nMediana: " + m.pct(d.value) + " · " + m.number(d.count) + " comparações",
       d => apply(history ? { year: d.period } : { period: d.period, year: d.period.slice(0, 4) }));
     point.attr("cx", d => x(d.period)).attr("cy", d => y(d.value))
-      .attr("r", 6).attr("fill", seriesColor).attr("stroke", "#fff").attr("stroke-width", 1.5);
+      .attr("r", 6).attr("fill", seriesColor).attr("stroke", "var(--paper)").attr("stroke-width", 1.5);
   }
 
   function scatter(id, rows, history, apply) {
@@ -147,22 +189,25 @@ const DashboardCharts = (() => {
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).tickValues(yticks).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
     svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#91837e").attr("stroke-dasharray", "4 4");
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--outline)").attr("stroke-dasharray", "4 4");
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).tickValues(yticks).tickFormat(d => m.compact.format(d) + "%"));
     axis(svg, "translate(0," + (height - margin.bottom) + ")",
       d3.axisBottom(x).tickValues(xticks.length ? xticks : [xmin]).tickFormat(d => m.compact.format(d)));
     text(svg, (margin.left + width - margin.right) / 2, height - 8,
       history ? "Mediana anterior em R$ · escala log" : "Quantidade · escala log").attr("text-anchor", "middle");
-    const series = marks(svg.selectAll("circle.scatter-point").data(points).join("circle")
+    const series = marks(svg.selectAll("path.scatter-point").data(points).join("path")
       .attr("class", "scatter-point hit"),
       row => label(row.description || "Item", 88) + "\n" + m.pct(row.delta) + " · " +
         (history ? m.money(row.baseline) : m.number(row.quantity) + " " + (row.unit || "")),
-      row => apply({ product: row.product }), (_, index) => index < 24 ? 0 : -1);
-    series.attr("cx", d => x(d[basis])).attr("cy", d => y(d.delta))
-      .attr("r", points.length > 120 ? 3.9 : 5.6).attr("opacity", points.length > 120 ? .67 : .88)
-      .attr("fill", d => d.delta === 0 ? "#676d85" : d.delta > 0 ? above : below)
-      .attr("stroke", "#fff").attr("stroke-width", .75);
+      row => apply({ product: row.product }));
+    const symbol = d3.symbol().size(points.length > 120 ? 42 : 78)
+      .type(d => d.delta === 0 ? d3.symbolCircle : d3.symbolTriangle);
+    series.attr("transform", d => "translate(" + x(d[basis]) + "," + y(d.delta) + ")" +
+      (d.delta < 0 ? " rotate(180)" : ""))
+      .attr("d", symbol)
+      .attr("fill", d => d.delta === 0 ? "var(--zero)" : d.delta > 0 ? "var(--above)" : "var(--below)")
+      .attr("stroke", "var(--paper)").attr("stroke-width", .7);
   }
 
   function heatmap(id, rows, apply, years) {
@@ -180,7 +225,10 @@ const DashboardCharts = (() => {
     const left = Math.min(186, Math.round(width * .39));
     const x = d3.scaleBand().domain(visibleYears).range([left, width - 8]).padding(.06);
     const y = d3.scaleBand().domain(classes).range([26, height - 38]).padding(.09);
-    const fill = d3.scaleLinear().domain([-100, 0, 100]).range(["#a6d8cf", "#f1f4fa", "#efb2a4"]).clamp(true);
+    const fill = value => {
+      const side = value < 0 ? "--heat-low" : "--heat-high";
+      return "color-mix(in srgb, var(--heat-neutral), var(" + side + ") " + Math.min(Math.abs(value), 100) + "%)";
+    };
     for (const code of classes) {
       text(svg, left - 7, y(code) + y.bandwidth() / 2, label(m.classShort(code), left > 145 ? 22 : 15))
         .attr("text-anchor", "end").attr("dominant-baseline", "middle");
@@ -189,8 +237,8 @@ const DashboardCharts = (() => {
     const series = svg.selectAll("g.heat-cell").data(cells).join("g")
       .attr("class", "heat-cell").attr("transform", d => "translate(" + x(d.year) + "," + y(d.code) + ")");
     series.append("rect").attr("class", "hit").attr("width", x.bandwidth()).attr("height", y.bandwidth())
-      .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "#f7f8fc");
-    series.append("text").attr("class", "mark-text").attr("fill", "#352c29")
+      .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "var(--heat-empty)");
+    series.append("text").attr("class", "mark-text").attr("fill", "var(--ink)")
       .attr("x", x.bandwidth() / 2).attr("y", y.bandwidth() / 2)
       .attr("dominant-baseline", "middle").attr("text-anchor", "middle")
       .text(d => d.count ? m.pct(d.median) : "—")
@@ -248,21 +296,22 @@ const DashboardCharts = (() => {
     const regions = svg.append("g").selectAll("path").data(map.features).join("path")
       .attr("class", "map-state hit").attr("data-uf", d => d.properties.uf)
       .attr("d", path).attr("fill", d => color(states.get(d.properties.uf)?.comparisons || 0))
-      .attr("stroke", "#fff").attr("stroke-width", 1.1);
+      .attr("stroke", "var(--map-edge)").attr("stroke-width", 1.1);
     marks(regions.filter(d => states.has(d.properties.uf)), tooltip, choose);
     regions.filter(d => !states.has(d.properties.uf)).append("title")
       .text(d => name(d) + " · Sem referência na seleção");
     const home = map.features.find(feature => feature.properties.uf === target);
     if (home) svg.append("path").attr("d", path(home)).attr("fill", "none")
-      .attr("stroke", "#762037").attr("stroke-width", 2.2).attr("pointer-events", "none");
+      .attr("stroke", "var(--focus)").attr("stroke-width", 2.6).attr("stroke-dasharray", "4 2")
+      .attr("pointer-events", "none");
     // O Distrito Federal tem uma área pequena na escala nacional.
     if (states.has("DF")) {
       const district = map.features.find(feature => feature.properties.uf === "DF");
       const [x, y] = projection(district.properties.centroide);
-      marks(svg.append("circle").datum(district).attr("class", "map-district hit"),
-        tooltip, choose, () => -1).attr("cx", x).attr("cy", y).attr("r", 5)
-        .attr("fill", color(states.get("DF").comparisons)).attr("stroke", "#fff")
-        .attr("stroke-width", 1.25);
+      svg.append("circle").attr("class", "map-district").attr("aria-hidden", "true")
+        .attr("cx", x).attr("cy", y).attr("r", 5)
+        .attr("fill", color(states.get("DF").comparisons)).attr("stroke", "var(--map-edge)")
+        .attr("stroke-width", 1.25).on("click", () => { hideTooltip(); choose(district); });
     }
     for (const feature of map.features) {
       const { uf, centroide } = feature.properties;
@@ -289,7 +338,7 @@ const DashboardCharts = (() => {
       d => m.classLabel(d.classCode) + " · " + institutions[d.institution] + "\n" + m.number(d.count) + " comparações",
       d => apply({ classCode: d.classCode, institution: d.institution }));
     edge.append("path").attr("class", "hit").attr("d", line).attr("fill", "none")
-      .attr("stroke", connectionColor).attr("stroke-opacity", .7).attr("stroke-width", d => scale(d.count));
+      .attr("stroke", connectionColor).attr("stroke-width", d => scale(d.count));
     edge.append("path").attr("class", "link-hit").attr("d", line);
     text(svg, start - 12, 18, "Classes").attr("text-anchor", "end").attr("font-weight", 700);
     text(svg, end + 12, 18, "Universidades").attr("font-weight", 700);
@@ -315,6 +364,7 @@ const DashboardCharts = (() => {
       year, ...Object.fromEntries(keys.map(key => [key, group.get(key) || 0])),
     }));
     const { svg, width, height } = frame(id, 243, "Barras empilhadas de cobertura por ano");
+    const fills = categoricalFills(svg, id);
     const left = width > 420 ? 92 : 73, right = 12, bottom = 49;
     const x = d3.scaleLinear().domain([0, d3.max(counts, d => d3.sum(keys, key => d[key]))])
       .nice().range([left, width - right]);
@@ -324,7 +374,7 @@ const DashboardCharts = (() => {
       .attr("text-anchor", "end").attr("dominant-baseline", "middle"));
     const pile = d3.stack().keys(keys)(counts);
     const segments = pile.flatMap((part, i) => part.filter(d => d[1] > d[0])
-      .map(d => ({ start: d[0], end: d[1], year: d.data.year, key: part.key, color: coverageColors[i] })));
+      .map(d => ({ start: d[0], end: d[1], year: d.data.year, key: part.key, color: fills[i] })));
     marks(svg.selectAll("rect.coverage-mark").data(segments).join("rect").attr("class", "coverage-mark hit"),
       d => m.labelForYear(d.year) + " · " + m.coverageNames[d.key] + "\n" + m.number(d.end - d.start) + " observações",
       d => apply({ year: d.year, coverage: d.key }))
@@ -339,10 +389,11 @@ const DashboardCharts = (() => {
     const keys = Object.keys(m.triageNames);
     const data = d3.rollup(missing, group => group.length, r => r.triage);
     const { svg, width, height } = frame(id, 243, "Rosca de encaminhamento dos itens da triagem");
+    const fills = categoricalFills(svg, id);
     const radius = Math.min(width * .26, 91);
     const center = [radius + 8, height / 2];
     const wedges = d3.pie().sort(null).value(d => d.count)(keys
-      .map((key, i) => ({ key, count: data.get(key) || 0, color: triageColors[i] })).filter(d => d.count));
+      .map((key, i) => ({ key, count: data.get(key) || 0, color: fills[i] })).filter(d => d.count));
     const arc = d3.arc().innerRadius(radius * .64).outerRadius(radius).padAngle(.016);
     marks(svg.append("g").attr("transform", "translate(" + center.join(",") + ")")
       .selectAll("path").data(wedges).join("path").attr("class", "triage-mark hit"),
@@ -350,14 +401,14 @@ const DashboardCharts = (() => {
       d => apply({ triage: d.data.key }))
       .attr("d", arc).attr("fill", d => d.data.color);
     text(svg, center[0], center[1] + 6, m.number(missing.length), "mark-text")
-      .attr("text-anchor", "middle").attr("fill", "#352c29");
+      .attr("text-anchor", "middle").attr("fill", "var(--ink)");
     keys.forEach((key, i) => {
       const x = center[0] + radius + 11, y = 84 + i * 34;
       svg.append("rect").attr("x", x).attr("y", y - 11).attr("width", 11).attr("height", 11)
-        .attr("rx", 2).attr("fill", triageColors[i]);
+        .attr("rx", 2).attr("fill", fills[i]);
       text(svg, x + 16, y - 1, label(m.triageNames[key], width > 395 ? 28 : 17) + " (" + m.number(data.get(key) || 0) + ")");
     });
   }
 
-  return { classBars, coverageBars, geographicMap, heatmap, mapLegend, network, scatter, timeline, triageDonut };
+  return { classBars, coverageBars, geographicMap, heatmap, hideTooltip, mapLegend, network, scatter, timeline, triageDonut };
 })();

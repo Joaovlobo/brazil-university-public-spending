@@ -6,6 +6,8 @@ Pipeline Python e painel interativo em D3 para analisar compras da UFC de **2022
 
 Na página do arquivo HTML no GitHub, use **Download raw file** e abra o arquivo baixado no navegador. A versão inicial funciona offline e inclui gráficos coordenados, mapa de cobertura por estado, categorias por nome, unidades de fornecimento padronizadas e exportação CSV. O código da interface está em `dashboard/`. [Painel em HTML](docs/painel/index.html) · [Resultados, reprodução e verificação](docs/next_steps.md#painel-entregue-para-a-disciplina)
 
+A revisão de unidade e escala disponível na versão local retirou quatro referências com divergência documental. As 161 comparações externas e seis históricas pendentes podem ser consultadas pelo filtro **Revisão de preços**. [Diagnóstico, evidências e resultados corrigidos](documentacao/auditoria-escala-precos.md)
+
 ## Exploração e primeiras visualizações concluídas
 
 O **[relatório inicial das análises de disparidades](docs/price_disparities.md)** reúne os resultados mencionados: compara 1.064 alvos com outras universidades e 337 pares de anos da UFC, mostrando percentuais frente à média/mediana e alertas de unidade/modelo. O relatório, as evidências e as figuras são consultáveis diretamente no GitHub; os snapshots completos permanecem locais em `data/`. Rankings numéricos são exploratórios e não demonstram superfaturamento.

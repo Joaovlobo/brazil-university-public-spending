@@ -8,6 +8,7 @@ As análises usam dados da UASG 153045 da UFC e referências de outras universid
 | [Comparação semântica de itens](comparacao-semantica.md) | Quantos itens ganhariam candidatos por descrição e quais critérios permitem validar um par. |
 | [Preço por estado](precos-por-estado.md) | Em quantos produtos há compras suficientes para apresentar medianas estaduais. |
 | [Ampliação para 2022 a 2026](incremento-2022-2026.md) | Os dados coletados nos dois anos adicionais, as comparações recuperadas e os arquivos da base ampliada. |
+| [Auditoria de unidade e escala](auditoria-escala-precos.md) | Origem dos valores extremos, as quatro referências retiradas, as medianas recalculadas e a regra para novas pendências. |
 
 **Prioridade da análise.** Recuperar comparações úteis em toda a base. A cobertura por estado é uma aplicação posterior que depende do número de compras comparáveis encontrado.
 
