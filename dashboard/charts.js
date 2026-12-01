@@ -192,7 +192,14 @@ const DashboardCharts = (() => {
       .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "#f7f8fc");
     series.append("text").attr("class", "mark-text").attr("fill", "#283651")
       .attr("x", x.bandwidth() / 2).attr("y", y.bandwidth() / 2)
-      .attr("dominant-baseline", "middle").attr("text-anchor", "middle").text(d => d.count ? m.pct(d.median) : "—");
+      .attr("dominant-baseline", "middle").attr("text-anchor", "middle")
+      .text(d => d.count ? m.pct(d.median) : "—")
+      .each(function () {
+        const available = x.bandwidth() - 6;
+        if (this.getComputedTextLength() > available) {
+          d3.select(this).attr("textLength", available).attr("lengthAdjust", "spacingAndGlyphs");
+        }
+      });
     marks(series.filter(d => d.count),
       d => m.classLabel(d.code) + " · " + d.year + "\nMediana: " + m.pct(d.median) + " · " + m.number(d.count) + " comparações",
       d => apply({ classCode: d.code, year: d.year }));

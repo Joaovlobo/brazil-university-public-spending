@@ -11,127 +11,145 @@
   <a class="skip-link" href="#painel">Ir ao painel</a>
   <header class="site-header">
     <div class="shell masthead">
-      <div class="identity"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Observatório de preços</span></div>
-      <a href="#metodologia">Metodologia e fontes</a>
+      <div class="identity"><span class="brand-symbol" aria-hidden="true"></span>Observatório de preços</div>
+      <nav aria-label="Atalhos do painel">
+        <a href="#registros">Registros</a>
+        <a href="#metodologia">Metodologia e fontes</a>
+      </nav>
     </div>
   </header>
-  <main id="painel" class="shell">
+  <main id="painel">
     <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <h1 id="page-title">Compras da UFC</h1>
-        <p>Explore diferenças de preço, o tamanho das amostras e a cobertura das compras.</p>
+      <div class="shell intro-inner">
+        <div class="intro-copy">
+          <p class="eyebrow">Universidade Federal do Ceará</p>
+          <h1 id="page-title">Compras da <em>UFC</em></h1>
+          <p class="intro-description">Preços, amostras e cobertura das compras públicas.</p>
+        </div>
+        <div class="scope" hidden id="scope">
+          <span class="scope-label">Recorte da análise</span>
+          <strong id="scope-years"></strong>
+          <span id="scope-cutoff"></span>
+          <span id="scope-uasg"></span>
+        </div>
       </div>
-      <div class="scope" hidden id="scope"><span id="scope-years"></span><small id="scope-cutoff"></small><small id="scope-uasg"></small></div>
     </section>
 
-    <nav class="views" aria-label="Visões do painel">
-      <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
-      <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
-      <button type="button" data-mode="coverage" aria-pressed="false">Cobertura e triagem</button>
-    </nav>
+    <div class="shell">
+      <nav class="views" aria-label="Visões do painel">
+        <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
+        <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
+        <button type="button" data-mode="coverage" aria-pressed="false">Cobertura e triagem</button>
+      </nav>
 
-    <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
-    <p id="loading" role="status">Carregando dados e gráficos…</p>
-    <div id="dashboard" hidden>
-      <section class="filters" aria-label="Filtros coordenados">
-        <div class="filter-grid">
-          <label>Buscar item ou código
-            <input type="search" id="search-filter" placeholder="Ex. açúcar" autocomplete="off">
-          </label>
-          <label id="year-field">Ano <select id="year-filter"></select></label>
-          <label id="category-field">Categoria <select id="category-filter" aria-describedby="category-help"></select></label>
-          <label id="class-field">Classe dentro da categoria <select id="class-filter" aria-describedby="category-help"></select></label>
-          <label id="institution-field">Universidade de referência <select id="institution-filter"></select></label>
-          <label id="state-field">Estado da referência <select id="state-filter"></select></label>
-          <label id="type-field" hidden>Tipo de preço <select id="type-filter"></select></label>
-          <label id="coverage-field" hidden>Situação na base <select id="coverage-filter"></select></label>
-        </div>
-        <p id="category-help" class="filter-help">Comece por uma categoria, como Informática ou Alimentos e bebidas. A classe detalha o tipo de material.</p>
-        <div class="filter-controls">
-          <label id="unit-field">Unidade de fornecimento <select id="unit-filter"></select></label>
-          <label id="strength-field" class="checkbox"><input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades</label>
-          <button type="button" class="secondary-button" id="reset-filters">Limpar filtros</button>
-        </div>
-        <div id="active-filters" class="chips" aria-label="Filtros aplicados" hidden></div>
-      </section>
-
-      <section class="metrics" id="metrics" aria-label="Indicadores da seleção" aria-live="polite"></section>
-      <p class="reading-note" id="chart-note"></p>
-
-      <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
-        <article class="card" id="class-card">
-          <h2>Comparações por classe</h2><p>Até sete classes com mais comparações na seleção.</p>
-          <div class="plot" id="class-chart"></div>
-        </article>
-        <article class="card" id="time-card">
-          <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
-          <div class="plot" id="time-chart"></div>
-        </article>
-        <article class="card" id="scatter-card">
-          <h2>Quantidade e diferença de preço</h2><p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
-          <div class="plot" id="scatter-chart"></div>
-          <div class="legend"><span><i style="--swatch:#13766f"></i>Abaixo de 0%</span><span><i style="--swatch:#676d85"></i>Igual a 0%</span><span><i style="--swatch:#ab4231"></i>Acima de 0%</span></div>
-        </article>
-        <article class="card" id="heat-card">
-          <h2>Classe e ano</h2><p>Mapa de calor da mediana das diferenças em cada célula.</p>
-          <div class="plot" id="heat-chart"></div>
-        </article>
-        <article class="card wide" id="map-card">
-          <h2>De onde vêm as referências?</h2>
-          <p>Estados das unidades compradoras usadas como referência. A cor indica quantas comparações usam pelo menos uma referência do estado.</p>
-          <div class="map-layout">
-            <div class="plot" id="map-chart"></div>
-            <div id="map-summary" class="map-summary"></div>
+      <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
+      <p id="loading" role="status">Carregando dados e gráficos…</p>
+      <div id="dashboard" class="dashboard-layout" hidden>
+        <aside class="filters" aria-labelledby="filters-title">
+          <div class="filter-heading">
+            <h2 id="filters-title">Filtros</h2>
+            <button type="button" class="secondary-button" id="reset-filters">Limpar filtros</button>
           </div>
-        </article>
-        <article class="card wide" id="network-card">
-          <h2>Quem sustenta as comparações?</h2><p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
-          <div class="plot network" id="network-chart"></div>
-        </article>
-      </section>
-
-      <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
-        <article class="card">
-          <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
-          <div class="plot" id="coverage-chart"></div>
-          <div class="legend"><span><i style="--swatch:#435bd1"></i>Incluída</span><span><i style="--swatch:#8a6417"></i>Excluída com preço</span><span><i style="--swatch:#657a97"></i>Sem preço</span></div>
-        </article>
-        <article class="card">
-          <h2>Encaminhamento dos itens sem preço</h2><p>Vínculos de evidência encontrados na coleta e no Portal.</p>
-          <div class="plot" id="triage-chart"></div>
-        </article>
-      </section>
-
-      <section class="card wide records" aria-labelledby="results-title">
-        <div class="records-head">
-          <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
-          <div class="table-controls">
-            <label id="records-field" hidden>Mostrar <select id="records-view"><option value="coverage">Base e exclusões</option><option value="triage">Fila de revisão</option></select></label>
-            <label>Ordenar por <select id="sort-filter"></select></label>
-            <button type="button" class="secondary-button" id="download">Baixar CSV</button>
+          <div class="filter-grid">
+            <label>Buscar item ou código
+              <input type="search" id="search-filter" placeholder="Ex. açúcar" autocomplete="off">
+            </label>
+            <label id="year-field">Ano <select id="year-filter"></select></label>
+            <label id="category-field">Categoria <select id="category-filter" aria-describedby="category-help"></select></label>
+            <label id="class-field">Classe dentro da categoria <select id="class-filter" aria-describedby="category-help"></select></label>
+            <label id="institution-field">Universidade de referência <select id="institution-filter"></select></label>
+            <label id="state-field">Estado da referência <select id="state-filter"></select></label>
+            <label id="type-field" hidden>Tipo de preço <select id="type-filter"></select></label>
+            <label id="coverage-field" hidden>Situação na base <select id="coverage-filter"></select></label>
           </div>
+          <p id="category-help" class="filter-help">Comece por uma categoria, como Informática ou Alimentos e bebidas. A classe detalha o tipo de material.</p>
+          <div class="filter-controls">
+            <label id="unit-field">Unidade de fornecimento <select id="unit-filter"></select></label>
+            <label id="strength-field" class="checkbox"><input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades</label>
+          </div>
+          <div id="active-filters" class="chips" aria-label="Filtros aplicados" hidden></div>
+        </aside>
+
+        <div class="dashboard-main">
+          <section class="metrics" id="metrics" aria-label="Indicadores da seleção" aria-live="polite"></section>
+          <p class="reading-note" id="chart-note"></p>
+
+          <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
+            <article class="card" id="class-card">
+              <h2>Comparações por classe</h2><p>Até sete classes com mais comparações na seleção.</p>
+              <div class="plot" id="class-chart"></div>
+            </article>
+            <article class="card" id="time-card">
+              <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
+              <div class="plot" id="time-chart"></div>
+            </article>
+            <article class="card" id="scatter-card">
+              <h2>Quantidade e diferença de preço</h2><p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
+              <div class="plot" id="scatter-chart"></div>
+              <div class="legend"><span><i style="--swatch:#13766f"></i>Abaixo de 0%</span><span><i style="--swatch:#676d85"></i>Igual a 0%</span><span><i style="--swatch:#ab4231"></i>Acima de 0%</span></div>
+            </article>
+            <article class="card" id="heat-card">
+              <h2>Classe e ano</h2><p>Mapa de calor da mediana das diferenças em cada célula.</p>
+              <div class="plot" id="heat-chart"></div>
+            </article>
+            <article class="card wide" id="map-card">
+              <h2>De onde vêm as referências?</h2>
+              <p>Estados das unidades compradoras usadas como referência. A cor indica quantas comparações usam pelo menos uma referência do estado.</p>
+              <div class="map-layout">
+                <div class="plot" id="map-chart"></div>
+                <div id="map-summary" class="map-summary"></div>
+              </div>
+            </article>
+            <article class="card wide" id="network-card">
+              <h2>Quem sustenta as comparações?</h2><p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
+              <div class="plot network" id="network-chart"></div>
+            </article>
+          </section>
+
+          <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
+            <article class="card">
+              <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
+              <div class="plot" id="coverage-chart"></div>
+              <div class="legend"><span><i style="--swatch:#435bd1"></i>Incluída</span><span><i style="--swatch:#8a6417"></i>Excluída com preço</span><span><i style="--swatch:#657a97"></i>Sem preço</span></div>
+            </article>
+            <article class="card">
+              <h2>Encaminhamento dos itens sem preço</h2><p>Vínculos de evidência encontrados na coleta e no Portal.</p>
+              <div class="plot" id="triage-chart"></div>
+            </article>
+          </section>
+
+          <section class="card wide records" id="registros" aria-labelledby="results-title">
+            <div class="records-head">
+              <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
+              <div class="table-controls">
+                <label id="records-field" hidden>Mostrar <select id="records-view"><option value="coverage">Base e exclusões</option><option value="triage">Fila de revisão</option></select></label>
+                <label>Ordenar por <select id="sort-filter"></select></label>
+                <button type="button" class="secondary-button" id="download">Baixar CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela da seleção">
+              <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+            </div>
+            <div class="pagination">
+              <button type="button" class="secondary-button" id="previous-page">Anterior</button>
+              <span id="page-label"></span>
+              <button type="button" class="secondary-button" id="next-page">Próxima</button>
+            </div>
+          </section>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela da seleção">
-          <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+      </div>
+
+      <section id="metodologia" class="method" aria-labelledby="method-title">
+        <h2 id="method-title">Como ler os dados</h2>
+        <div class="method-grid">
+          <div><h3>Comparações de preço</h3><p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p></div>
+          <div><h3>Unidades de fornecimento</h3><p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p></div>
+          <div><h3>Tamanho e alcance da amostra</h3><p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p></div>
+          <div><h3>Cobertura e contratos</h3><p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p><p id="coverage-scope" hidden></p></div>
         </div>
-        <div class="pagination">
-          <button type="button" class="secondary-button" id="previous-page">Anterior</button>
-          <span id="page-label"></span>
-          <button type="button" class="secondary-button" id="next-page">Próxima</button>
-        </div>
+        <details><summary>Snapshots e fontes</summary><div id="audit-sources"></div></details>
       </section>
     </div>
-
-    <section id="metodologia" class="method" aria-labelledby="method-title">
-      <h2 id="method-title">Como ler os dados</h2>
-      <div class="method-grid">
-        <div><h3>Comparações de preço</h3><p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p></div>
-        <div><h3>Unidades de fornecimento</h3><p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p></div>
-        <div><h3>Tamanho e alcance da amostra</h3><p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p></div>
-        <div><h3>Cobertura e contratos</h3><p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p><p id="coverage-scope" hidden></p></div>
-      </div>
-      <details><summary>Snapshots e fontes</summary><div id="audit-sources"></div></details>
-    </section>
   </main>
 
   <dialog id="detail-dialog" aria-labelledby="detail-title">
