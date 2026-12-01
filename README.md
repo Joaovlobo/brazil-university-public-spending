@@ -1,5 +1,7 @@
 # Observatório de Preços — Compras Públicas da UFC (2022–2026)
 
+**Acesse o dashboard online:** [GitHub Pages](https://joaovlobo.github.io/brazil-university-public-spending/)
+
 Pipeline aberto em Python e painel interativo em **D3.js** desenvolvidos para a disciplina de **Visualização de Dados** (Universidade Federal do Ceará — UFC). O projeto coleta, normaliza, audita e visualiza os preços registrados nas compras da **UFC (UASG `153045`, órgão cadastral `26233`)** entre **01/01/2022 e 30/11/2026**, comparando-os com compras de outras universidades federais brasileiras, com o histórico da própria instituição e com a rede de contratos de serviços assinados.
 
 > **Nota metodológica:** Todas as diferenças percentuais e rankings exibidos têm caráter **exploratório**. Diferenças de preço não comprovam superfaturamento nem irregularidade: a interpretação conclusiva depende da conferência documental de especificações técnicas, embalagem comercial, escala da compra, região e execução contratual.
