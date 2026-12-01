@@ -572,6 +572,11 @@
     $("search-filter").value = "";
     refresh();
   });
+  $("toggle-filters").addEventListener("click", event => {
+    const form = $("extra-filters");
+    form.hidden = !form.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!form.hidden));
+  });
   $("records-view").addEventListener("change", event => {
     recordsView = event.target.value;
     configureSort();

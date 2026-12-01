@@ -2,12 +2,12 @@
 
 const DashboardCharts = (() => {
   const m = DashboardModel;
-  const blue = "#344fce", softBlue = "#a0aff3", below = "#13766f", above = "#ab4231";
-  const coverageColors = ["#435bd1", "#8a6417", "#657a97"];
-  const triageColors = ["#435bd1", "#8a6417", "#657a97"];
+  const seriesColor = "#236773", connectionColor = "#81aab0", below = "#13766f", above = "#ab4231";
+  const coverageColors = ["#236773", "#8a6417", "#6b6b79"];
+  const triageColors = ["#236773", "#8a6417", "#6b6b79"];
   const mapLegend = [
-    ["#e9edf5", "Sem referência"], ["#ccd9fc", "1–9"],
-    ["#9bb3f4", "10–49"], ["#6485e5", "50–99"], ["#344fce", "100 ou mais"],
+    ["#e9e5df", "Sem referência"], ["#d1e5e4", "1–9"],
+    ["#a1cccc", "10–49"], ["#5ea4aa", "50–99"], ["#205e69", "100 ou mais"],
   ];
   const orientedMaps = new WeakMap();
   const label = (value, max = 32) => value.length > max ? value.slice(0, max - 1) + "…" : value;
@@ -83,8 +83,8 @@ const DashboardCharts = (() => {
       ([code]) => apply({ classCode: code }));
     series.append("rect").attr("class", "hit").attr("x", left)
       .attr("y", ([code]) => y(code)).attr("height", y.bandwidth()).attr("rx", 4)
-      .attr("width", ([, count]) => Math.max(x(count) - left, 1)).attr("fill", blue);
-    series.append("text").attr("class", "mark-text").attr("fill", "#263550")
+      .attr("width", ([, count]) => Math.max(x(count) - left, 1)).attr("fill", seriesColor);
+    series.append("text").attr("class", "mark-text").attr("fill", "#352c29")
       .attr("x", ([, count]) => x(count) + 4).attr("y", ([code]) => y(code) + y.bandwidth() / 2)
       .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
   }
@@ -109,19 +109,19 @@ const DashboardCharts = (() => {
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).ticks(4).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
     svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#8293b0").attr("stroke-dasharray", "4 4");
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#91837e").attr("stroke-dasharray", "4 4");
     axis(svg, "translate(" + margin.left + ",0)", d3.axisLeft(y).ticks(4).tickFormat(d => m.compact.format(d) + "%"));
     axis(svg, "translate(0," + (height - margin.bottom) + ")",
       d3.axisBottom(x).tickValues(ticks).tickFormat(p => history ? p : (
         p.endsWith("-01") ? p.slice(0, 4) : "jul.")));
     const line = d3.line().defined(d => d.count).x(d => x(d.period)).y(d => y(d.value));
-    svg.append("path").attr("d", line(points)).attr("fill", "none").attr("stroke", blue).attr("stroke-width", 2);
+    svg.append("path").attr("d", line(points)).attr("fill", "none").attr("stroke", seriesColor).attr("stroke-width", 2);
     const point = marks(svg.selectAll("circle.period-mark").data(plotted).join("circle")
       .attr("class", "period-mark hit"),
       d => d.period + "\nMediana: " + m.pct(d.value) + " · " + m.number(d.count) + " comparações",
       d => apply(history ? { year: d.period } : { period: d.period, year: d.period.slice(0, 4) }));
     point.attr("cx", d => x(d.period)).attr("cy", d => y(d.value))
-      .attr("r", 6).attr("fill", blue).attr("stroke", "#fff").attr("stroke-width", 1.5);
+      .attr("r", 6).attr("fill", seriesColor).attr("stroke", "#fff").attr("stroke-width", 1.5);
   }
 
   function scatter(id, rows, history, apply) {
@@ -147,7 +147,7 @@ const DashboardCharts = (() => {
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).tickValues(yticks).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
     svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#8293b0").attr("stroke-dasharray", "4 4");
+      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#91837e").attr("stroke-dasharray", "4 4");
     axis(svg, "translate(" + margin.left + ",0)",
       d3.axisLeft(y).tickValues(yticks).tickFormat(d => m.compact.format(d) + "%"));
     axis(svg, "translate(0," + (height - margin.bottom) + ")",
@@ -190,7 +190,7 @@ const DashboardCharts = (() => {
       .attr("class", "heat-cell").attr("transform", d => "translate(" + x(d.year) + "," + y(d.code) + ")");
     series.append("rect").attr("class", "hit").attr("width", x.bandwidth()).attr("height", y.bandwidth())
       .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "#f7f8fc");
-    series.append("text").attr("class", "mark-text").attr("fill", "#283651")
+    series.append("text").attr("class", "mark-text").attr("fill", "#352c29")
       .attr("x", x.bandwidth() / 2).attr("y", y.bandwidth() / 2)
       .attr("dominant-baseline", "middle").attr("text-anchor", "middle")
       .text(d => d.count ? m.pct(d.median) : "—")
@@ -254,7 +254,7 @@ const DashboardCharts = (() => {
       .text(d => name(d) + " · Sem referência na seleção");
     const home = map.features.find(feature => feature.properties.uf === target);
     if (home) svg.append("path").attr("d", path(home)).attr("fill", "none")
-      .attr("stroke", "#172b70").attr("stroke-width", 2.2).attr("pointer-events", "none");
+      .attr("stroke", "#762037").attr("stroke-width", 2.2).attr("pointer-events", "none");
     // O Distrito Federal tem uma área pequena na escala nacional.
     if (states.has("DF")) {
       const district = map.features.find(feature => feature.properties.uf === "DF");
@@ -289,7 +289,7 @@ const DashboardCharts = (() => {
       d => m.classLabel(d.classCode) + " · " + institutions[d.institution] + "\n" + m.number(d.count) + " comparações",
       d => apply({ classCode: d.classCode, institution: d.institution }));
     edge.append("path").attr("class", "hit").attr("d", line).attr("fill", "none")
-      .attr("stroke", softBlue).attr("stroke-opacity", .7).attr("stroke-width", d => scale(d.count));
+      .attr("stroke", connectionColor).attr("stroke-opacity", .7).attr("stroke-width", d => scale(d.count));
     edge.append("path").attr("class", "link-hit").attr("d", line);
     text(svg, start - 12, 18, "Classes").attr("text-anchor", "end").attr("font-weight", 700);
     text(svg, end + 12, 18, "Universidades").attr("font-weight", 700);
@@ -298,7 +298,7 @@ const DashboardCharts = (() => {
       const series = marks(svg.selectAll("g." + key + "-node").data(list).join("g").attr("class", key + "-node")
         .attr("transform", d => "translate(" + x + "," + y(d[0]) + ")"),
         d => read(d[0]) + "\n" + m.number(d[1]) + " comparações na seleção", d => apply({ [key]: d[0] }));
-      series.append("circle").attr("class", "hit").attr("r", 6.4).attr("fill", blue);
+      series.append("circle").attr("class", "hit").attr("r", 6.4).attr("fill", seriesColor);
       series.append("text").attr("class", "axis-label").attr("x", left ? -11 : 11)
         .attr("text-anchor", anchor).attr("dominant-baseline", "middle")
         .text(d => label(read(d[0]), left ? Math.floor(start / 7.4) - 2 : Math.floor((width - end) / 7.4) - 2));
@@ -350,7 +350,7 @@ const DashboardCharts = (() => {
       d => apply({ triage: d.data.key }))
       .attr("d", arc).attr("fill", d => d.data.color);
     text(svg, center[0], center[1] + 6, m.number(missing.length), "mark-text")
-      .attr("text-anchor", "middle").attr("fill", "#283651");
+      .attr("text-anchor", "middle").attr("fill", "#352c29");
     keys.forEach((key, i) => {
       const x = center[0] + radius + 11, y = 84 + i * 34;
       svg.append("rect").attr("x", x).attr("y", y - 11).attr("width", 11).attr("height", 11)
