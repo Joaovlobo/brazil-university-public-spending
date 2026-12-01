@@ -134,6 +134,9 @@ dialog::backdrop { background: #1c2a5280; }
 #detail-body dl { display: grid; grid-template-columns: minmax(104px, .38fr) 1fr; gap: .25rem .6rem; font-size: .9rem; }
 #detail-body dt { font-weight: 700; color: var(--muted); }
 #detail-body dd { margin: 0; }
+.source-links { margin-block: .75rem; padding-inline-start: 1.2rem; font-size: .88rem; }
+.source-links li + li { margin-top: .42rem; }
+.source-links span { display: block; margin-top: .12rem; color: var(--muted); }
 .tooltip { position: fixed; z-index: 10; pointer-events: none; padding: .55rem .68rem; background: #142443; color: #fff; max-width: min(315px, 90vw); border-radius: 8px; box-shadow: 0 4px 12px #172a5140; font-size: .85rem; white-space: pre-line; line-height: 1.4; }
 @media (max-width: 860px) {
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

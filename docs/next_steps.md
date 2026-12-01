@@ -147,6 +147,8 @@ A aba **Histórico da UFC** reúne **404 pares de anos**, com 152 aumentos da me
 
 As tabelas permitem consultar IDs de compra, item e comparação, quantidades, composição da amostra e localizadores de origem. A exportação CSV respeita a seleção atual. O painel usa D3 7.9.0 distribuído com licença no HTML, com código em `dashboard/` e dados oriundos dos snapshots locais. [Documentação do D3](https://d3js.org/getting-started)
 
+Os detalhes de cada registro trazem links para a compra no PNCP quando o controle foi identificado nos dados de origem, ou instruções com UASG, compra, item e código de catálogo para as buscas oficiais. As evidências do Portal da Transparência também apontam para os filtros de licitações ou contratos. O link de download aponta para o arquivo mensal no servidor do órgão. A análise usa a cópia armazenada em `data/`. [Consulta Detalhada do Compras.gov.br](https://www.gov.br/compras/pt-br/acesso-a-informacao/consulta-detalhada/consulta-detalhada)
+
 ```sh
 uv run python scripts/build_dashboard.py \
   --consolidated data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \

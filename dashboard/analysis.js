@@ -75,6 +75,59 @@ const DashboardModel = (catalog => {
   const displayYear = value => value || "Sem ano";
   const scopeYear = row => row.year || "unknown";
   const labelForYear = value => value === "unknown" ? "Sem ano" : value;
+  const purchaseSearch = "https://www.gov.br/compras/pt-br/acesso-a-informacao/consulta-detalhada/consulta-detalhada";
+  const priceSearch = "https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/pesquisa-de-precos/pesquisa-de-precos/";
+  const catalogSearch = "https://catalogo.compras.gov.br/cnbs-web/busca";
+  const transparency = "https://portaldatransparencia.gov.br";
+
+  function sourceLinks(row) {
+    const parts = /^(\d{6})\d{2}(\d{5})(\d{4})$/.exec(row.purchase || "");
+    const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17)) ?
+      Number(row.item.slice(17)) : null;
+    const purchaseFilter = parts ? `UASG ${parts[1]} · compra ${parts[2]}/${parts[3]}` : null;
+    const code = row.catmat || row.catalog;
+    const catalogFilter = code ? (row.catmat ? "CATMAT " : "Código de catálogo ") + code : null;
+    const archive = row.raw?.endsWith(".zip") || row.source?.startsWith(transparency + "/download-de-dados/");
+    const links = [];
+    if (row.type === "contratual_portal") {
+      const contract = /^(\d{5})(\d{4})$/.exec(row.contract || "");
+      const number = contract ? contract[1] + "/" + contract[2] : row.contract;
+      links.push([transparency + "/contratos/consulta", "Consultar contrato no Portal da Transparência",
+        number ? "Use o filtro Número contrato com " + number + " e selecione o órgão." : "Use os filtros Órgão e Período assinatura contrato."]);
+    } else if (row.type === "total_item_licitado_portal") {
+      links.push([transparency + "/licitacoes/consulta", "Consultar licitação no Portal da Transparência",
+        parts ? `Use o filtro Número da Licitação com ${parts[2]}/${parts[3]} e selecione o órgão.` : "Use os filtros Órgão e Número da Licitação."]);
+    }
+    const control = /^(\d{14})-1-(\d{6,})\/(\d{4})$/.exec(row.pncp || "");
+    if (control) {
+      links.push([`https://pncp.gov.br/app/editais/${control[1]}/${control[3]}/${Number(control[2])}`,
+        "Abrir compra no PNCP", row.pncpItem ? `Na seção Itens, procure o item nº ${row.pncpItem}.` :
+          item ? `Na seção Itens, confira o item nº ${item} do Compras.gov.br pela descrição.` : "Na seção Itens, procure pela descrição."]);
+    } else if (links.length === 0) {
+      links.push([purchaseSearch, "Consultar compra no Compras.gov.br",
+        [purchaseFilter, item ? "item nº " + item : null].filter(Boolean).join(" · ")]);
+    }
+    if (row.type === "praticado_pesquisa_preco" || row.source?.includes("/pesquisa_precos/")) {
+      links.push([priceSearch, "Consultar Pesquisa de Preços",
+        catalogFilter ? "Em Pesquisa de Preços em Dados Abertos, busque " + catalogFilter + "." : "Em Pesquisa de Preços em Dados Abertos, busque pela descrição."]);
+    }
+    if (catalogFilter) links.push([catalogSearch, "Buscar no catálogo do Compras.gov.br", "Pesquise por " + catalogFilter + "."]);
+    if (row.source) {
+      const api = new URL(row.source);
+      let label = archive ? "Baixar arquivo mensal da fonte (ZIP)" : "Abrir endereço da API de origem";
+      if (api.hostname === "dadosabertos.compras.gov.br" && parts && api.pathname.startsWith("/modulo-contratacoes/")) {
+        api.search = new URLSearchParams({ tipo: "idCompra", codigo: row.purchase, ...(item ? { idCompraItem: row.item } : {}) });
+        label = item ? "Consultar item na API (JSON)" : "Consultar compra na API (JSON)";
+      } else if (api.hostname === "dadosabertos.compras.gov.br" && api.pathname === "/modulo-pesquisa-preco/1_consultarMaterial" && row.catmat) {
+        api.search = new URLSearchParams({ tipo: "codigoItemCatalogo", codigo: row.catmat, ...(parts ? { idCompra: row.purchase } : {}) });
+        label = "Consultar preços na API (JSON)";
+      }
+      const archiveHint = !archive ? null : api.hostname === "portaldatransparencia.gov.br" ?
+        "Arquivo de dados do Portal da Transparência." : "Arquivo de dados abertos do Compras.gov.br.";
+      links.push([api.href, label, archiveHint]);
+    }
+    return links;
+  }
   const searchText = row => norm([
     row.description, row.catmat, row.catalog, row.item, row.purchase, row.model, row.contract,
     classLabel(row.classCode), categoryName(categoryCode(row.classCode)),
@@ -177,7 +230,7 @@ const DashboardModel = (catalog => {
   return {
     categoryCode, categoryName, classLabel, classShort, compact, coverageNames, csv, displayYear, filter,
     labelForYear, money, names, network, norm, number, pct, reasons, sampleLarge, scopeYear,
-    sign, stateCoverage, triageNames, typeLabel,
+    sign, sourceLinks, stateCoverage, triageNames, typeLabel,
   };
 })(typeof DASHBOARD_DATA === "undefined" ? { classes: {}, groups: {} } : DASHBOARD_DATA.catalog);
 if (typeof module !== "undefined") module.exports = DashboardModel;

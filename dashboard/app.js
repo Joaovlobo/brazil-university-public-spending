@@ -396,12 +396,25 @@
     target.append(link);
   }
 
+  function renderSourceLinks(target, row) {
+    const list = el("ul", null, "source-links");
+    list.setAttribute("aria-label", "Consultas e dados de origem");
+    for (const [url, label, hint] of m.sourceLinks(row)) {
+      const entry = el("li");
+      auditLink(entry, url, label);
+      if (hint) entry.append(el("span", hint));
+      list.append(entry);
+    }
+    target.append(list);
+  }
+
   function details(row) {
     const dialog = $("detail-dialog"), body = $("detail-body");
     const kind = modelType();
     const history = mode === "history";
     $("detail-title").textContent = kind === "comparison" ? "Evidência da comparação" : "Evidência do item";
     body.replaceChildren(el("p", row.description || "Descrição não disponível na fonte exibida."));
+    renderSourceLinks(body, row);
     const definition = el("dl");
     const evidenceItems = kind === "coverage" ? (evidenceByItem.get(row.id) || []) : [];
     const add = (label, value, parent = definition) => {
@@ -444,18 +457,16 @@
     add("Data de publicação", formatDate(row.publicationDate));
     add("Compra", row.purchase);
     add("Item", row.item);
+    add("Controle PNCP", row.pncp);
     add("CATMAT", row.catmat);
     const classCode = materialClass(row);
     if (classCode && classCode !== "—") {
       add("Categoria", m.categoryName(m.categoryCode(classCode)));
       add("Classe de material", m.classLabel(classCode));
     }
-    add("Arquivo de origem", row.raw);
+    add("Cópia local usada no painel", row.raw);
     add("Registro no CSV de origem", row.csvRecord);
     body.append(definition);
-    const source = el("p");
-    auditLink(source, row.source, "Abrir fonte oficial");
-    body.append(source);
     if (kind === "comparison") renderMembers(body, row, history);
     if (evidenceItems.length) {
       body.append(el("h3", "Registros vinculados"));
@@ -476,11 +487,11 @@
         add("Contrato", evidence.contract, list);
         add("ID da evidência", evidence.id, list);
         add("Registro da fonte", evidence.sourceId, list);
-        add("Arquivo", evidence.raw, list);
+        add("Cópia local usada no painel", evidence.raw, list);
         add("Localização no ZIP", evidence.member ? evidence.member + " · linha " + evidence.line : null, list);
         if (evidence.reasons.length) add("Motivos", evidence.reasons.map(reason => m.reasons[reason] || reason).join(" · "), list);
         sub.append(list);
-        auditLink(sub, evidence.source, "Abrir fonte oficial");
+        renderSourceLinks(sub, evidence);
         body.append(sub);
       }
     }
@@ -502,9 +513,9 @@
       item.append(el("p", "Observação: " + ref.id));
       if (ref.model) item.append(el("p", "Marca ou modelo: " + ref.model));
       if (ref.unitOriginal) item.append(el("p", "Unidade na fonte: " + ref.unitOriginal));
-      if (ref.raw) item.append(el("p", "Arquivo de origem: " + ref.raw));
+      if (ref.raw) item.append(el("p", "Cópia local usada no painel · " + ref.raw));
       if (ref.csvRecord) item.append(el("p", "Registro no CSV de origem: " + ref.csvRecord));
-      auditLink(item, ref.source, "Abrir fonte oficial");
+      renderSourceLinks(item, ref);
       body.append(item);
     }
   }
@@ -516,6 +527,7 @@
       ["unit", "Unidade de fornecimento"], ["unitOriginal", "Unidade na fonte"],
       ["unitGroup", "Grupo do filtro de unidade"], ["source", "URL de origem"], ["raw", "Arquivo bruto"],
       ["publicationDate", "Data de publicação"], ["csvRecord", "Registro no CSV de origem"],
+      ["pncp", "Controle PNCP"], ["pncpItem", "Número do item no PNCP"],
     ];
     const more = mode === "external" ? [
       ["refPurchases", "Compras de referência"], ["refSuppliers", "Fornecedores de referência"],

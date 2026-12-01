@@ -3,12 +3,15 @@
 import argparse
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import build_period_increment
 import pyarrow.parquet as pq
 
 from public_spending.analysis import rules, unit_labels, units
@@ -51,6 +54,7 @@ STATES = {
     "53": ("DF", "Distrito Federal"),
 }
 STATE_NAMES = dict(STATES.values())
+PNCP_CONTROL = re.compile(r"([0-9]{14})-1-([0-9]{6,})/([0-9]{4})")
 
 
 def brazil_geography() -> dict:
@@ -104,6 +108,91 @@ def parquet(directory: Path, name: str, **options) -> list[dict]:
     return pq.read_table(directory / f"{name}.parquet", **options).to_pylist()
 
 
+def add_public_lookup(payload: dict, purchase_tables: list[Path]) -> None:
+    """Recupera controles do PNCP com as identidades originais da compra e do item."""
+    rows = [
+        *payload["external"],
+        *payload["history"],
+        *payload["coverage"],
+        *payload["evidence"],
+        *(
+            ref
+            for key in ("external", "history")
+            for row in payload[key]
+            for ref in row["members"]
+        ),
+    ]
+    controls: dict[str, set[str]] = defaultdict(set)
+    item_numbers: dict[tuple[str, str], set[tuple[str, str]]] = defaultdict(set)
+
+    def remember(purchase, control, item=None, number=None):
+        if not (purchase and control and PNCP_CONTROL.fullmatch(control)):
+            return
+        controls[purchase].add(control)
+        if item and re.fullmatch(r"[0-9]+", str(number)) and int(number) > 0:
+            item_numbers[purchase, item].add((control, str(int(number))))
+
+    for path in purchase_tables:
+        for purchase in pq.read_table(
+            path, columns=["purchase_id", "pncp_control"]
+        ).to_pylist():
+            remember(purchase["purchase_id"], purchase["pncp_control"])
+
+    raw_items: dict[Path, set[tuple[str, str]]] = defaultdict(set)
+    for row in rows:
+        address = urlsplit(row["source"] or "")
+        if row["raw"] and (
+            address.path.startswith("/modulo-contratacoes/")
+            or address.path.startswith("/seges/comprasgov/pncp/")
+        ):
+            raw_items[ROOT / row["raw"]].add((row["purchase"], row["item"]))
+    for path, keys in raw_items.items():
+        if path.suffix == ".json":
+            for entry in json.loads(path.read_text())["resultado"]:
+                key = entry.get("idCompra"), entry.get("idCompraItem")
+                if key in keys:
+                    remember(
+                        key[0],
+                        entry.get("numeroControlePNCPCompra")
+                        or entry.get("idContratacaoPNCP"),
+                        key[1],
+                        entry.get("numeroItemPncp"),
+                    )
+        elif path.suffix == ".zip":
+            purchases = {key[0] for key in keys}
+            fields = (
+                "id_compra",
+                "id_compra_item",
+                "numero_controle_PNCP_compra",
+                "numero_item_pncp",
+            )
+            for _, entry in build_period_increment.scan(
+                path,
+                fields,
+                lambda table: build_period_increment.listed(
+                    table["id_compra"], purchases
+                ),
+            ):
+                key = entry["id_compra"], entry["id_compra_item"]
+                if key in keys:
+                    remember(
+                        key[0],
+                        entry["numero_controle_PNCP_compra"],
+                        key[1],
+                        entry["numero_item_pncp"],
+                    )
+
+    for row in rows:
+        observed = item_numbers.get((row["purchase"], row["item"]), set())
+        if len(observed) == 1:
+            control, row["pncpItem"] = next(iter(observed))
+        elif len(choices := controls.get(row["purchase"], set())) == 1:
+            control = next(iter(choices))
+        else:
+            continue
+        row["pncp"] = control
+
+
 def number(value) -> float | None:
     if value in (None, ""):
         return None
@@ -139,6 +228,7 @@ def audit(row: dict, source: Path, *, with_description: bool = True) -> dict:
         "id": row["observation_id"],
         "item": row["item_id"],
         "purchase": row["purchase_id"],
+        **({"catmat": row["catmat"]} if row.get("catmat") else {}),
         "date": (row["price_date"] or "")[:10],
         **({"description": row["description_original"]} if with_description else {}),
         **unit_fields(row),
@@ -480,6 +570,8 @@ def build(
     )
     source = Path(analysis_meta["source_directory"])
     parameters = consolidation_meta["parameters"]
+    processed = source / "processed" / analysis_meta["extraction_run_id"]
+    purchase_tables = [processed / "purchases.parquet"]
     start, end = parameters["start"], parameters["end"]
     snapshots = {
         "consolidated": verified["consolidation_run_id"],
@@ -500,6 +592,12 @@ def build(
             )
         verify_files(inputs)
         increment_summary = manifest["summary"]
+        acquisition = increment_summary["acquisition_run"]
+        purchase_tables.extend(
+            Path(path)
+            for path in inputs
+            if Path(path).parts[-3:] == ("processed", acquisition, "purchases.parquet")
+        )
         start, end = increment_summary["period"]
         snapshots["increment"] = increment.name
 
@@ -565,9 +663,7 @@ def build(
             ref["uf"] is None for row in external for ref in row["members"]
         ),
     }
-    units_registry = parquet(
-        source / "processed" / analysis_meta["extraction_run_id"], "uasg"
-    )
+    units_registry = parquet(processed, "uasg")
     registered = [json.loads(row["original_fields"]) for row in units_registry]
     target_ufs = {
         row.get("siglaUf")
@@ -596,6 +692,7 @@ def build(
         "coverage": coverage,
         "evidence": evidence,
     }
+    add_public_lookup(payload, purchase_tables)
     data = json.dumps(
         payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False
     )
@@ -643,6 +740,8 @@ def build(
                 Path(unit_labels.__file__),
                 Path(units.__file__),
                 Path(rules.__file__),
+                Path(build_period_increment.__file__),
+                *purchase_tables,
                 SOURCE / "index.html",
                 SOURCE / "styles.css",
                 license_path,
