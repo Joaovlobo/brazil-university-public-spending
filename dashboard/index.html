@@ -5,21 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Análise exploratória das compras da Universidade Federal do Ceará.">
   <title>Compras da UFC · Observatório de preços</title>
-  <!-- Define o tema inicial antes da renderização para evitar troca de cores ao abrir o painel. -->
+
+  <!-- Define o tema inicial (claro/escuro) antes da renderização para evitar flash visual -->
   <script>
     (() => {
       let choice;
       try { choice = localStorage.getItem("ufc-color-theme"); } catch {}
       const root = document.documentElement;
       root.dataset.themeChoice = choice === "light" || choice === "dark" ? choice : "system";
-      root.dataset.theme = root.dataset.themeChoice === "system" ?
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : choice;
+      root.dataset.theme = root.dataset.themeChoice === "system"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : choice;
     })();
   </script>
+
   <!-- STYLES -->
 </head>
 <body>
   <a class="skip-link" href="#painel">Ir ao painel</a>
+
+  <!-- ========================================================================
+       Cabeçalho principal: identidade, alternador de tema (sol/lua) e atalhos
+       ======================================================================== -->
   <header class="site-header">
     <div class="shell masthead">
       <div class="identity">Observatório <span>de preços</span></div>
@@ -38,7 +45,11 @@
       </nav>
     </div>
   </header>
+
   <main id="painel" tabindex="-1">
+    <!-- ======================================================================
+         Introdução editorial: título principal e recorte temporal da análise
+         ====================================================================== -->
     <section class="intro" aria-labelledby="page-title">
       <div class="shell intro-inner" id="price-intro">
         <div class="intro-copy">
@@ -53,6 +64,8 @@
           <span id="scope-uasg"></span>
         </div>
       </div>
+
+      <!-- Cabeçalho alternativo exibido quando a aba "Contratos de serviços" está ativa -->
       <div class="shell intro-inner" id="service-intro" hidden>
         <div class="intro-copy">
           <p class="eyebrow">Compras públicas</p>
@@ -63,6 +76,7 @@
     </section>
 
     <div class="shell">
+      <!-- Navegação entre as 4 visões coordenadas do painel -->
       <nav class="views" aria-label="Visões do painel">
         <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
         <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
@@ -72,59 +86,106 @@
 
       <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
       <p id="loading" role="status">Carregando dados e gráficos…</p>
+
+      <!-- ====================================================================
+           Painel principal de preços (Entre universidades, Histórico e Cobertura)
+           ==================================================================== -->
       <div id="dashboard" class="dashboard-layout" hidden>
-        <!-- Reúne os controles compartilhados pelas visualizações e pela tabela. -->
+        <!-- Barra de filtros compartilhada entre todos os gráficos e a tabela -->
         <section class="filters" aria-label="Filtros da análise">
           <div class="filter-quick">
             <label class="search-field">Buscar item ou código
               <input type="search" id="search-filter" placeholder="Ex. açúcar" autocomplete="off">
             </label>
-            <label id="year-field">Ano <select id="year-filter"></select></label>
-            <label id="category-field">Categoria <select id="category-filter" aria-describedby="category-help"></select></label>
+            <label id="year-field">Ano
+              <select id="year-filter"></select>
+            </label>
+            <label id="category-field">Categoria
+              <select id="category-filter" aria-describedby="category-help"></select>
+            </label>
           </div>
           <button type="button" class="secondary-button" id="toggle-filters" aria-expanded="false" aria-controls="extra-filters">Mais filtros</button>
           <button type="button" class="secondary-button" id="reset-filters">Limpar filtros</button>
+
           <div class="filter-extra" id="extra-filters" hidden>
             <div class="filter-grid">
-              <label id="class-field">Classe dentro da categoria <select id="class-filter" aria-describedby="category-help"></select></label>
-              <label id="institution-field">Universidade de referência <select id="institution-filter"></select></label>
-              <label id="state-field">Estado da referência <select id="state-filter"></select></label>
-              <label id="type-field" hidden>Tipo de preço <select id="type-filter"></select></label>
-              <label id="coverage-field" hidden>Situação na base <select id="coverage-filter"></select></label>
-              <label id="unit-field">Unidade de fornecimento <select id="unit-filter"></select></label>
-              <label id="quality-field">Revisão de preços <select id="quality-filter"><option value="">Todas as comparações</option><option value="usable">Com mediana</option><option value="pending">Em revisão</option><option value="documented">Validação documental</option></select></label>
-              <label id="strength-field" class="checkbox"><input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades</label>
+              <label id="class-field">Classe dentro da categoria
+                <select id="class-filter" aria-describedby="category-help"></select>
+              </label>
+              <label id="institution-field">Universidade de referência
+                <select id="institution-filter"></select>
+              </label>
+              <label id="state-field">Estado da referência
+                <select id="state-filter"></select>
+              </label>
+              <label id="type-field" hidden>Tipo de preço
+                <select id="type-filter"></select>
+              </label>
+              <label id="coverage-field" hidden>Situação na base
+                <select id="coverage-filter"></select>
+              </label>
+              <label id="unit-field">Unidade de fornecimento
+                <select id="unit-filter"></select>
+              </label>
+              <label id="quality-field">Revisão de preços
+                <select id="quality-filter">
+                  <option value="">Todas as comparações</option>
+                  <option value="usable">Com mediana</option>
+                  <option value="pending">Em revisão</option>
+                  <option value="documented">Validação documental</option>
+                </select>
+              </label>
+              <label id="strength-field" class="checkbox">
+                <input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades
+              </label>
             </div>
             <p id="category-help" class="filter-help">A categoria reúne classes de material. Por exemplo, em Alimentos e bebidas você encontra a classe Frutas, verduras e legumes.</p>
           </div>
+
           <div id="active-filters" class="chips" aria-label="Filtros aplicados" hidden></div>
         </section>
 
         <div class="dashboard-main">
+          <!-- Indicadores numéricos (KPIs) e notas de leitura -->
           <section class="metrics" id="metrics" aria-label="Indicadores da seleção" aria-live="polite"></section>
           <p class="reading-note" id="chart-note"></p>
           <p class="reading-note price-review-note" id="price-review-note" aria-live="polite" hidden></p>
-          <p class="chart-help"><span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span> <a href="#registros">Ir para os dados em tabela</a>.</p>
+          <p class="chart-help">
+            <span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span>
+            <a href="#registros">Ir para os dados em tabela</a>.
+          </p>
 
-          <!-- Os contêineres recebem os gráficos de comparação renderizados pelo D3. -->
+          <!-- Contêineres dos gráficos D3 de comparação (Entre universidades e Histórico) -->
           <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
             <article class="card" id="time-card">
-              <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
+              <h2>Diferenças ao longo do tempo</h2>
+              <p>Mediana das diferenças percentuais por mês.</p>
               <div class="plot" id="time-chart"></div>
             </article>
+
             <article class="card" id="class-card">
-              <h2>Comparações por classe</h2><p>Até sete classes com mais comparações na seleção.</p>
+              <h2>Comparações por classe</h2>
+              <p>Até sete classes com mais comparações na seleção.</p>
               <div class="plot" id="class-chart"></div>
             </article>
+
             <article class="card" id="scatter-card">
-              <h2>Quantidade e diferença de preço</h2><p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
+              <h2>Quantidade e diferença de preço</h2>
+              <p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
               <div class="plot" id="scatter-chart"></div>
-              <div class="legend"><span><i class="legend-down" aria-hidden="true"></i>Abaixo de 0%</span><span><i class="legend-zero" aria-hidden="true"></i>Igual a 0%</span><span><i class="legend-up" aria-hidden="true"></i>Acima de 0%</span></div>
+              <div class="legend">
+                <span><i class="legend-down" aria-hidden="true"></i>Abaixo de 0%</span>
+                <span><i class="legend-zero" aria-hidden="true"></i>Igual a 0%</span>
+                <span><i class="legend-up" aria-hidden="true"></i>Acima de 0%</span>
+              </div>
             </article>
+
             <article class="card" id="heat-card">
-              <h2>Classe e ano</h2><p>Mapa de calor da mediana das diferenças em cada célula.</p>
+              <h2>Classe e ano</h2>
+              <p>Mapa de calor da mediana das diferenças em cada célula.</p>
               <div class="plot" id="heat-chart"></div>
             </article>
+
             <article class="card wide" id="map-card">
               <h2>De onde vêm as referências?</h2>
               <p>Estados das unidades compradoras usadas como referência. A lista e o mapa mostram quantas comparações usam pelo menos uma referência do estado.</p>
@@ -133,38 +194,62 @@
                 <div id="map-summary" class="map-summary"></div>
               </div>
             </article>
+
             <article class="card wide" id="network-card">
-              <h2>Quem sustenta as comparações?</h2><p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
+              <h2>Quem sustenta as comparações?</h2>
+              <p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
               <div class="plot network" id="network-chart"></div>
             </article>
           </section>
 
-          <!-- Reúne os gráficos usados na visão de cobertura e triagem. -->
+          <!-- Contêineres dos gráficos D3 da aba "Cobertura e triagem" -->
           <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
             <article class="card">
-              <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
+              <h2>Cobertura por ano do preço</h2>
+              <p>Observações incluídas, excluídas e sem valor observado.</p>
               <div class="plot" id="coverage-chart"></div>
-              <div class="legend"><span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span><span><i style="--swatch:var(--above)" aria-hidden="true"></i>Excluída com preço</span><span><i style="--swatch:var(--zero)" aria-hidden="true"></i>Sem preço</span></div>
+              <div class="legend">
+                <span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span>
+                <span><i style="--swatch:var(--above)" aria-hidden="true"></i>Excluída com preço</span>
+                <span><i style="--swatch:var(--zero)" aria-hidden="true"></i>Sem preço</span>
+              </div>
             </article>
+
             <article class="card">
-              <h2>Encaminhamento dos itens sem preço</h2><p>Vínculos de evidência encontrados na coleta e no Portal.</p>
+              <h2>Encaminhamento dos itens sem preço</h2>
+              <p>Vínculos de evidência encontrados na coleta e no Portal.</p>
               <div class="plot" id="triage-chart"></div>
             </article>
           </section>
 
-          <!-- A tabela recebe os registros filtrados e permite exportar a seleção. -->
+          <!-- Tabela paginada dos registros filtrados + exportação CSV -->
           <section class="card wide records" id="registros" aria-labelledby="results-title" tabindex="-1">
             <div class="records-head">
-              <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
+              <div>
+                <h2 id="results-title">Comparações da seleção</h2>
+                <p id="record-count" aria-live="polite"></p>
+              </div>
               <div class="table-controls">
-                <label id="records-field" hidden>Mostrar <select id="records-view"><option value="coverage">Base e exclusões</option><option value="triage">Fila de revisão</option></select></label>
-                <label>Ordenar por <select id="sort-filter"></select></label>
+                <label id="records-field" hidden>Mostrar
+                  <select id="records-view">
+                    <option value="coverage">Base e exclusões</option>
+                    <option value="triage">Fila de revisão</option>
+                  </select>
+                </label>
+                <label>Ordenar por
+                  <select id="sort-filter"></select>
+                </label>
                 <button type="button" class="secondary-button" id="download">Baixar CSV</button>
               </div>
             </div>
+
             <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela da seleção">
-              <table aria-labelledby="results-title"><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+              <table aria-labelledby="results-title">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
             </div>
+
             <div class="pagination">
               <button type="button" class="secondary-button" id="previous-page">Anterior</button>
               <span id="page-label" aria-live="polite" aria-atomic="true"></span>
@@ -174,37 +259,57 @@
         </div>
       </div>
 
+      <!-- ====================================================================
+           Aba "Contratos de serviços": rede bipartida (services.js) e tabela
+           ==================================================================== -->
       <section id="service-network" aria-labelledby="service-title" hidden>
         <section class="filters service-filters" aria-label="Filtros dos contratos de serviços">
           <label>Buscar serviço, fornecedor ou contrato
             <input type="search" id="service-search" placeholder="Ex. vigilância, CNPJ ou CATSER" autocomplete="off">
           </label>
           <label>Ano da assinatura
-            <select id="service-year"><option value="">Todos</option></select>
+            <select id="service-year">
+              <option value="">Todos</option>
+            </select>
           </label>
           <button type="button" class="secondary-button" id="service-reset">Limpar filtros</button>
         </section>
+
         <div class="metrics service-metrics" aria-label="Totais da seleção">
           <div class="metric"><span>Contratos</span><strong id="service-contract-count"></strong></div>
           <div class="metric"><span>Fornecedores</span><strong id="service-supplier-count"></strong></div>
           <div class="metric"><span>Serviços agrupados</span><strong id="service-group-count"></strong></div>
         </div>
+
         <section class="card" aria-labelledby="service-title">
           <h2 id="service-title">Quem a UFC contratou para cada serviço?</h2>
           <p id="service-chart-help">O valor em cada serviço soma os valores finais dos contratos no recorte, uma vez por contrato dentro de cada grupo. A espessura de cada ligação indica quantos contratos ela reúne. Selecione um serviço, fornecedor ou ligação para consultar os registros. Use Tab e as setas para percorrer o grafo e Enter para selecionar.</p>
           <div id="service-chart" class="plot network"></div>
         </section>
+
         <section class="card records" id="servicos-registros" aria-labelledby="service-records-title" tabindex="-1">
           <div class="records-head">
-            <div><h2 id="service-records-title">Itens por contrato</h2><p id="service-record-count" aria-live="polite"></p></div>
+            <div>
+              <h2 id="service-records-title">Itens por contrato</h2>
+              <p id="service-record-count" aria-live="polite"></p>
+            </div>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Itens e contratos da seleção">
             <table aria-labelledby="service-records-title">
-              <thead><tr><th scope="col">Serviço</th><th scope="col">Fornecedor</th><th scope="col">Contrato</th><th scope="col">Assinatura</th><th scope="col">Fonte</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Serviço</th>
+                  <th scope="col">Fornecedor</th>
+                  <th scope="col">Contrato</th>
+                  <th scope="col">Assinatura</th>
+                  <th scope="col">Fonte</th>
+                </tr>
+              </thead>
               <tbody id="service-records"></tbody>
             </table>
           </div>
         </section>
+
         <section id="servicos-metodologia" class="method" aria-labelledby="service-method-title">
           <h2 id="service-method-title">De onde vêm as ligações</h2>
           <p id="service-scope"></p>
@@ -214,27 +319,58 @@
         </section>
       </section>
 
+      <!-- ====================================================================
+           Seção de metodologia, ressalvas e rastreabilidade dos snapshots
+           ==================================================================== -->
       <section id="metodologia" class="method" aria-labelledby="method-title">
         <h2 id="method-title">Como ler os dados</h2>
         <div class="method-grid">
-          <div><h3>Comparações de preço</h3><p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p></div>
-          <div><h3>Revisão de unidades e escala</h3><p>Uma apresentação divergente nos documentos deixa o registro fora da mediana. Se os preços na mesma unidade ainda divergirem em 100 vezes ou mais dentro da amostra, a comparação fica em revisão. Os valores originais ficam disponíveis nos detalhes.</p></div>
-          <div><h3>Unidades de fornecimento</h3><p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p></div>
-          <div><h3>Tamanho e alcance da amostra</h3><p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p></div>
-          <div><h3>Cobertura e contratos</h3><p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p><p id="coverage-scope" hidden></p></div>
+          <div>
+            <h3>Comparações de preço</h3>
+            <p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p>
+          </div>
+          <div>
+            <h3>Revisão de unidades e escala</h3>
+            <p>Uma apresentação divergente nos documentos deixa o registro fora da mediana. Se os preços na mesma unidade ainda divergirem em 100 vezes ou mais dentro da amostra, a comparação fica em revisão. Os valores originais ficam disponíveis nos detalhes.</p>
+          </div>
+          <div>
+            <h3>Unidades de fornecimento</h3>
+            <p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p>
+          </div>
+          <div>
+            <h3>Tamanho e alcance da amostra</h3>
+            <p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p>
+          </div>
+          <div>
+            <h3>Cobertura e contratos</h3>
+            <p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p>
+            <p id="coverage-scope" hidden></p>
+          </div>
         </div>
-        <details><summary>Snapshots e fontes</summary><div id="audit-sources"></div></details>
+        <details>
+          <summary>Snapshots e fontes</summary>
+          <div id="audit-sources"></div>
+        </details>
       </section>
     </div>
   </main>
 
-  <!-- O painel preenche o diálogo com a composição da amostra e os dados de origem. -->
+  <!-- Modal acessível de detalhes de evidência e tooltip compartilhado pelos gráficos D3 -->
   <dialog id="detail-dialog" aria-labelledby="detail-title">
-    <div class="dialog-head"><h2 id="detail-title">Detalhe do registro</h2><form method="dialog"><button class="secondary-button" id="close-dialog">Fechar</button></form></div>
+    <div class="dialog-head">
+      <h2 id="detail-title">Detalhe do registro</h2>
+      <form method="dialog">
+        <button class="secondary-button" id="close-dialog">Fechar</button>
+      </form>
+    </div>
     <div id="detail-body"></div>
   </dialog>
   <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
-  <footer class="site-footer"><div class="shell">Universidade Federal do Ceará · Visualização de Dados</div></footer>
+
+  <footer class="site-footer">
+    <div class="shell">Universidade Federal do Ceará · Visualização de Dados</div>
+  </footer>
+
   <!-- SCRIPTS -->
 </body>
 </html>

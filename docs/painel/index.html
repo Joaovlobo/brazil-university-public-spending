@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Análise exploratória das compras da Universidade Federal do Ceará.">
   <title>Compras da UFC · Observatório de preços</title>
-  <!-- Define o tema inicial antes da renderização para evitar troca de cores ao abrir o painel. -->
+
+  <!-- Define o tema inicial (claro/escuro) antes da renderização para evitar flash visual -->
   <script>
     (() => {
       let choice;
       try { choice = localStorage.getItem("ufc-color-theme"); } catch {}
       const root = document.documentElement;
       root.dataset.themeChoice = choice === "light" || choice === "dark" ? choice : "system";
-      root.dataset.theme = root.dataset.themeChoice === "system" ?
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : choice;
+      root.dataset.theme = root.dataset.themeChoice === "system"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : choice;
     })();
   </script>
-  <style>:root {
-  /* As variáveis deste bloco definem a paleta padrão e a tipografia do painel. */
+
+  <style>/* ============================================================================
+ * 1. Tokens de design — Paleta editorial (tema claro e tema escuro) e tipografia
+ * ============================================================================ */
+:root {
   color-scheme: light;
   --ink: #211d1b;
   --accent: #922b44;
@@ -32,6 +37,8 @@
   --outline: #796a61;
   --focus: #651d4a;
   --action-ink: #fffefa;
+
+  /* Cores semânticas usadas pelos gráficos D3 (barras, dispersão, mapa de calor e mapa do Brasil) */
   --data: #236773;
   --data-connection: #557f87;
   --below: #245a88;
@@ -50,6 +57,7 @@
   --map-label: #211d1b;
   --map-halo: #fffefa;
   --backdrop: #261e1a70;
+
   --heading: Georgia, "Times New Roman", serif;
   --mono: "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
   color: var(--ink);
@@ -57,7 +65,7 @@
   font-family: "Segoe UI", system-ui, sans-serif;
 }
 
-/* Sobrescreve as cores quando o navegador ou o controle da interface ativa o tema escuro. */
+/* Sobrescreve os tokens quando o tema escuro está ativo no atributo `data-theme="dark"` */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #f5efe7;
@@ -82,7 +90,7 @@
   --heat-neutral: #332c30;
   --heat-high: #704622;
   --heat-empty: #272325;
-  /* Mantém contraste entre as duas faixas de menor cobertura e o contorno preto. */
+  /* Mantém contraste entre as duas faixas de menor cobertura e o contorno preto no mapa */
   --map-0: #62575c;
   --map-1: #3b626b;
   --map-2: #3e7781;
@@ -92,6 +100,9 @@
   --backdrop: #0b090bd0;
 }
 
+/* ============================================================================
+ * 2. Reset, base tipográfica e acessibilidade (foco visível e skip-link)
+ * ============================================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 300px; }
@@ -104,6 +115,7 @@ button:disabled { cursor: default; opacity: .62; }
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
+
 .shell { max-width: 1356px; margin-inline: auto; padding-inline: clamp(16px, 4.5vw, 62px); }
 .skip-link {
   position: fixed;
@@ -116,6 +128,9 @@ button:disabled { cursor: default; opacity: .62; }
 }
 .skip-link:focus { transform: none; }
 
+/* ============================================================================
+ * 3. Cabeçalho, alternador de tema (sol/lua), introdução e abas de visão
+ * ============================================================================ */
 .site-header { border-top: 5px solid var(--accent); }
 .masthead {
   display: flex;
@@ -128,6 +143,7 @@ button:disabled { cursor: default; opacity: .62; }
 .masthead nav { display: flex; flex-wrap: wrap; gap: .65rem 1.45rem; }
 .masthead a { color: var(--ink); font-size: .875rem; font-weight: 630; padding-block: .27rem; }
 .masthead a:hover { color: var(--accent); }
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -145,6 +161,7 @@ button:disabled { cursor: default; opacity: .62; }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
 .identity { color: var(--ink); font: 700 clamp(1.18rem, 2.3vw, 1.55rem)/1.13 var(--heading); letter-spacing: -.035em; }
 .identity span { font-style: italic; font-weight: 400; }
 
@@ -198,8 +215,10 @@ h1 em { color: var(--accent); }
 .views button[aria-pressed="true"] { color: var(--accent-dark); border-bottom-color: var(--accent); }
 .views button:focus-visible { outline-offset: -4px; }
 
+/* ============================================================================
+ * 4. Barra de filtros, controles de formulário e chips de filtros ativos
+ * ============================================================================ */
 .dashboard-main { min-width: 0; }
-/* Organiza os filtros principais e a área que se expande com as opções adicionais. */
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -268,7 +287,9 @@ select {
   text-align: left;
 }
 
-/* Distribui os indicadores que resumem a seleção atual. */
+/* ============================================================================
+ * 5. Indicadores (KPIs), grade de gráficos e estilização dos SVGs D3
+ * ============================================================================ */
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -284,7 +305,7 @@ select {
 .price-review-note button { margin: .2rem 0 .2rem .35rem; }
 .chart-help { margin-bottom: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 
-/* Define a disposição dos gráficos e o espaço que cada bloco ocupa na grade. */
+/* Grade de cartões dos gráficos (12 colunas em #external-charts para proporções 7/5 e 6/6) */
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -298,13 +319,16 @@ select {
 .card { min-width: 0; border-top: 1px solid var(--ink); padding-block: .9rem 1rem; }
 .card h2, .method h2 { color: var(--ink); font: 700 clamp(1.32rem, 2vw, 1.82rem)/1.1 var(--heading); letter-spacing: -.035em; }
 .card p { color: var(--muted); font-size: .9rem; line-height: 1.4; margin-top: .36rem; }
+
+/* Legendas HTML compartilhadas (dispersão, mapa e cobertura) */
 .legend { display: flex; flex-wrap: wrap; gap: .36rem .68rem; margin-top: .52rem; color: var(--muted); font-size: .84rem; }
 .legend span { display: inline-flex; align-items: center; gap: .32rem; }
 .legend i { width: .75rem; height: .75rem; background: var(--swatch); }
 .legend .legend-up { background: var(--above); clip-path: polygon(50% 3%, 99% 93%, 1% 93%); }
 .legend .legend-down { background: var(--below); clip-path: polygon(1% 7%, 99% 7%, 50% 97%); }
 .legend .legend-zero { background: var(--zero); border-radius: 50%; }
-/* Estiliza os SVGs e as marcas interativas geradas por D3. */
+
+/* Eixos, grades, marcas interativas e estados de foco/hover nos SVGs D3 */
 .plot { min-width: 0; margin-top: .9rem; overflow: auto; }
 .plot svg { display: block; width: 100%; overflow: hidden; }
 .plot .axis .domain, .plot .axis .tick line { stroke: var(--outline); }
@@ -321,6 +345,8 @@ select {
 .plot .mark:focus-visible { opacity: 1; }
 .plot .network-link .link-hit { fill: none; stroke: transparent; stroke-width: 18; }
 .plot .network-link:is(:focus-visible, :hover) .hit { stroke: var(--focus); stroke-opacity: 1; stroke-width: 4px; }
+
+/* Estilos específicos da aba "Contratos de serviços" */
 .service-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.1rem; }
 .service-filters { grid-template-columns: minmax(0, 1fr) minmax(8rem, .28fr) auto; }
 #service-chart svg { min-width: 710px; }
@@ -334,12 +360,14 @@ select {
 #servicos-registros td:last-child { white-space: normal; min-width: 130px; }
 #servicos-registros details { margin-top: .35rem; }
 #servicos-metodologia p { margin-block: .65rem; }
+
 .plot .mark-text { pointer-events: none; font-weight: 660; font-size: 14px; }
 #heat-chart .mark-text { font-size: 12px; }
-/* Organiza o mapa e seu resumo textual lado a lado quando há espaço disponível. */
+
+/* Layout do mapa coroplético e lista lateral acessível de UFs */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(220px, .62fr); gap: clamp(.5rem, 2vw, 1.55rem); align-items: start; }
 #map-chart svg { height: auto; }
-/* Reforça as divisas no tema escuro e preserva a prioridade do realce de foco e de mouse. */
+/* Reforça as divisas estaduais no tema escuro preservando a prioridade do destaque de foco/hover */
 :where([data-theme="dark"]) :is(.map-state, .map-district) { stroke-width: 1.8px; }
 .map-summary { padding: .35rem 0 .35rem 1rem; margin-top: .9rem; border-left: 1px solid var(--line); min-width: 0; }
 .map-summary h3 { font: 700 1.08rem/1.35 var(--heading); }
@@ -363,7 +391,10 @@ select {
 .state-button:hover { background: var(--wash); }
 .state-name { font: 700 12px system-ui, sans-serif; fill: var(--map-label); paint-order: stroke; stroke: var(--map-halo); stroke-width: 2.7px; pointer-events: none; }
 .empty { padding: 2rem .55rem; text-align: center; color: var(--muted); }
-/* Formata a tabela, seus controles e a navegação por páginas. */
+
+/* ============================================================================
+ * 6. Tabela de registros, paginação, metodologia e rodapé
+ * ============================================================================ */
 .records { margin-top: 1.4rem; border-top: 3px double var(--ink); }
 .records-head { display: flex; justify-content: space-between; gap: .9rem; align-items: end; padding-bottom: .95rem; flex-wrap: wrap; }
 .table-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; }
@@ -390,7 +421,9 @@ td small { display: block; margin-top: .22rem; color: var(--muted); font-size: .
 .method details div { margin-top: .45rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); padding: 1rem 0; font-size: .88rem; }
 
-/* Estiliza os detalhes de compra e os elementos de conferência exibidos no diálogo. */
+/* ============================================================================
+ * 7. Modal de detalhes (<dialog>) e tooltip flutuante dos gráficos
+ * ============================================================================ */
 dialog { width: min(870px, calc(100vw - 28px)); max-height: calc(100vh - 32px); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ink); padding: 1.15rem; }
 dialog::backdrop { background: var(--backdrop); }
 .dialog-head { display: flex; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
@@ -408,7 +441,9 @@ dialog::backdrop { background: var(--backdrop); }
 .source-links span { display: block; margin-top: .12rem; color: var(--muted); }
 .tooltip { position: fixed; z-index: 10; padding: .55rem .68rem; background: var(--ink); color: var(--paper); max-width: min(315px, 90vw); border-radius: 3px; box-shadow: 0 4px 12px var(--backdrop); font-size: .87rem; white-space: pre-line; line-height: 1.4; }
 
-/* Adapta a distribuição dos blocos e controles às larguras menores. */
+/* ============================================================================
+ * 8. Responsividade e suporte a modo de alto contraste (forced-colors)
+ * ============================================================================ */
 @media (max-width: 1170px) {
   .headline-break { display: none; }
 }
@@ -456,7 +491,6 @@ dialog::backdrop { background: var(--backdrop); }
   .plot.network svg { min-width: 590px; }
 }
 
-/* Ajusta o foco e os controles quando o sistema força cores de alto contraste. */
 @media (forced-colors: active) {
   select, [data-theme="dark"] select { appearance: auto; background-image: none; padding-inline-end: .62rem; }
   .legend i, .plot svg { forced-color-adjust: none; }
@@ -468,6 +502,10 @@ dialog::backdrop { background: var(--backdrop); }
 </head>
 <body>
   <a class="skip-link" href="#painel">Ir ao painel</a>
+
+  <!-- ========================================================================
+       Cabeçalho principal: identidade, alternador de tema (sol/lua) e atalhos
+       ======================================================================== -->
   <header class="site-header">
     <div class="shell masthead">
       <div class="identity">Observatório <span>de preços</span></div>
@@ -486,7 +524,11 @@ dialog::backdrop { background: var(--backdrop); }
       </nav>
     </div>
   </header>
+
   <main id="painel" tabindex="-1">
+    <!-- ======================================================================
+         Introdução editorial: título principal e recorte temporal da análise
+         ====================================================================== -->
     <section class="intro" aria-labelledby="page-title">
       <div class="shell intro-inner" id="price-intro">
         <div class="intro-copy">
@@ -501,6 +543,8 @@ dialog::backdrop { background: var(--backdrop); }
           <span id="scope-uasg"></span>
         </div>
       </div>
+
+      <!-- Cabeçalho alternativo exibido quando a aba "Contratos de serviços" está ativa -->
       <div class="shell intro-inner" id="service-intro" hidden>
         <div class="intro-copy">
           <p class="eyebrow">Compras públicas</p>
@@ -511,6 +555,7 @@ dialog::backdrop { background: var(--backdrop); }
     </section>
 
     <div class="shell">
+      <!-- Navegação entre as 4 visões coordenadas do painel -->
       <nav class="views" aria-label="Visões do painel">
         <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
         <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
@@ -520,59 +565,106 @@ dialog::backdrop { background: var(--backdrop); }
 
       <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
       <p id="loading" role="status">Carregando dados e gráficos…</p>
+
+      <!-- ====================================================================
+           Painel principal de preços (Entre universidades, Histórico e Cobertura)
+           ==================================================================== -->
       <div id="dashboard" class="dashboard-layout" hidden>
-        <!-- Reúne os controles compartilhados pelas visualizações e pela tabela. -->
+        <!-- Barra de filtros compartilhada entre todos os gráficos e a tabela -->
         <section class="filters" aria-label="Filtros da análise">
           <div class="filter-quick">
             <label class="search-field">Buscar item ou código
               <input type="search" id="search-filter" placeholder="Ex. açúcar" autocomplete="off">
             </label>
-            <label id="year-field">Ano <select id="year-filter"></select></label>
-            <label id="category-field">Categoria <select id="category-filter" aria-describedby="category-help"></select></label>
+            <label id="year-field">Ano
+              <select id="year-filter"></select>
+            </label>
+            <label id="category-field">Categoria
+              <select id="category-filter" aria-describedby="category-help"></select>
+            </label>
           </div>
           <button type="button" class="secondary-button" id="toggle-filters" aria-expanded="false" aria-controls="extra-filters">Mais filtros</button>
           <button type="button" class="secondary-button" id="reset-filters">Limpar filtros</button>
+
           <div class="filter-extra" id="extra-filters" hidden>
             <div class="filter-grid">
-              <label id="class-field">Classe dentro da categoria <select id="class-filter" aria-describedby="category-help"></select></label>
-              <label id="institution-field">Universidade de referência <select id="institution-filter"></select></label>
-              <label id="state-field">Estado da referência <select id="state-filter"></select></label>
-              <label id="type-field" hidden>Tipo de preço <select id="type-filter"></select></label>
-              <label id="coverage-field" hidden>Situação na base <select id="coverage-filter"></select></label>
-              <label id="unit-field">Unidade de fornecimento <select id="unit-filter"></select></label>
-              <label id="quality-field">Revisão de preços <select id="quality-filter"><option value="">Todas as comparações</option><option value="usable">Com mediana</option><option value="pending">Em revisão</option><option value="documented">Validação documental</option></select></label>
-              <label id="strength-field" class="checkbox"><input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades</label>
+              <label id="class-field">Classe dentro da categoria
+                <select id="class-filter" aria-describedby="category-help"></select>
+              </label>
+              <label id="institution-field">Universidade de referência
+                <select id="institution-filter"></select>
+              </label>
+              <label id="state-field">Estado da referência
+                <select id="state-filter"></select>
+              </label>
+              <label id="type-field" hidden>Tipo de preço
+                <select id="type-filter"></select>
+              </label>
+              <label id="coverage-field" hidden>Situação na base
+                <select id="coverage-filter"></select>
+              </label>
+              <label id="unit-field">Unidade de fornecimento
+                <select id="unit-filter"></select>
+              </label>
+              <label id="quality-field">Revisão de preços
+                <select id="quality-filter">
+                  <option value="">Todas as comparações</option>
+                  <option value="usable">Com mediana</option>
+                  <option value="pending">Em revisão</option>
+                  <option value="documented">Validação documental</option>
+                </select>
+              </label>
+              <label id="strength-field" class="checkbox">
+                <input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades
+              </label>
             </div>
             <p id="category-help" class="filter-help">A categoria reúne classes de material. Por exemplo, em Alimentos e bebidas você encontra a classe Frutas, verduras e legumes.</p>
           </div>
+
           <div id="active-filters" class="chips" aria-label="Filtros aplicados" hidden></div>
         </section>
 
         <div class="dashboard-main">
+          <!-- Indicadores numéricos (KPIs) e notas de leitura -->
           <section class="metrics" id="metrics" aria-label="Indicadores da seleção" aria-live="polite"></section>
           <p class="reading-note" id="chart-note"></p>
           <p class="reading-note price-review-note" id="price-review-note" aria-live="polite" hidden></p>
-          <p class="chart-help"><span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span> <a href="#registros">Ir para os dados em tabela</a>.</p>
+          <p class="chart-help">
+            <span id="chart-keyboard">Nos gráficos, use Tab para entrar, as setas para navegar e Enter para filtrar.</span>
+            <a href="#registros">Ir para os dados em tabela</a>.
+          </p>
 
-          <!-- Os contêineres recebem os gráficos de comparação renderizados pelo D3. -->
+          <!-- Contêineres dos gráficos D3 de comparação (Entre universidades e Histórico) -->
           <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
             <article class="card" id="time-card">
-              <h2>Diferenças ao longo do tempo</h2><p>Mediana das diferenças percentuais por mês.</p>
+              <h2>Diferenças ao longo do tempo</h2>
+              <p>Mediana das diferenças percentuais por mês.</p>
               <div class="plot" id="time-chart"></div>
             </article>
+
             <article class="card" id="class-card">
-              <h2>Comparações por classe</h2><p>Até sete classes com mais comparações na seleção.</p>
+              <h2>Comparações por classe</h2>
+              <p>Até sete classes com mais comparações na seleção.</p>
               <div class="plot" id="class-chart"></div>
             </article>
+
             <article class="card" id="scatter-card">
-              <h2>Quantidade e diferença de preço</h2><p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
+              <h2>Quantidade e diferença de preço</h2>
+              <p>Cada ponto é uma comparação. A quantidade usa escala logarítmica.</p>
               <div class="plot" id="scatter-chart"></div>
-              <div class="legend"><span><i class="legend-down" aria-hidden="true"></i>Abaixo de 0%</span><span><i class="legend-zero" aria-hidden="true"></i>Igual a 0%</span><span><i class="legend-up" aria-hidden="true"></i>Acima de 0%</span></div>
+              <div class="legend">
+                <span><i class="legend-down" aria-hidden="true"></i>Abaixo de 0%</span>
+                <span><i class="legend-zero" aria-hidden="true"></i>Igual a 0%</span>
+                <span><i class="legend-up" aria-hidden="true"></i>Acima de 0%</span>
+              </div>
             </article>
+
             <article class="card" id="heat-card">
-              <h2>Classe e ano</h2><p>Mapa de calor da mediana das diferenças em cada célula.</p>
+              <h2>Classe e ano</h2>
+              <p>Mapa de calor da mediana das diferenças em cada célula.</p>
               <div class="plot" id="heat-chart"></div>
             </article>
+
             <article class="card wide" id="map-card">
               <h2>De onde vêm as referências?</h2>
               <p>Estados das unidades compradoras usadas como referência. A lista e o mapa mostram quantas comparações usam pelo menos uma referência do estado.</p>
@@ -581,38 +673,62 @@ dialog::backdrop { background: var(--backdrop); }
                 <div id="map-summary" class="map-summary"></div>
               </div>
             </article>
+
             <article class="card wide" id="network-card">
-              <h2>Quem sustenta as comparações?</h2><p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
+              <h2>Quem sustenta as comparações?</h2>
+              <p>Rede das classes e universidades com mais comparações. Uma comparação pode ligar a mais de uma universidade.</p>
               <div class="plot network" id="network-chart"></div>
             </article>
           </section>
 
-          <!-- Reúne os gráficos usados na visão de cobertura e triagem. -->
+          <!-- Contêineres dos gráficos D3 da aba "Cobertura e triagem" -->
           <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
             <article class="card">
-              <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
+              <h2>Cobertura por ano do preço</h2>
+              <p>Observações incluídas, excluídas e sem valor observado.</p>
               <div class="plot" id="coverage-chart"></div>
-              <div class="legend"><span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span><span><i style="--swatch:var(--above)" aria-hidden="true"></i>Excluída com preço</span><span><i style="--swatch:var(--zero)" aria-hidden="true"></i>Sem preço</span></div>
+              <div class="legend">
+                <span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span>
+                <span><i style="--swatch:var(--above)" aria-hidden="true"></i>Excluída com preço</span>
+                <span><i style="--swatch:var(--zero)" aria-hidden="true"></i>Sem preço</span>
+              </div>
             </article>
+
             <article class="card">
-              <h2>Encaminhamento dos itens sem preço</h2><p>Vínculos de evidência encontrados na coleta e no Portal.</p>
+              <h2>Encaminhamento dos itens sem preço</h2>
+              <p>Vínculos de evidência encontrados na coleta e no Portal.</p>
               <div class="plot" id="triage-chart"></div>
             </article>
           </section>
 
-          <!-- A tabela recebe os registros filtrados e permite exportar a seleção. -->
+          <!-- Tabela paginada dos registros filtrados + exportação CSV -->
           <section class="card wide records" id="registros" aria-labelledby="results-title" tabindex="-1">
             <div class="records-head">
-              <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
+              <div>
+                <h2 id="results-title">Comparações da seleção</h2>
+                <p id="record-count" aria-live="polite"></p>
+              </div>
               <div class="table-controls">
-                <label id="records-field" hidden>Mostrar <select id="records-view"><option value="coverage">Base e exclusões</option><option value="triage">Fila de revisão</option></select></label>
-                <label>Ordenar por <select id="sort-filter"></select></label>
+                <label id="records-field" hidden>Mostrar
+                  <select id="records-view">
+                    <option value="coverage">Base e exclusões</option>
+                    <option value="triage">Fila de revisão</option>
+                  </select>
+                </label>
+                <label>Ordenar por
+                  <select id="sort-filter"></select>
+                </label>
                 <button type="button" class="secondary-button" id="download">Baixar CSV</button>
               </div>
             </div>
+
             <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela da seleção">
-              <table aria-labelledby="results-title"><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+              <table aria-labelledby="results-title">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
             </div>
+
             <div class="pagination">
               <button type="button" class="secondary-button" id="previous-page">Anterior</button>
               <span id="page-label" aria-live="polite" aria-atomic="true"></span>
@@ -622,37 +738,57 @@ dialog::backdrop { background: var(--backdrop); }
         </div>
       </div>
 
+      <!-- ====================================================================
+           Aba "Contratos de serviços": rede bipartida (services.js) e tabela
+           ==================================================================== -->
       <section id="service-network" aria-labelledby="service-title" hidden>
         <section class="filters service-filters" aria-label="Filtros dos contratos de serviços">
           <label>Buscar serviço, fornecedor ou contrato
             <input type="search" id="service-search" placeholder="Ex. vigilância, CNPJ ou CATSER" autocomplete="off">
           </label>
           <label>Ano da assinatura
-            <select id="service-year"><option value="">Todos</option></select>
+            <select id="service-year">
+              <option value="">Todos</option>
+            </select>
           </label>
           <button type="button" class="secondary-button" id="service-reset">Limpar filtros</button>
         </section>
+
         <div class="metrics service-metrics" aria-label="Totais da seleção">
           <div class="metric"><span>Contratos</span><strong id="service-contract-count"></strong></div>
           <div class="metric"><span>Fornecedores</span><strong id="service-supplier-count"></strong></div>
           <div class="metric"><span>Serviços agrupados</span><strong id="service-group-count"></strong></div>
         </div>
+
         <section class="card" aria-labelledby="service-title">
           <h2 id="service-title">Quem a UFC contratou para cada serviço?</h2>
           <p id="service-chart-help">O valor em cada serviço soma os valores finais dos contratos no recorte, uma vez por contrato dentro de cada grupo. A espessura de cada ligação indica quantos contratos ela reúne. Selecione um serviço, fornecedor ou ligação para consultar os registros. Use Tab e as setas para percorrer o grafo e Enter para selecionar.</p>
           <div id="service-chart" class="plot network"></div>
         </section>
+
         <section class="card records" id="servicos-registros" aria-labelledby="service-records-title" tabindex="-1">
           <div class="records-head">
-            <div><h2 id="service-records-title">Itens por contrato</h2><p id="service-record-count" aria-live="polite"></p></div>
+            <div>
+              <h2 id="service-records-title">Itens por contrato</h2>
+              <p id="service-record-count" aria-live="polite"></p>
+            </div>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Itens e contratos da seleção">
             <table aria-labelledby="service-records-title">
-              <thead><tr><th scope="col">Serviço</th><th scope="col">Fornecedor</th><th scope="col">Contrato</th><th scope="col">Assinatura</th><th scope="col">Fonte</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Serviço</th>
+                  <th scope="col">Fornecedor</th>
+                  <th scope="col">Contrato</th>
+                  <th scope="col">Assinatura</th>
+                  <th scope="col">Fonte</th>
+                </tr>
+              </thead>
               <tbody id="service-records"></tbody>
             </table>
           </div>
         </section>
+
         <section id="servicos-metodologia" class="method" aria-labelledby="service-method-title">
           <h2 id="service-method-title">De onde vêm as ligações</h2>
           <p id="service-scope"></p>
@@ -662,27 +798,58 @@ dialog::backdrop { background: var(--backdrop); }
         </section>
       </section>
 
+      <!-- ====================================================================
+           Seção de metodologia, ressalvas e rastreabilidade dos snapshots
+           ==================================================================== -->
       <section id="metodologia" class="method" aria-labelledby="method-title">
         <h2 id="method-title">Como ler os dados</h2>
         <div class="method-grid">
-          <div><h3>Comparações de preço</h3><p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p></div>
-          <div><h3>Revisão de unidades e escala</h3><p>Uma apresentação divergente nos documentos deixa o registro fora da mediana. Se os preços na mesma unidade ainda divergirem em 100 vezes ou mais dentro da amostra, a comparação fica em revisão. Os valores originais ficam disponíveis nos detalhes.</p></div>
-          <div><h3>Unidades de fornecimento</h3><p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p></div>
-          <div><h3>Tamanho e alcance da amostra</h3><p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p></div>
-          <div><h3>Cobertura e contratos</h3><p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p><p id="coverage-scope" hidden></p></div>
+          <div>
+            <h3>Comparações de preço</h3>
+            <p>A diferença é 100 × (preço da UFC ÷ mediana de referência − 1). Cada comparação usa registros do mesmo tipo de preço. No histórico, a referência é a mediana do período anterior para o grupo correspondente. Um valor de +100% equivale ao dobro da referência. Os valores são nominais.</p>
+          </div>
+          <div>
+            <h3>Revisão de unidades e escala</h3>
+            <p>Uma apresentação divergente nos documentos deixa o registro fora da mediana. Se os preços na mesma unidade ainda divergirem em 100 vezes ou mais dentro da amostra, a comparação fica em revisão. Os valores originais ficam disponíveis nos detalhes.</p>
+          </div>
+          <div>
+            <h3>Unidades de fornecimento</h3>
+            <p>O filtro reúne grafias equivalentes e permite selecionar embalagens e pacotes de mesma medida declarada. Os preços continuam vinculados à apresentação de origem. O detalhe e o CSV registram a unidade publicada pela fonte.</p>
+          </div>
+          <div>
+            <h3>Tamanho e alcance da amostra</h3>
+            <p>As referências vêm de resultados oficiais já disponíveis no projeto. Uma comparação pode aparecer em vários estados, conforme a localização das unidades compradoras. O mapa mede a cobertura da amostra. As diferenças orientam a revisão documental.</p>
+          </div>
+          <div>
+            <h3>Cobertura e contratos</h3>
+            <p>Quando a data do preço está ausente, a observação permanece em “Sem ano”. A cobertura do Portal é parcial. A triagem separa preço homologado de valor unitário contratual e indica quando o total foi calculado.</p>
+            <p id="coverage-scope" hidden></p>
+          </div>
         </div>
-        <details><summary>Snapshots e fontes</summary><div id="audit-sources"></div></details>
+        <details>
+          <summary>Snapshots e fontes</summary>
+          <div id="audit-sources"></div>
+        </details>
       </section>
     </div>
   </main>
 
-  <!-- O painel preenche o diálogo com a composição da amostra e os dados de origem. -->
+  <!-- Modal acessível de detalhes de evidência e tooltip compartilhado pelos gráficos D3 -->
   <dialog id="detail-dialog" aria-labelledby="detail-title">
-    <div class="dialog-head"><h2 id="detail-title">Detalhe do registro</h2><form method="dialog"><button class="secondary-button" id="close-dialog">Fechar</button></form></div>
+    <div class="dialog-head">
+      <h2 id="detail-title">Detalhe do registro</h2>
+      <form method="dialog">
+        <button class="secondary-button" id="close-dialog">Fechar</button>
+      </form>
+    </div>
     <div id="detail-body"></div>
   </dialog>
   <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
-  <footer class="site-footer"><div class="shell">Universidade Federal do Ceará · Visualização de Dados</div></footer>
+
+  <footer class="site-footer">
+    <div class="shell">Universidade Federal do Ceará · Visualização de Dados</div>
+  </footer>
+
   <!-- D3 license
 Copyright 2010-2023 Mike Bostock
 
@@ -704,36 +871,82 @@ THIS SOFTWARE.
 </script>
 <script>"use strict";
 
-// Centraliza rótulos, filtros e agregações usados pela tabela e pelos gráficos.
+/**
+ * ============================================================================
+ * DashboardModel — Camada de dados, formatação, filtros e agregações
+ * ============================================================================
+ * Responsabilidade:
+ *   Fornecer funções puras de formatação (moeda, percentuais, datas, rótulos
+ *   CATMAT), filtragem cruzada (`filter`), agregação geográfica por UF
+ *   (`stateCoverage`), construção do grafo bipartido (`network`), links
+ *   oficiais (`sourceLinks`) e exportação segura para CSV (`csv`).
+ *
+ *   Os gráficos em `charts.js` e o controlador em `app.js` consomem este módulo
+ *   para manter a lógica de negócio separada da renderização SVG/DOM.
+ */
 const DashboardModel = (catalog => {
+  // --------------------------------------------------------------------------
+  // Formatadores numéricos em padrão brasileiro (pt-BR)
+  // --------------------------------------------------------------------------
   const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const precise = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
   const compact = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
+
+  // --------------------------------------------------------------------------
+  // Dicionários de rótulos amigáveis (grupos CATMAT, classes, tipos e motivos)
+  // --------------------------------------------------------------------------
   const friendlyGroups = {
-    "41": "Climatização e refrigeração", "58": "Comunicação", "61": "Energia e materiais elétricos",
-    "64": "Medicamentos e produtos biológicos", "65": "Saúde, odontologia e veterinária",
-    "66": "Laboratório e instrumentos", "68": "Produtos químicos", "70": "Informática",
-    "71": "Mobiliário", "72": "Utensílios domésticos", "73": "Equipamentos de cozinha",
-    "75": "Material de escritório", "78": "Esporte e lazer", "79": "Limpeza",
-    "84": "Vestuário e equipamentos individuais", "85": "Higiene", "89": "Alimentos e bebidas",
+    "41": "Climatização e refrigeração",
+    "58": "Comunicação",
+    "61": "Energia e materiais elétricos",
+    "64": "Medicamentos e produtos biológicos",
+    "65": "Saúde, odontologia e veterinária",
+    "66": "Laboratório e instrumentos",
+    "68": "Produtos químicos",
+    "70": "Informática",
+    "71": "Mobiliário",
+    "72": "Utensílios domésticos",
+    "73": "Equipamentos de cozinha",
+    "75": "Material de escritório",
+    "78": "Esporte e lazer",
+    "79": "Limpeza",
+    "84": "Vestuário e equipamentos individuais",
+    "85": "Higiene",
+    "89": "Alimentos e bebidas",
   };
+
   const shortClasses = {
-    "6515": "Suprimentos médicos", "6520": "Odontologia", "6550": "Diagnóstico in vitro",
-    "6640": "Laboratório", "6810": "Produtos químicos", "7010": "Computadores",
-    "7090": "Suprimentos de informática", "8915": "Frutas e vegetais", "8950": "Condimentos",
+    "6515": "Suprimentos médicos",
+    "6520": "Odontologia",
+    "6550": "Diagnóstico in vitro",
+    "6640": "Laboratório",
+    "6810": "Produtos químicos",
+    "7010": "Computadores",
+    "7090": "Suprimentos de informática",
+    "8915": "Frutas e vegetais",
+    "8950": "Condimentos",
   };
+
   const types = {
-    homologado: "Homologado", praticado_pesquisa_preco: "Pesquisa de preços",
-    contratual_portal: "Contratual · Portal", total_item_licitado_portal: "Total licitado · Portal",
+    homologado: "Homologado",
+    praticado_pesquisa_preco: "Pesquisa de preços",
+    contratual_portal: "Contratual · Portal",
+    total_item_licitado_portal: "Total licitado · Portal",
     unavailable: "Sem preço observado",
   };
+
   const coverageNames = {
-    included: "Incluída", excluded_priced: "Excluída com preço", missing: "Sem preço",
+    included: "Incluída",
+    excluded_priced: "Excluída com preço",
+    missing: "Sem preço",
   };
+
   const triageNames = {
-    triage_ready: "Na fila de revisão", evidence_needs_review: "Evidência a conferir",
+    triage_ready: "Na fila de revisão",
+    evidence_needs_review: "Evidência a conferir",
     no_linked_evidence: "Sem evidência vinculada",
   };
+
   const reasons = {
     missing_or_nonpositive_price: "Preço ausente ou não positivo",
     identity_or_provenance_missing: "Identidade ou origem insuficiente",
@@ -762,13 +975,20 @@ const DashboardModel = (catalog => {
     tender_total_context_only: "Total da licitação disponível para contexto",
     compras_item_status_conflict: "Situação do item diverge do resultado",
   };
+
+  // --------------------------------------------------------------------------
+  // Utilitários de formatação, normalização textual e acesso ao catálogo
+  // --------------------------------------------------------------------------
   const number = value => value == null ? "—" : decimal.format(value);
   const money = value => value == null ? "—" : "R$ " + precise.format(value);
   const pct = value => value == null ? "—" : (value > 0 ? "+" : "") + number(value) + "%";
   const sign = value => value > 0 ? "up" : value < 0 ? "down" : "neutral";
   const norm = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("pt-BR").trim();
-  const readable = value => value.toLocaleLowerCase("pt-BR").replace(/^\p{L}/u, letter =>
-    letter.toLocaleUpperCase("pt-BR")).replace(/\btic\b/gu, "TIC").replace(/\s+/gu, " ");
+  const readable = value => value.toLocaleLowerCase("pt-BR")
+    .replace(/^\p{L}/u, letter => letter.toLocaleUpperCase("pt-BR"))
+    .replace(/\btic\b/gu, "TIC")
+    .replace(/\s+/gu, " ");
+
   const categoryCode = code => catalog.classes[code]?.[0] || "unknown";
   const categoryName = code => friendlyGroups[code] ||
     (catalog.groups[code] ? readable(catalog.groups[code]) : "Sem categoria de material");
@@ -780,74 +1000,141 @@ const DashboardModel = (catalog => {
   const displayYear = value => value || "Sem ano";
   const scopeYear = row => row.year || "unknown";
   const labelForYear = value => value === "unknown" ? "Sem ano" : value;
+
+  // Endereços oficiais usados para montar links de auditoria nos detalhes do item
   const purchaseSearch = "https://www.gov.br/compras/pt-br/acesso-a-informacao/consulta-detalhada/consulta-detalhada";
   const priceSearch = "https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/pesquisa-de-precos/pesquisa-de-precos/";
   const catalogSearch = "https://catalogo.compras.gov.br/cnbs-web/busca";
   const transparency = "https://portaldatransparencia.gov.br";
 
-  // Organiza as origens que podem ser abertas para conferir o registro.
+  // --------------------------------------------------------------------------
+  // Links públicos de rastreabilidade (PNCP, Compras.gov.br, Portal da Transparência)
+  // --------------------------------------------------------------------------
   function sourceLinks(row) {
     const parts = /^(\d{6})\d{2}(\d{5})(\d{4})$/.exec(row.purchase || "");
-    const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17)) ?
-      Number(row.item.slice(17)) : null;
+    const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17))
+      ? Number(row.item.slice(17))
+      : null;
     const purchaseFilter = parts ? `UASG ${parts[1]} · compra ${parts[2]}/${parts[3]}` : null;
     const code = row.catmat || row.catalog;
     const catalogFilter = code ? (row.catmat ? "CATMAT " : "Código de catálogo ") + code : null;
     const archive = row.raw?.endsWith(".zip") || row.source?.startsWith(transparency + "/download-de-dados/");
     const links = [];
+
     if (row.type === "contratual_portal") {
       const contract = /^(\d{5})(\d{4})$/.exec(row.contract || "");
       const number = contract ? contract[1] + "/" + contract[2] : row.contract;
-      links.push([transparency + "/contratos/consulta", "Consultar contrato no Portal da Transparência",
-        number ? "Use o filtro Número contrato com " + number + " e selecione o órgão." : "Use os filtros Órgão e Período assinatura contrato."]);
+      links.push([
+        transparency + "/contratos/consulta",
+        "Consultar contrato no Portal da Transparência",
+        number
+          ? "Use o filtro Número contrato com " + number + " e selecione o órgão."
+          : "Use os filtros Órgão e Período assinatura contrato.",
+      ]);
     } else if (row.type === "total_item_licitado_portal") {
-      links.push([transparency + "/licitacoes/consulta", "Consultar licitação no Portal da Transparência",
-        parts ? `Use o filtro Número da Licitação com ${parts[2]}/${parts[3]} e selecione o órgão.` : "Use os filtros Órgão e Número da Licitação."]);
+      links.push([
+        transparency + "/licitacoes/consulta",
+        "Consultar licitação no Portal da Transparência",
+        parts
+          ? `Use o filtro Número da Licitação com ${parts[2]}/${parts[3]} e selecione o órgão.`
+          : "Use os filtros Órgão e Número da Licitação.",
+      ]);
     }
+
     const control = /^(\d{14})-1-(\d{6,})\/(\d{4})$/.exec(row.pncp || "");
     if (control) {
-      links.push([`https://pncp.gov.br/app/editais/${control[1]}/${control[3]}/${Number(control[2])}`,
-        "Abrir compra no PNCP", row.pncpItem ? `Na seção Itens, procure o item nº ${row.pncpItem}.` :
-          item ? `Na seção Itens, confira o item nº ${item} do Compras.gov.br pela descrição.` : "Na seção Itens, procure pela descrição."]);
+      links.push([
+        `https://pncp.gov.br/app/editais/${control[1]}/${control[3]}/${Number(control[2])}`,
+        "Abrir compra no PNCP",
+        row.pncpItem
+          ? `Na seção Itens, procure o item nº ${row.pncpItem}.`
+          : item
+            ? `Na seção Itens, confira o item nº ${item} do Compras.gov.br pela descrição.`
+            : "Na seção Itens, procure pela descrição.",
+      ]);
     } else if (links.length === 0) {
-      links.push([purchaseSearch, "Consultar compra no Compras.gov.br",
-        [purchaseFilter, item ? "item nº " + item : null].filter(Boolean).join(" · ")]);
+      links.push([
+        purchaseSearch,
+        "Consultar compra no Compras.gov.br",
+        [purchaseFilter, item ? "item nº " + item : null].filter(Boolean).join(" · "),
+      ]);
     }
+
     if (row.type === "praticado_pesquisa_preco" || row.source?.includes("/pesquisa_precos/")) {
-      links.push([priceSearch, "Consultar Pesquisa de Preços",
-        catalogFilter ? "Em Pesquisa de Preços em Dados Abertos, busque " + catalogFilter + "." : "Em Pesquisa de Preços em Dados Abertos, busque pela descrição."]);
+      links.push([
+        priceSearch,
+        "Consultar Pesquisa de Preços",
+        catalogFilter
+          ? "Em Pesquisa de Preços em Dados Abertos, busque " + catalogFilter + "."
+          : "Em Pesquisa de Preços em Dados Abertos, busque pela descrição.",
+      ]);
     }
-    if (catalogFilter) links.push([catalogSearch, "Buscar no catálogo do Compras.gov.br", "Pesquise por " + catalogFilter + "."]);
+
+    if (catalogFilter) {
+      links.push([catalogSearch, "Buscar no catálogo do Compras.gov.br", "Pesquise por " + catalogFilter + "."]);
+    }
+
     if (row.source) {
       const api = new URL(row.source);
       let label = archive ? "Baixar arquivo mensal da fonte (ZIP)" : "Abrir endereço da API de origem";
       if (api.hostname === "dadosabertos.compras.gov.br" && parts && api.pathname.startsWith("/modulo-contratacoes/")) {
-        api.search = new URLSearchParams({ tipo: "idCompra", codigo: row.purchase, ...(item ? { idCompraItem: row.item } : {}) });
+        api.search = new URLSearchParams({
+          tipo: "idCompra",
+          codigo: row.purchase,
+          ...(item ? { idCompraItem: row.item } : {}),
+        });
         label = item ? "Consultar item na API (JSON)" : "Consultar compra na API (JSON)";
-      } else if (api.hostname === "dadosabertos.compras.gov.br" && api.pathname === "/modulo-pesquisa-preco/1_consultarMaterial" && row.catmat) {
-        api.search = new URLSearchParams({ tipo: "codigoItemCatalogo", codigo: row.catmat, ...(parts ? { idCompra: row.purchase } : {}) });
+      } else if (
+        api.hostname === "dadosabertos.compras.gov.br" &&
+        api.pathname === "/modulo-pesquisa-preco/1_consultarMaterial" &&
+        row.catmat
+      ) {
+        api.search = new URLSearchParams({
+          tipo: "codigoItemCatalogo",
+          codigo: row.catmat,
+          ...(parts ? { idCompra: row.purchase } : {}),
+        });
         label = "Consultar preços na API (JSON)";
       }
-      const archiveHint = !archive ? null : api.hostname === "portaldatransparencia.gov.br" ?
-        "Arquivo de dados do Portal da Transparência." : "Arquivo de dados abertos do Compras.gov.br.";
+      const archiveHint = !archive
+        ? null
+        : api.hostname === "portaldatransparencia.gov.br"
+          ? "Arquivo de dados do Portal da Transparência."
+          : "Arquivo de dados abertos do Compras.gov.br.";
       links.push([api.href, label, archiveHint]);
     }
+
     return links;
   }
+
+  // --------------------------------------------------------------------------
+  // Filtragem cruzada (cross-filtering) compartilhada entre gráficos e tabela
+  // --------------------------------------------------------------------------
   const searchText = row => norm([
     row.description, row.catmat, row.catalog, row.item, row.purchase, row.model, row.contract,
     classLabel(row.classCode), categoryName(categoryCode(row.classCode)),
   ].join(" "));
+
   const names = {
-    year: "Ano", classCode: "Classe", institution: "Referência", type: "Tipo de preço", unit: "Unidade",
-    category: "Categoria", state: "Estado da referência",
-    period: "Mês", product: "Produto", coverage: "Cobertura", triage: "Triagem", strong: "Amostra",
+    year: "Ano",
+    classCode: "Classe",
+    institution: "Referência",
+    type: "Tipo de preço",
+    unit: "Unidade",
+    category: "Categoria",
+    state: "Estado da referência",
+    period: "Mês",
+    product: "Produto",
+    coverage: "Cobertura",
+    triage: "Triagem",
+    strong: "Amostra",
     quality: "Revisão de preços",
   };
+
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
 
-  // Aplica os filtros à seleção mantendo os valores de comparação calculados na análise.
+  // Aplica todos os filtros ativos preservando as medianas originais de cada comparação.
   function filter(rows, filters) {
     const query = norm(filters.query);
     return rows.filter(row =>
@@ -862,16 +1149,25 @@ const DashboardModel = (catalog => {
       (!filters.product || row.product === filters.product) &&
       (!filters.coverage || row.coverage === filters.coverage) &&
       (!filters.triage || row.triage === filters.triage) &&
-      (!filters.quality || (filters.quality === "documented" ? Boolean(row.documentaryValidation) :
-        (filters.quality === "pending") === (row.delta == null))) &&
+      (!filters.quality || (
+        filters.quality === "documented"
+          ? Boolean(row.documentaryValidation)
+          : (filters.quality === "pending") === (row.delta == null)
+      )) &&
       (!filters.strong || sampleLarge(row)) &&
-      (!query || searchText(row).includes(query)));
+      (!query || searchText(row).includes(query))
+    );
   }
 
-  // Conta comparações, referências e universidades distintas por estado.
+  // --------------------------------------------------------------------------
+  // Agregações para o Mapa do Brasil e para a Rede Bipartida (Classes × UFs/Universidades)
+  // --------------------------------------------------------------------------
+
+  // Conta comparações, referências distintas e universidades por UF para alimentar o mapa coroplético.
   function stateCoverage(rows, filters) {
     const states = new Map();
     let unlocated = 0;
+
     for (const row of rows) {
       for (const ref of row.members) {
         if (!matchReference(ref, filters)) continue;
@@ -879,30 +1175,44 @@ const DashboardModel = (catalog => {
           unlocated++;
           continue;
         }
-        if (!states.has(ref.uf)) states.set(ref.uf, {
-          uf: ref.uf, comparisons: new Set(), references: new Set(), universities: new Set(),
-        });
+        if (!states.has(ref.uf)) {
+          states.set(ref.uf, {
+            uf: ref.uf,
+            comparisons: new Set(),
+            references: new Set(),
+            universities: new Set(),
+          });
+        }
         const entry = states.get(ref.uf);
         entry.comparisons.add(row.id);
         entry.references.add(ref.id);
         entry.universities.add(ref.institution);
       }
     }
-    const entries = [...states.values()].map(entry => ({
-      uf: entry.uf, comparisons: entry.comparisons.size,
-      references: entry.references.size, universities: entry.universities.size,
-    })).sort((a, b) => b.comparisons - a.comparisons || a.uf.localeCompare(b.uf));
+
+    const entries = [...states.values()]
+      .map(entry => ({
+        uf: entry.uf,
+        comparisons: entry.comparisons.size,
+        references: entry.references.size,
+        universities: entry.universities.size,
+      }))
+      .sort((a, b) => b.comparisons - a.comparisons || a.uf.localeCompare(b.uf));
+
     return { entries, unlocated };
   }
 
-  // Conta as ligações entre classes de material e universidades na seleção.
+  // Constrói os nós (top 6 classes, top 8 universidades) e arestas para o grafo bipartido em `charts.network()`.
   function network(rows, filters) {
     const links = new Map();
     const universityCounts = new Map();
     const classCounts = new Map();
+
     rows.forEach(row => {
       classCounts.set(row.classCode, (classCounts.get(row.classCode) || 0) + 1);
-      new Set(row.members.filter(ref => matchReference(ref, filters)).map(ref => ref.institution)).forEach(institution => {
+      new Set(
+        row.members.filter(ref => matchReference(ref, filters)).map(ref => ref.institution)
+      ).forEach(institution => {
         const key = row.classCode + "/" + institution;
         universityCounts.set(institution, (universityCounts.get(institution) || 0) + 1);
         const link = links.get(key);
@@ -910,13 +1220,15 @@ const DashboardModel = (catalog => {
         else links.set(key, { classCode: row.classCode, institution, count: 1 });
       });
     });
-    const ordered = counts => [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    const ordered = counts => [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const topClasses = ordered(classCounts).slice(0, 6);
     const topUniversities = ordered(universityCounts).slice(0, 8);
     const visible = [...links.values()].filter(link =>
       topClasses.some(([code]) => code === link.classCode) &&
-      topUniversities.some(([code]) => code === link.institution));
+      topUniversities.some(([code]) => code === link.institution)
+    );
+
     return {
       classes: topClasses.filter(([code]) => visible.some(link => link.classCode === code)),
       universities: topUniversities.filter(([code]) => visible.some(link => link.institution === code)),
@@ -924,7 +1236,9 @@ const DashboardModel = (catalog => {
     };
   }
 
-  // Exporta decimais com vírgula e protege campos textuais que planilhas poderiam interpretar como fórmulas.
+  // --------------------------------------------------------------------------
+  // Exportação CSV compatível com Excel/LibreOffice (UTF-8 BOM, separador ";")
+  // --------------------------------------------------------------------------
   function csv(columns, rows) {
     const cell = value => {
       if (value == null) return "";
@@ -934,31 +1248,83 @@ const DashboardModel = (catalog => {
         return value.exact.replace(".", ",");
       }
       const text = Array.isArray(value) ? value.join(" | ") : String(value);
+      // Prefixa com apóstrofo valores iniciados por =, +, - ou @ para evitar injeção de fórmula
       return '"' + (/^[\s\u0000-\u001f]*[=+\-@]/u.test(text) ? "'" : "") + text.replaceAll('"', '""') + '"';
     };
-    return "\uFEFF" + [columns.map(col => cell(col.label)).join(";"),
-      ...rows.map(row => columns.map(col => cell(col.read(row))).join(";"))].join("\r\n");
+
+    return "\uFEFF" + [
+      columns.map(col => cell(col.label)).join(";"),
+      ...rows.map(row => columns.map(col => cell(col.read(row))).join(";")),
+    ].join("\r\n");
   }
 
   return {
-    categoryCode, categoryName, classLabel, classShort, compact, coverageNames, csv, displayYear, filter,
-    labelForYear, money, names, network, norm, number, pct, reasons, sampleLarge, scopeYear,
-    sign, sourceLinks, stateCoverage, triageNames, typeLabel,
+    categoryCode,
+    categoryName,
+    classLabel,
+    classShort,
+    compact,
+    coverageNames,
+    csv,
+    displayYear,
+    filter,
+    labelForYear,
+    money,
+    names,
+    network,
+    norm,
+    number,
+    pct,
+    reasons,
+    sampleLarge,
+    scopeYear,
+    sign,
+    sourceLinks,
+    stateCoverage,
+    triageNames,
+    typeLabel,
   };
 })(typeof DASHBOARD_DATA === "undefined" ? { classes: {}, groups: {} } : DASHBOARD_DATA.catalog);
+
 if (typeof module !== "undefined") module.exports = DashboardModel;
 </script>
 <script>"use strict";
 
-// Desenha as visualizações em SVG com D3 e envia seleções de volta aos filtros do painel.
+/**
+ * ============================================================================
+ * DashboardCharts — Módulo de visualizações em SVG usando D3.js (v7)
+ * ============================================================================
+ * Responsabilidade:
+ *   Renderizar todos os gráficos do painel (barras, série temporal, dispersão,
+ *   mapa de calor, mapa coroplético do Brasil, rede bipartida, barras
+ *   empilhadas e gráfico de rosca) em SVG via D3.js e repassar seleções
+ *   (cross-filtering) para o controlador de estado em `app.js`.
+ *
+ * Padrão geral adotado nos gráficos D3:
+ *   1. Agregação dos dados com `d3.rollup` / `d3.rollups` / `d3.median`.
+ *   2. Definição do container SVG responsivo (`frame()`) com `viewBox`.
+ *   3. Criação das escalas (linear, band, point, log, symlog, sqrt, threshold).
+ *   4. Vinculação de dados ao DOM via padrão `selectAll().data().join()`.
+ *   5. Interação unificada (`marks()`) com tooltip, clique e navegação por teclado.
+ */
 const DashboardCharts = (() => {
   const m = DashboardModel;
-  const seriesColor = "var(--data)", connectionColor = "var(--data-connection)";
+
+  // Paleta baseada em variáveis CSS (adapta-se automaticamente aos temas claro e escuro)
+  const seriesColor = "var(--data)";
+  const connectionColor = "var(--data-connection)";
   const categoryColors = [seriesColor, "var(--above)", "var(--zero)"];
+
+  // Faixas discretas da legenda do mapa coroplético por UF
   const mapLegend = [
-    ["var(--map-0)", "Sem referência"], ["var(--map-1)", "1–9"],
-    ["var(--map-2)", "10–49"], ["var(--map-3)", "50–99"], ["var(--map-4)", "100 ou mais"],
+    ["var(--map-0)", "Sem referência"],
+    ["var(--map-1)", "1–9"],
+    ["var(--map-2)", "10–49"],
+    ["var(--map-3)", "50–99"],
+    ["var(--map-4)", "100 ou mais"],
   ];
+
+  // Tooltip HTML flutuante compartilhado por todas as visualizações
   const tip = document.getElementById("tooltip");
   let tipTimer;
   const hideTooltip = () => {
@@ -967,30 +1333,48 @@ const DashboardCharts = (() => {
   };
   tip.addEventListener("pointerenter", () => clearTimeout(tipTimer));
   tip.addEventListener("pointerleave", hideTooltip);
+
+  // Cache de geometrias GeoJSON já reorientadas para a projeção esférica do D3
   const orientedMaps = new WeakMap();
+
+  // Utilitários de truncamento de rótulos e seleção D3 por ID
   const label = (value, max = 32) => value.length > max ? value.slice(0, max - 1) + "…" : value;
   const view = id => d3.select("#" + id);
 
+  // --------------------------------------------------------------------------
+  // Utilitários base de renderização SVG e acessibilidade
+  // --------------------------------------------------------------------------
+
+  // Limpa o container e exibe uma mensagem amigável quando a seleção fica vazia.
   function empty(id, message = "Sem dados para a seleção.") {
     view(id).selectAll("*").remove();
     view(id).append("p").attr("class", "empty").text(message);
   }
 
-  // Prepara o SVG com dimensões e título acessível para cada gráfico.
+  // Cria o elemento <svg> responsivo usando `viewBox` e atributos ARIA.
   function frame(id, height, title, minWidth = 286) {
     const plot = view(id);
     plot.selectAll("*").remove();
     const width = Math.max(minWidth, plot.node().clientWidth);
     const svg = plot.append("svg")
-      .attr("viewBox", [0, 0, width, height]).attr("height", height)
-      .attr("role", "group").attr("aria-label", title).attr("aria-describedby", "chart-keyboard");
+      .attr("viewBox", [0, 0, width, height])
+      .attr("height", height)
+      .attr("role", "group")
+      .attr("aria-label", title)
+      .attr("aria-describedby", "chart-keyboard");
     return { svg, width, height };
   }
 
-  // Centraliza os eventos de interação com as marcas por mouse, toque e teclado.
+  /**
+   * Centraliza toda a interatividade das marcas SVG (mouse, toque e teclado).
+   * - Aplica roving tabindex (apenas 1 marca ativa no Tab, navegação por setas).
+   * - Posiciona o tooltip sem deixá-lo vazar para fora da viewport.
+   * - Dispara `select(row)` ao clicar ou pressionar Enter/Espaço (cross-filtering).
+   */
   function marks(selection, tooltip, select) {
     const nodes = selection.nodes();
     let tabStop = nodes[0];
+
     const reveal = (text, x, y) => {
       clearTimeout(tipTimer);
       tip.textContent = text;
@@ -1000,8 +1384,12 @@ const DashboardCharts = (() => {
       tip.style.left = left + "px";
       tip.style.top = top + "px";
     };
-    return selection.classed("mark", true).attr("role", "button")
-      .attr("tabindex", (_, i) => i === 0 ? 0 : -1).attr("aria-label", tooltip)
+
+    return selection
+      .classed("mark", true)
+      .attr("role", "button")
+      .attr("tabindex", (_, i) => i === 0 ? 0 : -1)
+      .attr("aria-label", tooltip)
       .on("pointerenter", (event, row) => {
         if (event.pointerType !== "touch") reveal(tooltip(row), event.clientX, event.clientY);
       })
@@ -1021,7 +1409,11 @@ const DashboardCharts = (() => {
           reveal(tooltip(row), left + width / 2, top);
         }
       })
-      .on("click", (event, row) => { event.stopPropagation(); hideTooltip(); select(row); })
+      .on("click", (event, row) => {
+        event.stopPropagation();
+        hideTooltip();
+        select(row);
+      })
       .on("keydown", function (event, row) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -1038,89 +1430,202 @@ const DashboardCharts = (() => {
       });
   }
 
+  // Helper para desenhar eixos ou linhas de grade do D3 (`d3.axisLeft` / `d3.axisBottom`).
   function axis(svg, transform, drawing, css = "axis") {
-    return svg.append("g").attr("class", css).attr("transform", transform).call(drawing);
+    return svg.append("g")
+      .attr("class", css)
+      .attr("transform", transform)
+      .call(drawing);
   }
 
+  // Helper para inserir rótulos textuais no SVG.
   function text(svg, x, y, value, css = "axis-label") {
-    return svg.append("text").attr("class", css).attr("x", x).attr("y", y).text(value);
+    return svg.append("text")
+      .attr("class", css)
+      .attr("x", x)
+      .attr("y", y)
+      .text(value);
   }
 
-  // Conta as comparações por classe de material e usa as barras como filtros.
+  // --------------------------------------------------------------------------
+  // 1. Gráfico de Barras Horizontais — Comparações por classe CATMAT
+  //    D3: `d3.rollups`, `d3.scaleLinear` (X), `d3.scaleBand` (Y), `d3.axisBottom`
+  // --------------------------------------------------------------------------
   function classBars(id, rows, apply) {
     if (!rows.length) return empty(id);
+
+    // Agrupa e ordena as 7 classes com maior volume de comparações
     const groups = d3.rollups(rows, group => group.length, r => r.classCode)
-      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0])).slice(0, 7);
+      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0]))
+      .slice(0, 7);
+
     const { svg, width, height } = frame(id, 235, "Barras de comparações por classe");
     const left = Math.min(190, Math.round(width * .40));
-    const x = d3.scaleLinear().domain([0, d3.max(groups, g => g[1])]).nice().range([left, width - 38]);
-    const y = d3.scaleBand().domain(groups.map(g => g[0])).range([8, height - 30]).padding(.28);
+
+    // Escala quantitativa (comprimento das barras) e categórica (bandas verticais)
+    const x = d3.scaleLinear()
+      .domain([0, d3.max(groups, g => g[1])])
+      .nice()
+      .range([left, width - 38]);
+    const y = d3.scaleBand()
+      .domain(groups.map(g => g[0]))
+      .range([8, height - 30])
+      .padding(.28);
+
+    // Eixo horizontal e rótulos das classes à esquerda
     axis(svg, "translate(0," + (height - 30) + ")", d3.axisBottom(x).ticks(4).tickFormat(m.number));
     groups.forEach(([code]) => {
       text(svg, left - 7, y(code) + y.bandwidth() / 2, label(m.classShort(code), left > 145 ? 23 : 16))
-        .attr("text-anchor", "end").attr("dominant-baseline", "middle");
+        .attr("text-anchor", "end")
+        .attr("dominant-baseline", "middle");
     });
-    const series = marks(svg.selectAll("g.class-mark").data(groups).join("g").attr("class", "class-mark"),
+
+    // Data join dos grupos de barras + rótulos numéricos diretos
+    const series = marks(
+      svg.selectAll("g.class-mark")
+        .data(groups)
+        .join("g")
+        .attr("class", "class-mark"),
       ([code, count]) => m.classLabel(code) + "\n" + m.number(count) + " comparações",
-      ([code]) => apply({ classCode: code }));
-    series.append("rect").attr("class", "hit").attr("x", left)
-      .attr("y", ([code]) => y(code)).attr("height", y.bandwidth()).attr("rx", 4)
-      .attr("width", ([, count]) => Math.max(x(count) - left, 1)).attr("fill", seriesColor);
-    series.append("text").attr("class", "mark-text").attr("fill", "var(--ink)")
-      .attr("x", ([, count]) => x(count) + 4).attr("y", ([code]) => y(code) + y.bandwidth() / 2)
-      .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
+      ([code]) => apply({ classCode: code })
+    );
+
+    series.append("rect")
+      .attr("class", "hit")
+      .attr("x", left)
+      .attr("y", ([code]) => y(code))
+      .attr("height", y.bandwidth())
+      .attr("rx", 4)
+      .attr("width", ([, count]) => Math.max(x(count) - left, 1))
+      .attr("fill", seriesColor);
+
+    series.append("text")
+      .attr("class", "mark-text")
+      .attr("fill", "var(--ink)")
+      .attr("x", ([, count]) => x(count) + 4)
+      .attr("y", ([code]) => y(code) + y.bandwidth() / 2)
+      .attr("dominant-baseline", "middle")
+      .text(([, count]) => m.number(count));
   }
 
-  // Agrega as comparações ao longo do tempo de acordo com a visão ativa.
+  // --------------------------------------------------------------------------
+  // 2. Gráfico de Linha — Diferenças ao longo do tempo
+  //    D3: `d3.rollup`, `d3.median`, `d3.scalePoint` (X), `d3.scaleLinear` (Y), `d3.line`
+  // --------------------------------------------------------------------------
   function timeline(id, rows, history, apply, years) {
     if (!rows.length) return empty(id);
+
     const { svg, width, height } = frame(id, 235, "Linha de medianas das diferenças por período");
     const margin = { left: 64, right: 27, top: 12, bottom: 40 };
+
+    // Na aba "Histórico" agrupa por ano; na aba "Entre universidades", por mês (AAAA-MM)
     const key = row => history ? row.year : row.date.slice(0, 7);
-    const periods = history ? years : years.flatMap(year =>
-      d3.range(1, 13).map(month => year + "-" + String(month).padStart(2, "0")));
+    const periods = history
+      ? years
+      : years.flatMap(year => d3.range(1, 13).map(month => year + "-" + String(month).padStart(2, "0")));
+
+    // Calcula contagem e mediana das diferenças percentuais por período
     const data = d3.rollup(rows, group => ({ count: group.length, value: d3.median(group, r => r.delta) }), key);
     const points = periods.map(period => ({ period, ...data.get(period) }));
     const plotted = points.filter(point => point.count);
     if (!plotted.length) return empty(id, "Seleção sem datas disponíveis.");
-    const x = d3.scalePoint().domain(periods).range([margin.left, width - margin.right]).padding(.3);
+
+    // Escalas: categórica pontual para períodos e linear para variação percentual
+    const x = d3.scalePoint()
+      .domain(periods)
+      .range([margin.left, width - margin.right])
+      .padding(.3);
     const min = Math.min(-10, d3.min(plotted, d => d.value));
     const max = Math.max(10, d3.max(plotted, d => d.value));
-    const y = d3.scaleLinear().domain([min, max]).nice().range([height - margin.bottom, margin.top]);
-    const ticks = (history ? periods : periods.filter(period =>
-      period.endsWith("-01") || (width >= 450 && period.endsWith("-07"))));
-    axis(svg, "translate(" + margin.left + ",0)",
-      d3.axisLeft(y).ticks(4).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
-    svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--outline)").attr("stroke-dasharray", "4 4");
+    const y = d3.scaleLinear()
+      .domain([min, max])
+      .nice()
+      .range([height - margin.bottom, margin.top]);
+
+    const ticks = history
+      ? periods
+      : periods.filter(period => period.endsWith("-01") || (width >= 450 && period.endsWith("-07")));
+
+    // Grade horizontal, linha de referência em 0% e eixos
+    axis(
+      svg,
+      "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).ticks(4).tickSize(-(width - margin.right - margin.left)).tickFormat(""),
+      "grid"
+    );
+    svg.append("line")
+      .attr("x1", margin.left)
+      .attr("x2", width - margin.right)
+      .attr("y1", y(0))
+      .attr("y2", y(0))
+      .attr("stroke", "var(--outline)")
+      .attr("stroke-dasharray", "4 4");
     axis(svg, "translate(" + margin.left + ",0)", d3.axisLeft(y).ticks(4).tickFormat(d => m.compact.format(d) + "%"));
-    axis(svg, "translate(0," + (height - margin.bottom) + ")",
-      d3.axisBottom(x).tickValues(ticks).tickFormat(p => history ? p : (
-        p.endsWith("-01") ? p.slice(0, 4) : "jul.")));
-    const line = d3.line().defined(d => d.count).x(d => x(d.period)).y(d => y(d.value));
-    svg.append("path").attr("d", line(points)).attr("fill", "none").attr("stroke", seriesColor).attr("stroke-width", 2);
-    const point = marks(svg.selectAll("circle.period-mark").data(plotted).join("circle")
-      .attr("class", "period-mark hit"),
+    axis(
+      svg,
+      "translate(0," + (height - margin.bottom) + ")",
+      d3.axisBottom(x).tickValues(ticks).tickFormat(p => history ? p : (p.endsWith("-01") ? p.slice(0, 4) : "jul."))
+    );
+
+    // Gerador de linha com `.defined()` para interromper o traço em meses sem dados
+    const line = d3.line()
+      .defined(d => d.count)
+      .x(d => x(d.period))
+      .y(d => y(d.value));
+    svg.append("path")
+      .attr("d", line(points))
+      .attr("fill", "none")
+      .attr("stroke", seriesColor)
+      .attr("stroke-width", 2);
+
+    // Pontos interativos sobre cada período com dados
+    const point = marks(
+      svg.selectAll("circle.period-mark")
+        .data(plotted)
+        .join("circle")
+        .attr("class", "period-mark hit"),
       d => d.period + "\nMediana: " + m.pct(d.value) + " · " + m.number(d.count) + " comparações",
-      d => apply(history ? { year: d.period } : { period: d.period, year: d.period.slice(0, 4) }));
-    point.attr("cx", d => x(d.period)).attr("cy", d => y(d.value))
-      .attr("r", 6).attr("fill", seriesColor).attr("stroke", "var(--paper)").attr("stroke-width", 1.5);
+      d => apply(history ? { year: d.period } : { period: d.period, year: d.period.slice(0, 4) })
+    );
+    point
+      .attr("cx", d => x(d.period))
+      .attr("cy", d => y(d.value))
+      .attr("r", 6)
+      .attr("fill", seriesColor)
+      .attr("stroke", "var(--paper)")
+      .attr("stroke-width", 1.5);
   }
 
-  // Posiciona as comparações individualmente para mostrar a dispersão e permitir seleção.
+  // --------------------------------------------------------------------------
+  // 3. Gráfico de Dispersão — Quantidade (ou Mediana Anterior) × Diferença %
+  //    D3: `d3.scaleLog` (X), `d3.scaleSymlog` (Y), `d3.symbol` (forma + cor)
+  // --------------------------------------------------------------------------
   function scatter(id, rows, history, apply) {
     const basis = history ? "baseline" : "quantity";
     const points = rows.filter(r => r[basis] > 0 && Number.isFinite(r.delta));
     if (!points.length) return empty(id, "Seleção sem valores positivos no eixo horizontal.");
-    const { svg, width, height } = frame(id, 267, "Dispersão entre a diferença de preço e " +
-      (history ? "a mediana anterior" : "a quantidade"));
+
+    const { svg, width, height } = frame(
+      id,
+      267,
+      "Dispersão entre a diferença de preço e " + (history ? "a mediana anterior" : "a quantidade")
+    );
     const margin = { left: 63, right: 18, top: 12, bottom: 51 };
-    const xmin = d3.min(points, d => d[basis]), xmax = d3.max(points, d => d[basis]);
-    const x = d3.scaleLog().domain([xmin / 1.14, xmax * 1.14])
+
+    // Escala logarítmica no eixo X (ordens de grandeza de 1 a 100 mil)
+    const xmin = d3.min(points, d => d[basis]);
+    const xmax = d3.max(points, d => d[basis]);
+    const x = d3.scaleLog()
+      .domain([xmin / 1.14, xmax * 1.14])
       .range([margin.left, width - margin.right]);
-    const y = d3.scaleSymlog().constant(20)
+
+    // Escala symlog no eixo Y: comporta valores negativos, zero e positivos extremos
+    const y = d3.scaleSymlog()
+      .constant(20)
       .domain([Math.min(-15, d3.min(points, d => d.delta)), Math.max(15, d3.max(points, d => d.delta))])
       .range([height - margin.bottom, margin.top]);
+
+    // Seleção de ticks legíveis sem sobreposição vertical/horizontal
     const yticks = [-100, -50, -10, 0, 10, 50, 100, 500, 2000, 10000, 50000, 100000]
       .filter(value => d3.min(y.domain()) <= value && value <= d3.max(y.domain()))
       .filter((value, _, all) => !all.some(previous => previous < value && y(previous) - y(value) < 15));
@@ -1128,115 +1633,211 @@ const DashboardCharts = (() => {
       const exponent = Math.log10(value);
       return Math.abs(exponent - Math.round(exponent)) < .000001;
     });
-    axis(svg, "translate(" + margin.left + ",0)",
-      d3.axisLeft(y).tickValues(yticks).tickSize(-(width - margin.right - margin.left)).tickFormat(""), "grid");
-    svg.append("line").attr("x1", margin.left).attr("x2", width - margin.right)
-      .attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--outline)").attr("stroke-dasharray", "4 4");
-    axis(svg, "translate(" + margin.left + ",0)",
-      d3.axisLeft(y).tickValues(yticks).tickFormat(d => m.compact.format(d) + "%"));
-    axis(svg, "translate(0," + (height - margin.bottom) + ")",
-      d3.axisBottom(x).tickValues(xticks.length ? xticks : [xmin]).tickFormat(d => m.compact.format(d)));
-    text(svg, (margin.left + width - margin.right) / 2, height - 8,
-      history ? "Mediana anterior em R$ · escala log" : "Quantidade · escala log").attr("text-anchor", "middle");
-    const series = marks(svg.selectAll("path.scatter-point").data(points).join("path")
-      .attr("class", "scatter-point hit"),
+
+    // Grade, linha de 0% e eixos
+    axis(
+      svg,
+      "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).tickValues(yticks).tickSize(-(width - margin.right - margin.left)).tickFormat(""),
+      "grid"
+    );
+    svg.append("line")
+      .attr("x1", margin.left)
+      .attr("x2", width - margin.right)
+      .attr("y1", y(0))
+      .attr("y2", y(0))
+      .attr("stroke", "var(--outline)")
+      .attr("stroke-dasharray", "4 4");
+    axis(
+      svg,
+      "translate(" + margin.left + ",0)",
+      d3.axisLeft(y).tickValues(yticks).tickFormat(d => m.compact.format(d) + "%")
+    );
+    axis(
+      svg,
+      "translate(0," + (height - margin.bottom) + ")",
+      d3.axisBottom(x).tickValues(xticks.length ? xticks : [xmin]).tickFormat(d => m.compact.format(d))
+    );
+    text(
+      svg,
+      (margin.left + width - margin.right) / 2,
+      height - 8,
+      history ? "Mediana anterior em R$ · escala log" : "Quantidade · escala log"
+    ).attr("text-anchor", "middle");
+
+    // Codificação dupla (forma + cor) para acessibilidade daltônica:
+    // triângulo para cima (acima de 0%), círculo (0%), triângulo rotacionado 180° (abaixo de 0%)
+    const series = marks(
+      svg.selectAll("path.scatter-point")
+        .data(points)
+        .join("path")
+        .attr("class", "scatter-point hit"),
       row => label(row.description || "Item", 88) + "\n" + m.pct(row.delta) + " · " +
         (history ? m.money(row.baseline) : m.number(row.quantity) + " " + (row.unit || "")),
-      row => apply({ product: row.product }));
-    const symbol = d3.symbol().size(points.length > 120 ? 42 : 78)
+      row => apply({ product: row.product })
+    );
+    const symbol = d3.symbol()
+      .size(points.length > 120 ? 42 : 78)
       .type(d => d.delta === 0 ? d3.symbolCircle : d3.symbolTriangle);
-    series.attr("transform", d => "translate(" + x(d[basis]) + "," + y(d.delta) + ")" +
-      (d.delta < 0 ? " rotate(180)" : ""))
+
+    // Opacidade reduzida (0.48) em seleções densas (> 120 pontos) para revelar concentração
+    series
+      .attr("transform", d => "translate(" + x(d[basis]) + "," + y(d.delta) + ")" + (d.delta < 0 ? " rotate(180)" : ""))
       .attr("d", symbol)
       .attr("opacity", points.length > 120 ? .48 : .8)
       .attr("fill", d => d.delta === 0 ? "var(--zero)" : d.delta > 0 ? "var(--above)" : "var(--below)")
-      .attr("stroke", "var(--paper)").attr("stroke-width", .7);
+      .attr("stroke", "var(--paper)")
+      .attr("stroke-width", .7);
   }
 
-  // Combina classe e ano para mostrar em cada célula a mediana das diferenças.
+  // --------------------------------------------------------------------------
+  // 4. Mapa de Calor — Classe × Ano (mediana das diferenças em cada célula)
+  //    D3: `d3.rollups`, `d3.rollup`, `d3.scaleBand` (X e Y), `color-mix` divergente
+  // --------------------------------------------------------------------------
   function heatmap(id, rows, apply, years) {
     if (!rows.length) return empty(id);
+
+    // Seleciona as 6 classes mais frequentes e agrega a mediana por (classe, ano)
     const classes = d3.rollups(rows, subset => subset.length, r => r.classCode)
-      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0])).slice(0, 6).map(([code]) => code);
+      .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0]))
+      .slice(0, 6)
+      .map(([code]) => code);
     const visibleYears = years.filter(year => rows.some(r => r.year === year));
-    const aggregate = d3.rollup(rows, cell => ({
-      count: cell.length, median: d3.median(cell, r => r.delta),
-    }), r => r.classCode, r => r.year);
-    const cells = classes.flatMap(code => visibleYears.map(year => ({
-      code, year, ...aggregate.get(code)?.get(year),
-    })));
+    const aggregate = d3.rollup(
+      rows,
+      cell => ({ count: cell.length, median: d3.median(cell, r => r.delta) }),
+      r => r.classCode,
+      r => r.year
+    );
+    const cells = classes.flatMap(code =>
+      visibleYears.map(year => ({ code, year, ...aggregate.get(code)?.get(year) }))
+    );
+
     const { svg, width, height } = frame(id, 267, "Mapa de calor por classe e ano");
     const left = Math.min(186, Math.round(width * .39));
+
+    // Grade matricial com `scaleBand` nos dois eixos
     const x = d3.scaleBand().domain(visibleYears).range([left, width - 8]).padding(.06);
     const y = d3.scaleBand().domain(classes).range([26, height - 38]).padding(.09);
+
+    // Escala de cor divergente interpolada via CSS `color-mix` (saturada em ±100%)
     const fill = value => {
       const side = value < 0 ? "--heat-low" : "--heat-high";
       return "color-mix(in srgb, var(--heat-neutral), var(" + side + ") " + Math.min(Math.abs(value), 100) + "%)";
     };
+
+    // Rótulos de linhas (classes) e colunas (anos)
     for (const code of classes) {
       text(svg, left - 7, y(code) + y.bandwidth() / 2, label(m.classShort(code), left > 145 ? 22 : 15))
-        .attr("text-anchor", "end").attr("dominant-baseline", "middle");
+        .attr("text-anchor", "end")
+        .attr("dominant-baseline", "middle");
     }
-    visibleYears.forEach(year => text(svg, x(year) + x.bandwidth() / 2, 15, year).attr("text-anchor", "middle"));
-    const series = svg.selectAll("g.heat-cell").data(cells).join("g")
-      .attr("class", "heat-cell").attr("transform", d => "translate(" + x(d.year) + "," + y(d.code) + ")");
-    series.append("rect").attr("class", "hit").attr("width", x.bandwidth()).attr("height", y.bandwidth())
-      .attr("rx", 4).attr("fill", d => d.count ? fill(d.median) : "var(--heat-empty)");
-    series.append("text").attr("class", "mark-text").attr("fill", "var(--ink)")
-      .attr("x", x.bandwidth() / 2).attr("y", y.bandwidth() / 2)
-      .attr("dominant-baseline", "middle").attr("text-anchor", "middle")
+    visibleYears.forEach(year =>
+      text(svg, x(year) + x.bandwidth() / 2, 15, year).attr("text-anchor", "middle")
+    );
+
+    // Células retangulares com valor percentual escrito diretamente no centro
+    const series = svg.selectAll("g.heat-cell")
+      .data(cells)
+      .join("g")
+      .attr("class", "heat-cell")
+      .attr("transform", d => "translate(" + x(d.year) + "," + y(d.code) + ")");
+
+    series.append("rect")
+      .attr("class", "hit")
+      .attr("width", x.bandwidth())
+      .attr("height", y.bandwidth())
+      .attr("rx", 4)
+      .attr("fill", d => d.count ? fill(d.median) : "var(--heat-empty)");
+
+    series.append("text")
+      .attr("class", "mark-text")
+      .attr("fill", "var(--ink)")
+      .attr("x", x.bandwidth() / 2)
+      .attr("y", y.bandwidth() / 2)
+      .attr("dominant-baseline", "middle")
+      .attr("text-anchor", "middle")
       .text(d => d.count ? m.pct(d.median) : "—")
       .each(function () {
+        // Comprime o texto caso o número ultrapasse a largura útil da célula
         const available = x.bandwidth() - 6;
         if (this.getComputedTextLength() > available) {
           d3.select(this).attr("textLength", available).attr("lengthAdjust", "spacingAndGlyphs");
         }
       });
-    marks(series.filter(d => d.count),
+
+    // Apenas células com dados recebem interação de clique/filtro
+    marks(
+      series.filter(d => d.count),
       d => m.classLabel(d.code) + " · " + d.year + "\nMediana: " + m.pct(d.median) + " · " + m.number(d.count) + " comparações",
-      d => apply({ classCode: d.code, year: d.year }));
+      d => apply({ classCode: d.code, year: d.year })
+    );
+
+    // Legenda inferior com posicionamento dinâmico pela largura real do texto
     const legends = [[-100, "Menor que a mediana"], [100, "Maior que a mediana"]];
     const guide = svg.append("g");
     let cursor = 0;
     legends.forEach(([value, title], i) => {
       if (i) cursor += 14;
-      guide.append("rect").attr("x", cursor).attr("y", -10).attr("width", 12).attr("height", 12)
-        .attr("rx", 2).attr("fill", fill(value));
+      guide.append("rect")
+        .attr("x", cursor)
+        .attr("y", -10)
+        .attr("width", 12)
+        .attr("height", 12)
+        .attr("rx", 2)
+        .attr("fill", fill(value));
       const labelNode = text(guide, cursor + 16, 1, title, "chart-legend").node();
       cursor += 16 + labelNode.getComputedTextLength();
     });
     const available = width - 14;
     const scale = cursor > available ? available / cursor : 1;
-    guide.attr("transform", "translate(" + Math.max(7, width - cursor * scale - 8) + "," + (height - 16) + ")" +
-      (scale < 1 ? " scale(" + scale + ")" : ""));
+    guide.attr(
+      "transform",
+      "translate(" + Math.max(7, width - cursor * scale - 8) + "," + (height - 16) + ")" +
+        (scale < 1 ? " scale(" + scale + ")" : "")
+    );
   }
 
-  // Desenha os estados e representa a cobertura das referências na seleção.
+  // --------------------------------------------------------------------------
+  // 5. Mapa Coroplético do Brasil — Cobertura das referências por UF
+  //    D3: `d3.geoArea`, `d3.geoMercator`, `d3.geoPath`, `d3.scaleThreshold`
+  // --------------------------------------------------------------------------
   function geographicMap(id, geography, entries, target, apply) {
     if (!orientedMaps.has(geography)) {
-      // A projeção esférica do D3 espera exteriores no sentido horário e furos no oposto.
+      // A projeção esférica do D3 espera anéis externos no sentido horário e furos no oposto.
       const polygon = rings => rings.map((ring, index) => {
         const clockwise = d3.geoArea({ type: "Polygon", coordinates: [ring] }) < 2 * Math.PI;
         return clockwise === (index === 0) ? ring : [...ring].reverse();
       });
       orientedMaps.set(geography, {
-        ...geography, features: geography.features.map(feature => ({
-          ...feature, geometry: {
+        ...geography,
+        features: geography.features.map(feature => ({
+          ...feature,
+          geometry: {
             ...feature.geometry,
-            coordinates: feature.geometry.type === "Polygon" ? polygon(feature.geometry.coordinates) :
-              feature.geometry.coordinates.map(polygon),
+            coordinates: feature.geometry.type === "Polygon"
+              ? polygon(feature.geometry.coordinates)
+              : feature.geometry.coordinates.map(polygon),
           },
         })),
       });
     }
+
     const map = orientedMaps.get(geography);
     const { svg, width } = frame(id, 380, "Mapa das referências por estado");
     const height = width < 420 ? 325 : 420;
     svg.attr("viewBox", [0, 0, width, height]);
+
+    // Projeção Mercator ajustada automaticamente aos limites da malha do IBGE
     const projection = d3.geoMercator().fitExtent([[14, 12], [width - 14, height - 12]], map);
     const path = d3.geoPath(projection);
+
+    // Escala de faixas discretas (`scaleThreshold`) para colorir cada UF
     const states = new Map(entries.map(entry => [entry.uf, entry]));
-    const color = d3.scaleThreshold().domain([1, 10, 50, 100]).range(mapLegend.map(([fill]) => fill));
+    const color = d3.scaleThreshold()
+      .domain([1, 10, 50, 100])
+      .range(mapLegend.map(([fill]) => fill));
+
     const name = ({ properties }) => properties.name + " · " + properties.uf;
     const tooltip = feature => {
       const stats = states.get(feature.properties.uf);
@@ -1244,26 +1845,56 @@ const DashboardCharts = (() => {
         m.number(stats.universities) + " universidades · " + m.number(stats.references) + " referências distintas";
     };
     const choose = ({ properties }) => apply({ state: properties.uf });
-    const regions = svg.append("g").selectAll("path").data(map.features).join("path")
-      .attr("class", "map-state hit").attr("data-uf", d => d.properties.uf)
-      .attr("d", path).attr("fill", d => color(states.get(d.properties.uf)?.comparisons || 0))
-      .attr("stroke", "var(--map-edge)").attr("stroke-width", 1.1);
+
+    // Desenho dos polígonos estaduais
+    const regions = svg.append("g")
+      .selectAll("path")
+      .data(map.features)
+      .join("path")
+      .attr("class", "map-state hit")
+      .attr("data-uf", d => d.properties.uf)
+      .attr("d", path)
+      .attr("fill", d => color(states.get(d.properties.uf)?.comparisons || 0))
+      .attr("stroke", "var(--map-edge)")
+      .attr("stroke-width", 1.1);
+
     marks(regions.filter(d => states.has(d.properties.uf)), tooltip, choose);
-    regions.filter(d => !states.has(d.properties.uf)).append("title")
+    regions.filter(d => !states.has(d.properties.uf))
+      .append("title")
       .text(d => name(d) + " · Sem referência na seleção");
+
+    // Contorno tracejado de destaque na UF da instituição-alvo (Ceará)
     const home = map.features.find(feature => feature.properties.uf === target);
-    if (home) svg.append("path").attr("d", path(home)).attr("fill", "none")
-      .attr("stroke", "var(--focus)").attr("stroke-width", 2.6).attr("stroke-dasharray", "4 2")
-      .attr("pointer-events", "none");
-    // O Distrito Federal tem uma área pequena na escala nacional.
+    if (home) {
+      svg.append("path")
+        .attr("d", path(home))
+        .attr("fill", "none")
+        .attr("stroke", "var(--focus)")
+        .attr("stroke-width", 2.6)
+        .attr("stroke-dasharray", "4 2")
+        .attr("pointer-events", "none");
+    }
+
+    // Marcador circular auxiliar para o Distrito Federal (área reduzida na escala nacional)
     if (states.has("DF")) {
       const district = map.features.find(feature => feature.properties.uf === "DF");
       const [x, y] = projection(district.properties.centroide);
-      svg.append("circle").attr("class", "map-district").attr("aria-hidden", "true")
-        .attr("cx", x).attr("cy", y).attr("r", 5)
-        .attr("fill", color(states.get("DF").comparisons)).attr("stroke", "var(--map-edge)")
-        .attr("stroke-width", 1.25).on("click", () => { hideTooltip(); choose(district); });
+      svg.append("circle")
+        .attr("class", "map-district")
+        .attr("aria-hidden", "true")
+        .attr("cx", x)
+        .attr("cy", y)
+        .attr("r", 5)
+        .attr("fill", color(states.get("DF").comparisons))
+        .attr("stroke", "var(--map-edge)")
+        .attr("stroke-width", 1.25)
+        .on("click", () => {
+          hideTooltip();
+          choose(district);
+        });
     }
+
+    // Siglas posicionadas nos centroides das UFs com área suficiente (ou UF-alvo)
     for (const feature of map.features) {
       const { uf, centroide } = feature.properties;
       const [x, y] = projection(centroide);
@@ -1273,111 +1904,259 @@ const DashboardCharts = (() => {
     }
   }
 
-  // Desenha as conexões entre classes de material e universidades.
+  // --------------------------------------------------------------------------
+  // 6. Rede Bipartida — Quem sustenta as comparações? (Classes × Universidades)
+  //    D3: `d3.scalePoint` (posições verticais), `d3.linkHorizontal` (curvas Bézier),
+  //        `d3.scaleSqrt` (espessura proporcional ao volume de comparações)
+  // --------------------------------------------------------------------------
   function network(id, rows, institutions, filters, apply) {
     if (!rows.length) return empty(id);
+
     const graph = m.network(rows, filters);
     if (!graph.links.length) return empty(id, "Seleção sem vínculos institucionais.");
-    const { svg, width, height } = frame(id, Math.max(215, graph.universities.length * 29 + 49),
-      "Rede entre classes de materiais e instituições de referência", 590);
-    const start = width * .28, end = width * .66;
+
+    const { svg, width, height } = frame(
+      id,
+      Math.max(215, graph.universities.length * 29 + 49),
+      "Rede entre classes de materiais e instituições de referência",
+      590
+    );
+
+    // Coluna esquerda (classes) e coluna direita (universidades)
+    const start = width * .28;
+    const end = width * .66;
     const yClass = d3.scalePoint().domain(graph.classes.map(d => d[0])).range([41, height - 13]).padding(.22);
     const yUniversity = d3.scalePoint().domain(graph.universities.map(d => d[0])).range([41, height - 13]).padding(.22);
+
+    // Gerador de curvas horizontais e escala de raiz quadrada para espessura das ligações
     const bend = d3.linkHorizontal().x(d => d[0]).y(d => d[1]);
     const scale = d3.scaleSqrt().domain([1, Math.max(2, d3.max(graph.links, d => d.count))]).range([1, 13]);
     const line = d => bend({ source: [start, yClass(d.classCode)], target: [end, yUniversity(d.institution)] });
-    const edge = marks(svg.selectAll("g.network-link").data(graph.links).join("g").attr("class", "network-link"),
+
+    // Arestas com opacidade 0.42 (melhora legibilidade nos cruzamentos) e área de clique ampliada (.link-hit)
+    const edge = marks(
+      svg.selectAll("g.network-link")
+        .data(graph.links)
+        .join("g")
+        .attr("class", "network-link"),
       d => m.classLabel(d.classCode) + " · " + institutions[d.institution] + "\n" + m.number(d.count) + " comparações",
-      d => apply({ classCode: d.classCode, institution: d.institution }));
-    edge.append("path").attr("class", "hit").attr("d", line).attr("fill", "none")
-      .attr("stroke", connectionColor).attr("stroke-opacity", .42).attr("stroke-width", d => scale(d.count));
+      d => apply({ classCode: d.classCode, institution: d.institution })
+    );
+    edge.append("path")
+      .attr("class", "hit")
+      .attr("d", line)
+      .attr("fill", "none")
+      .attr("stroke", connectionColor)
+      .attr("stroke-opacity", .42)
+      .attr("stroke-width", d => scale(d.count));
     edge.append("path").attr("class", "link-hit").attr("d", line);
+
+    // Cabeçalhos das duas colunas
     text(svg, start - 12, 18, "Classes").attr("text-anchor", "end").attr("font-weight", 700);
     text(svg, end + 12, 18, "Universidades").attr("font-weight", 700);
+
+    // Função auxiliar para desenhar os nós (círculo + rótulo) de cada lado do grafo
     function nodes(key, list, x, y, read, anchor) {
       const left = anchor === "end";
-      const series = marks(svg.selectAll("g." + key + "-node").data(list).join("g").attr("class", key + "-node")
-        .attr("transform", d => "translate(" + x + "," + y(d[0]) + ")"),
-        d => read(d[0]) + "\n" + m.number(d[1]) + " comparações na seleção", d => apply({ [key]: d[0] }));
+      const series = marks(
+        svg.selectAll("g." + key + "-node")
+          .data(list)
+          .join("g")
+          .attr("class", key + "-node")
+          .attr("transform", d => "translate(" + x + "," + y(d[0]) + ")"),
+        d => read(d[0]) + "\n" + m.number(d[1]) + " comparações na seleção",
+        d => apply({ [key]: d[0] })
+      );
       series.append("circle").attr("class", "hit").attr("r", 6.4).attr("fill", seriesColor);
-      series.append("text").attr("class", "axis-label").attr("x", left ? -11 : 11)
-        .attr("text-anchor", anchor).attr("dominant-baseline", "middle")
+      series.append("text")
+        .attr("class", "axis-label")
+        .attr("x", left ? -11 : 11)
+        .attr("text-anchor", anchor)
+        .attr("dominant-baseline", "middle")
         .text(d => label(read(d[0]), left ? Math.floor(start / 7.4) - 2 : Math.floor((width - end) / 7.4) - 2));
     }
+
     nodes("classCode", graph.classes, start, yClass, m.classShort, "end");
     nodes("institution", graph.universities, end, yUniversity, code => institutions[code], "start");
   }
 
-  // Empilha as situações de cobertura para cada ano do recorte.
+  // --------------------------------------------------------------------------
+  // 7. Barras Empilhadas — Cobertura por ano do preço
+  //    D3: `d3.rollup`, `d3.stack`, `d3.scaleLinear` (X), `d3.scaleBand` (Y)
+  // --------------------------------------------------------------------------
   function coverageBars(id, rows, apply) {
     if (!rows.length) return empty(id);
+
+    // Contagem bidimensional por ano e situação de cobertura (incluída, excluída, sem preço)
     const keys = Object.keys(m.coverageNames);
     const grouped = d3.rollup(rows, group => group.length, m.scopeYear, r => r.coverage);
-    const counts = [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([year, group]) => ({
-      year, ...Object.fromEntries(keys.map(key => [key, group.get(key) || 0])),
-    }));
+    const counts = [...grouped.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([year, group]) => ({
+        year,
+        ...Object.fromEntries(keys.map(key => [key, group.get(key) || 0])),
+      }));
+
     const { svg, width, height } = frame(id, 243, "Barras empilhadas de cobertura por ano");
     const fills = categoryColors;
-    const left = width > 420 ? 92 : 73, right = 12, bottom = 49;
-    const x = d3.scaleLinear().domain([0, d3.max(counts, d => d3.sum(keys, key => d[key]))])
-      .nice().range([left, width - right]);
-    const y = d3.scaleBand().domain(counts.map(d => d.year)).range([6, height - bottom]).padding(.28);
+    const left = width > 420 ? 92 : 73;
+    const right = 12;
+    const bottom = 49;
+
+    const x = d3.scaleLinear()
+      .domain([0, d3.max(counts, d => d3.sum(keys, key => d[key]))])
+      .nice()
+      .range([left, width - right]);
+    const y = d3.scaleBand()
+      .domain(counts.map(d => d.year))
+      .range([6, height - bottom])
+      .padding(.28);
+
     axis(svg, "translate(0," + (height - bottom) + ")", d3.axisBottom(x).ticks(4).tickFormat(m.number));
-    counts.forEach(row => text(svg, left - 8, y(row.year) + y.bandwidth() / 2, m.labelForYear(row.year))
-      .attr("text-anchor", "end").attr("dominant-baseline", "middle"));
+    counts.forEach(row =>
+      text(svg, left - 8, y(row.year) + y.bandwidth() / 2, m.labelForYear(row.year))
+        .attr("text-anchor", "end")
+        .attr("dominant-baseline", "middle")
+    );
+
+    // `d3.stack()` calcula os intervalos [start, end] acumulados de cada segmento empilhado
     const pile = d3.stack().keys(keys)(counts);
-    const segments = pile.flatMap((part, i) => part.filter(d => d[1] > d[0])
-      .map(d => ({ start: d[0], end: d[1], year: d.data.year, key: part.key, color: fills[i] })));
-    marks(svg.selectAll("rect.coverage-mark").data(segments).join("rect").attr("class", "coverage-mark hit"),
+    const segments = pile.flatMap((part, i) =>
+      part.filter(d => d[1] > d[0])
+        .map(d => ({ start: d[0], end: d[1], year: d.data.year, key: part.key, color: fills[i] }))
+    );
+
+    marks(
+      svg.selectAll("rect.coverage-mark")
+        .data(segments)
+        .join("rect")
+        .attr("class", "coverage-mark hit"),
       d => m.labelForYear(d.year) + " · " + m.coverageNames[d.key] + "\n" + m.number(d.end - d.start) + " observações",
-      d => apply({ year: d.year, coverage: d.key }))
-      .attr("x", d => x(d.start)).attr("y", d => y(d.year)).attr("height", y.bandwidth())
-      .attr("width", d => Math.max(1, x(d.end) - x(d.start))).attr("fill", d => d.color);
+      d => apply({ year: d.year, coverage: d.key })
+    )
+      .attr("x", d => x(d.start))
+      .attr("y", d => y(d.year))
+      .attr("height", y.bandwidth())
+      .attr("width", d => Math.max(1, x(d.end) - x(d.start)))
+      .attr("fill", d => d.color);
+
     text(svg, left, height - 6, "Observações da UFC");
   }
 
-  // Mostra a distribuição dos encaminhamentos entre os itens com informação de triagem.
+  // --------------------------------------------------------------------------
+  // 8. Gráfico de Rosca (Donut) — Encaminhamento dos itens sem preço
+  //    D3: `d3.rollup`, `d3.pie`, `d3.arc`
+  // --------------------------------------------------------------------------
   function triageDonut(id, rows, apply) {
     const missing = rows.filter(r => r.triage);
     if (!missing.length) return empty(id, "Nenhum item da triagem nesta seleção.");
+
     const keys = Object.keys(m.triageNames);
     const data = d3.rollup(missing, group => group.length, r => r.triage);
     const { svg, width, height } = frame(id, 243, "Rosca de encaminhamento dos itens da triagem");
     const fills = categoryColors;
+
+    // Geometria do anel: `d3.pie()` gera os ângulos e `d3.arc()` desenha as fatias com espaçamento
     const radius = Math.min(width * .26, 91);
     const center = [radius + 8, height / 2];
-    const wedges = d3.pie().sort(null).value(d => d.count)(keys
-      .map((key, i) => ({ key, count: data.get(key) || 0, color: fills[i] })).filter(d => d.count));
-    const arc = d3.arc().innerRadius(radius * .64).outerRadius(radius).padAngle(.016);
-    marks(svg.append("g").attr("transform", "translate(" + center.join(",") + ")")
-      .selectAll("path").data(wedges).join("path").attr("class", "triage-mark hit"),
+    const wedges = d3.pie()
+      .sort(null)
+      .value(d => d.count)(
+        keys.map((key, i) => ({ key, count: data.get(key) || 0, color: fills[i] }))
+          .filter(d => d.count)
+      );
+    const arc = d3.arc()
+      .innerRadius(radius * .64)
+      .outerRadius(radius)
+      .padAngle(.016);
+
+    marks(
+      svg.append("g")
+        .attr("transform", "translate(" + center.join(",") + ")")
+        .selectAll("path")
+        .data(wedges)
+        .join("path")
+        .attr("class", "triage-mark hit"),
       d => m.triageNames[d.data.key] + "\n" + m.number(d.data.count) + " itens",
-      d => apply({ triage: d.data.key }))
-      .attr("d", arc).attr("fill", d => d.data.color);
+      d => apply({ triage: d.data.key })
+    )
+      .attr("d", arc)
+      .attr("fill", d => d.data.color);
+
+    // Total central da rosca
     text(svg, center[0], center[1] + 6, m.number(missing.length), "mark-text")
-      .attr("text-anchor", "middle").attr("fill", "var(--ink)");
+      .attr("text-anchor", "middle")
+      .attr("fill", "var(--ink)");
+
+    // Legenda lateral alinhada à direita do anel
     keys.forEach((key, i) => {
-      const x = center[0] + radius + 11, y = 84 + i * 34;
-      svg.append("rect").attr("x", x).attr("y", y - 11).attr("width", 11).attr("height", 11)
-        .attr("rx", 2).attr("fill", fills[i]);
-      text(svg, x + 16, y - 1, label(m.triageNames[key], width > 395 ? 28 : 17) + " (" + m.number(data.get(key) || 0) + ")");
+      const x = center[0] + radius + 11;
+      const y = 84 + i * 34;
+      svg.append("rect")
+        .attr("x", x)
+        .attr("y", y - 11)
+        .attr("width", 11)
+        .attr("height", 11)
+        .attr("rx", 2)
+        .attr("fill", fills[i]);
+      text(
+        svg,
+        x + 16,
+        y - 1,
+        label(m.triageNames[key], width > 395 ? 28 : 17) + " (" + m.number(data.get(key) || 0) + ")"
+      );
     });
   }
 
-  return { classBars, coverageBars, frame, geographicMap, heatmap, hideTooltip, label, mapLegend, marks, network, scatter, text, timeline, triageDonut };
+  return {
+    classBars,
+    coverageBars,
+    frame,
+    geographicMap,
+    heatmap,
+    hideTooltip,
+    label,
+    mapLegend,
+    marks,
+    network,
+    scatter,
+    text,
+    timeline,
+    triageDonut,
+  };
 })();
 </script>
 <script>"use strict";
 
+/**
+ * ============================================================================
+ * DashboardServiceNetwork — Grafo bipartido de Contratos de Serviços (D3.js)
+ * ============================================================================
+ * Responsabilidade:
+ *   Renderizar a aba "Contratos de serviços", conectando grupos de serviços
+ *   (CATSER / descrição normalizada) aos fornecedores (CNPJ) contratados pela
+ *   UFC no Portal da Transparência, junto com filtros, totalizadores e tabela.
+ *
+ * Primitivas D3.js utilizadas:
+ *   - `d3.rollups`, `d3.greatest`, `d3.sum` (agregação de contratos e valores)
+ *   - `d3.scalePoint` (posicionamento vertical de serviços e fornecedores)
+ *   - `d3.linkHorizontal` (curvas Bézier ligando serviço → fornecedor)
+ *   - `d3.scaleSqrt` (espessura proporcional ao número de contratos)
+ *   - `d3.select().selectAll().data().join()` (renderização do grafo e da tabela)
+ */
 const DashboardServiceNetwork = (() => {
-  const m = DashboardModel, charts = DashboardCharts;
+  const m = DashboardModel;
+  const charts = DashboardCharts;
   const chartId = "service-chart";
+
+  // Utilitários de formatação (CNPJ, datas, contagem de contratos e rótulo CATSER)
   const formatCnpj = value => value.replace(/^(..)(...)(...)(....)(..)$/, "$1.$2.$3/$4-$5");
   const formatDate = value => value.split("-").reverse().join("/");
   const contractCount = rows => new Set(rows.map(row => row.contract)).size;
   const contractLabel = count => m.number(count) + (count === 1 ? " contrato" : " contratos");
   const codeLabel = row => row.serviceCode ? "CATSER " + row.serviceCode : "Sem código CATSER";
 
+  // Monta o link público do contrato (ficha direta no Contratos.gov.br ou busca no Portal)
   function contractSource(row) {
     if (row.contractDetailId) {
       return {
@@ -1385,7 +2164,10 @@ const DashboardServiceNetwork = (() => {
         label: "Ver contrato no Contratos.gov.br",
       };
     }
-    const filters = new URLSearchParams({ assinaturaDe: formatDate(row.signed), assinaturaAte: formatDate(row.signed) });
+    const filters = new URLSearchParams({
+      assinaturaDe: formatDate(row.signed),
+      assinaturaAte: formatDate(row.signed),
+    });
     const number = /^(\d{5})(\d{4})$/.exec(row.contract);
     if (number) {
       filters.set("numeroContrato", number[1]);
@@ -1398,11 +2180,16 @@ const DashboardServiceNetwork = (() => {
     };
   }
 
+  // Soma o valor final dos contratos distintos de um grupo de serviço (sem duplicar itens do mesmo contrato)
   function summarizeContracts(group) {
-    const amounts = d3.rollups(group, items => {
-      const published = items.filter(item => Number.isFinite(item.contractValueCents));
-      return d3.greatest(published, item => item.contractMember)?.contractValueCents;
-    }, row => row.contract);
+    const amounts = d3.rollups(
+      group,
+      items => {
+        const published = items.filter(item => Number.isFinite(item.contractValueCents));
+        return d3.greatest(published, item => item.contractMember)?.contractValueCents;
+      },
+      row => row.contract
+    );
     const known = amounts.filter(([, cents]) => cents !== undefined);
     const total = known.length ? m.money(d3.sum(known, ([, cents]) => cents) / 100) : "Valor indisponível";
     return {
@@ -1411,22 +2198,30 @@ const DashboardServiceNetwork = (() => {
     };
   }
 
+  // Atualiza a tabela "Itens por contrato" usando data join do D3 (`selectAll("tr").data().join()`)
   function showTable(rows) {
     const lines = d3.select("#service-records").selectAll("tr").data(rows).join("tr");
     lines.selectAll("*").remove();
+
     const service = lines.append("td").text(row => row.serviceLabel);
     service.append("small").text(row => codeLabel(row) + " · item " + row.item);
     service.filter(row => row.description && row.serviceLabel !== row.description)
-      .append("small").text(row => row.description);
+      .append("small")
+      .text(row => row.description);
+
     const supplier = lines.append("td").text(row => row.supplier);
     supplier.append("small").text(row => formatCnpj(row.cnpj));
+
     lines.append("td").text(row => row.contract);
     lines.append("td").text(row => formatDate(row.signed));
+
     const sources = lines.append("td");
-    sources.append("a").datum(row => ({ contract: row.contract, ...contractSource(row) }))
+    sources.append("a")
+      .datum(row => ({ contract: row.contract, ...contractSource(row) }))
       .attr("href", source => source.url)
       .attr("aria-label", source => source.label + " (" + source.contract + ")")
       .text(source => source.label);
+
     const details = sources.append("details");
     details.append("summary").text("Localizar no CSV");
     details.append("small").text(row => row.contractMember + " · linha " + row.contractLine);
@@ -1434,6 +2229,9 @@ const DashboardServiceNetwork = (() => {
     details.append("small").text(row => "Compra " + row.purchase);
   }
 
+  // --------------------------------------------------------------------------
+  // Renderização do Grafo Bipartido em SVG (Serviços × Fornecedores)
+  // --------------------------------------------------------------------------
   function draw(rows, select) {
     if (!rows.length) {
       const plot = d3.select("#" + chartId);
@@ -1441,52 +2239,103 @@ const DashboardServiceNetwork = (() => {
       plot.append("p").attr("class", "empty").text("Nenhum contrato no recorte selecionado.");
       return;
     }
+
+    // 1. Agrega nós da esquerda (serviços), nós da direita (fornecedores) e arestas (serviço ↔ CNPJ)
     const byName = (a, b) => a.name.localeCompare(b.name, "pt-BR");
-    const services = d3.rollups(rows, group => ({
-      filters: { service: group[0].service }, name: group[0].serviceLabel,
-      id: codeLabel(group[0]), ...summarizeContracts(group),
-    }), row => row.service).map(([, node]) => node).sort(byName);
-    const suppliers = d3.rollups(rows, group => ({
-      filters: { cnpj: group[0].cnpj }, name: group[0].supplier,
-      id: formatCnpj(group[0].cnpj), count: contractCount(group),
-    }), row => row.cnpj).map(([, node]) => node).sort(byName);
+    const services = d3.rollups(
+      rows,
+      group => ({
+        filters: { service: group[0].service },
+        name: group[0].serviceLabel,
+        id: codeLabel(group[0]),
+        ...summarizeContracts(group),
+      }),
+      row => row.service
+    ).map(([, node]) => node).sort(byName);
+
+    const suppliers = d3.rollups(
+      rows,
+      group => ({
+        filters: { cnpj: group[0].cnpj },
+        name: group[0].supplier,
+        id: formatCnpj(group[0].cnpj),
+        count: contractCount(group),
+      }),
+      row => row.cnpj
+    ).map(([, node]) => node).sort(byName);
+
     const connections = d3.rollups(rows, contractCount, row => row.service, row => row.cnpj)
-      .flatMap(([service, suppliers]) => suppliers.map(([cnpj, count]) => ({
-        filters: { service, cnpj }, count,
-      })));
+      .flatMap(([service, suppliers]) =>
+        suppliers.map(([cnpj, count]) => ({ filters: { service, cnpj }, count }))
+      );
+
+    // 2. Dimensões e escalas espaciais (`scalePoint` para Y e `scaleSqrt` para espessura das arestas)
     const height = Math.max(150, 66 + Math.max(services.length * 44, suppliers.length * 35));
     const { svg, width } = charts.frame(chartId, height, "Rede de serviços e fornecedores da UFC", 710);
     svg.attr("aria-describedby", "service-chart-help");
-    const left = Math.round(width * .33), right = Math.round(width * .67);
+
+    const left = Math.round(width * .33);
+    const right = Math.round(width * .67);
     const serviceY = d3.scalePoint(services.map(node => node.filters.service), [44, height - 28]);
     const supplierY = d3.scalePoint(suppliers.map(node => node.filters.cnpj), [44, height - 20]);
+
     const serviceById = new Map(services.map(node => [node.filters.service, node]));
     const supplierById = new Map(suppliers.map(node => [node.filters.cnpj, node]));
+
+    // Gerador de curvas Bézier horizontais e escala de espessura das ligações
     const curve = d3.linkHorizontal();
     const path = ({ filters: { service, cnpj } }) => curve({
-      source: [left, serviceY(service)], target: [right, supplierY(cnpj)],
+      source: [left, serviceY(service)],
+      target: [right, supplierY(cnpj)],
     });
     const stroke = d3.scaleSqrt([1, Math.max(2, d3.max(connections, edge => edge.count))], [2, 13]);
 
-    const edge = charts.marks(svg.selectAll(".service-edge").data(connections).join("g")
-      .attr("class", "service-edge network-link"), ({ filters: { service, cnpj }, count }) =>
-      serviceById.get(service).name + "\n" + supplierById.get(cnpj).name + "\n" + contractLabel(count), select);
-    edge.append("path").attr("class", "hit").attr("d", path).attr("fill", "none")
-      .attr("stroke", "var(--data-connection)").attr("stroke-opacity", .55).attr("stroke-width", d => stroke(d.count));
+    // 3. Desenho das arestas interativas (curva visível + faixa transparente .link-hit para clique fácil)
+    const edge = charts.marks(
+      svg.selectAll(".service-edge")
+        .data(connections)
+        .join("g")
+        .attr("class", "service-edge network-link"),
+      ({ filters: { service, cnpj }, count }) =>
+        serviceById.get(service).name + "\n" + supplierById.get(cnpj).name + "\n" + contractLabel(count),
+      select
+    );
+    edge.append("path")
+      .attr("class", "hit")
+      .attr("d", path)
+      .attr("fill", "none")
+      .attr("stroke", "var(--data-connection)")
+      .attr("stroke-opacity", .55)
+      .attr("stroke-width", d => stroke(d.count));
     edge.append("path").attr("class", "link-hit").attr("d", path);
 
+    // 4. Cabeçalhos e nós das duas colunas (serviços à esquerda com valor somado; fornecedores à direita)
     charts.text(svg, left - 13, 16, "Serviços", "axis-label service-heading").attr("text-anchor", "end");
     charts.text(svg, right + 13, 16, "Fornecedores", "axis-label service-heading");
+
     function addNodes(nodes, x, position, key, anchor) {
       const offset = anchor === "end" ? -13 : 13;
       const showAmount = key === "service";
-      const group = charts.marks(svg.append("g").selectAll(".service-node").data(nodes).join("g")
-        .attr("class", "service-node").attr("transform", node => "translate(" + x + "," + position(node.filters[key]) + ")"),
-      node => [node.name, node.id, contractLabel(node.count), node.amountLabel].filter(Boolean).join("\n"), select);
+      const group = charts.marks(
+        svg.append("g")
+          .selectAll(".service-node")
+          .data(nodes)
+          .join("g")
+          .attr("class", "service-node")
+          .attr("transform", node => "translate(" + x + "," + position(node.filters[key]) + ")"),
+        node => [node.name, node.id, contractLabel(node.count), node.amountLabel].filter(Boolean).join("\n"),
+        select
+      );
       group.append("circle").attr("class", "hit").attr("r", 6).attr("fill", "var(--data)");
+
+      // Ajusta dinamicamente o comprimento do nome para caber na margem lateral sem invadir as arestas
       const available = (anchor === "end" ? left : width - right) - 20;
-      group.append("text").attr("class", "axis-label").attr("x", offset).attr("y", showAmount ? -10 : -2)
-        .attr("text-anchor", anchor).text(node => node.name)
+      group.append("text")
+        .attr("class", "axis-label")
+        .attr("x", offset)
+        .attr("y", showAmount ? -10 : -2)
+        .attr("text-anchor", anchor)
+        .text(node => node.name)
         .each(function (node) {
           let length = node.name.length;
           let measured = this.getComputedTextLength();
@@ -1496,69 +2345,108 @@ const DashboardServiceNetwork = (() => {
             measured = this.getComputedTextLength();
           }
         });
-      group.append("text").attr("class", "axis-label service-id").attr("x", offset).attr("y", showAmount ? 4 : 12)
-        .attr("text-anchor", anchor).text(node => node.id);
+
+      group.append("text")
+        .attr("class", "axis-label service-id")
+        .attr("x", offset)
+        .attr("y", showAmount ? 4 : 12)
+        .attr("text-anchor", anchor)
+        .text(node => node.id);
+
       if (showAmount) {
-        group.append("text").attr("class", "axis-label service-amount").attr("x", offset).attr("y", 18)
-          .attr("text-anchor", anchor).text(node => node.amountLabel);
+        group.append("text")
+          .attr("class", "axis-label service-amount")
+          .attr("x", offset)
+          .attr("y", 18)
+          .attr("text-anchor", anchor)
+          .text(node => node.amountLabel);
       }
     }
+
     addNodes(services, left, serviceY, "service", "end");
     addNodes(suppliers, right, supplierY, "cnpj", "start");
   }
 
+  // --------------------------------------------------------------------------
+  // Inicialização da aba, filtros de busca/ano e destaque visual de seleção
+  // --------------------------------------------------------------------------
   function mount(rows, uasg) {
     if (!Array.isArray(rows)) return null;
+
     const $ = id => document.getElementById(id);
-    const year = $("service-year"), search = $("service-search"), reset = $("service-reset");
+    const year = $("service-year");
+    const search = $("service-search");
+    const reset = $("service-reset");
+
     const years = [...new Set(rows.map(row => row.signed.slice(0, 4)))].sort();
     for (const value of years) year.add(new Option(value, value));
-    $("service-scope").textContent = years.length ?
-      "Assinaturas de " + (years.length === 1 ? years[0] : years[0] + " a " + years.at(-1)) + " na UASG " + uasg + "." :
-      "Nenhuma assinatura documentada na UASG " + uasg + " para este recorte.";
-    const searchIndex = new Map(rows.map(row => [row, m.norm([
-      row.serviceLabel, codeLabel(row), row.description, row.supplier, row.cnpj, formatCnpj(row.cnpj),
-      row.contract, row.item, row.purchase,
-    ].join(" "))]));
-    let visible = rows, selection = null;
+
+    $("service-scope").textContent = years.length
+      ? "Assinaturas de " + (years.length === 1 ? years[0] : years[0] + " a " + years.at(-1)) + " na UASG " + uasg + "."
+      : "Nenhuma assinatura documentada na UASG " + uasg + " para este recorte.";
+
+    // Índice pré-normalizado para busca instantânea por texto/CNPJ/CATSER
+    const searchIndex = new Map(rows.map(row => [
+      row,
+      m.norm([
+        row.serviceLabel, codeLabel(row), row.description, row.supplier, row.cnpj,
+        formatCnpj(row.cnpj), row.contract, row.item, row.purchase,
+      ].join(" ")),
+    ]));
+
+    let visible = rows;
+    let selection = null;
 
     const isSelected = filters => selection && filters.service === selection.service && filters.cnpj === selection.cnpj;
+
+    // Atualiza contadores, estado visual (atenuando nós/arestas fora da seleção) e tabela
     function update() {
-      const filtered = visible.filter(row => !selection || Object.entries(selection).every(([key, value]) => row[key] === value));
+      const filtered = visible.filter(row =>
+        !selection || Object.entries(selection).every(([key, value]) => row[key] === value)
+      );
       $("service-contract-count").textContent = m.number(contractCount(filtered));
       $("service-supplier-count").textContent = m.number(new Set(filtered.map(row => row.cnpj)).size);
       $("service-group-count").textContent = m.number(new Set(filtered.map(row => row.service)).size);
       $("service-record-count").textContent = m.number(filtered.length) +
         (filtered.length === 1 ? " item por contrato" : " itens por contrato");
       reset.disabled = !search.value && !year.value && !selection;
+
       d3.select("#" + chartId).selectAll(".mark")
         .attr("aria-pressed", node => String(Boolean(isSelected(node.filters))))
         .classed("service-dimmed", node => selection && Object.entries(selection)
           .some(([key, value]) => node.filters[key] && node.filters[key] !== value));
+
       showTable(filtered);
     }
+
     function select(node) {
       selection = isSelected(node.filters) ? null : node.filters;
       update();
     }
+
     function refresh() {
       const query = m.norm(search.value);
-      visible = rows.filter(row => (!year.value || row.signed.startsWith(year.value)) && searchIndex.get(row).includes(query));
+      visible = rows.filter(row =>
+        (!year.value || row.signed.startsWith(year.value)) && searchIndex.get(row).includes(query)
+      );
       draw(visible, select);
       update();
     }
+
     for (const [field, event] of [[search, "input"], [year, "change"]]) {
       field.addEventListener(event, () => {
         selection = null;
         refresh();
       });
     }
+
     reset.addEventListener("click", () => {
       search.value = year.value = "";
       selection = null;
       refresh();
       search.focus();
     });
+
     return { refresh };
   }
 
@@ -1567,12 +2455,26 @@ const DashboardServiceNetwork = (() => {
 </script>
 <script>"use strict";
 
+/**
+ * ============================================================================
+ * Controlador principal do painel interativo (`app.js`)
+ * ============================================================================
+ * Responsabilidade:
+ *   Coordenar o estado dos filtros por aba, conectar as seleções disparadas
+ *   pelos gráficos D3 (`charts.js` / `services.js`) aos demais gráficos e à
+ *   tabela (múltiplas visões coordenadas / cross-filtering), controlar o tema
+ *   claro/escuro, o modal de evidências documentais e a exportação CSV.
+ */
 (() => {
   const $ = id => document.getElementById(id);
-  // Sincroniza o botão de tema com a preferência ativa no navegador.
+
+  // --------------------------------------------------------------------------
+  // 1. Controle do tema claro / escuro (ícone sol/lua no cabeçalho)
+  // --------------------------------------------------------------------------
   const themeToggle = $("theme-toggle");
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
+
   const syncThemeButton = () => {
     const isDark = root.dataset.theme === "dark";
     const label = isDark ? "Ativar tema claro" : "Ativar tema escuro";
@@ -1580,12 +2482,14 @@ const DashboardServiceNetwork = (() => {
     themeToggle.title = label;
     themeToggle.setAttribute("aria-pressed", String(isDark));
   };
+
   systemTheme.addEventListener("change", () => {
     if (root.dataset.themeChoice === "system") {
       root.dataset.theme = systemTheme.matches ? "dark" : "light";
       syncThemeButton();
     }
   });
+
   themeToggle.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
@@ -1593,36 +2497,71 @@ const DashboardServiceNetwork = (() => {
     try { localStorage.setItem("ufc-color-theme", next); } catch {}
     syncThemeButton();
   });
+
   syncThemeButton();
   themeToggle.hidden = false;
+
+  // Verifica se o pacote de dados embutido e a biblioteca D3.js foram carregados
   if (typeof DASHBOARD_DATA === "undefined" || typeof d3 === "undefined") {
     $("loading").textContent = "Gere o painel com scripts/build_dashboard.py e abra o HTML produzido em data/dashboard.";
     return;
   }
 
-  const data = DASHBOARD_DATA, m = DashboardModel, charts = DashboardCharts;
+  // --------------------------------------------------------------------------
+  // 2. Inicialização dos dados, módulos e estado por aba
+  // --------------------------------------------------------------------------
+  const data = DASHBOARD_DATA;
+  const m = DashboardModel;
+  const charts = DashboardCharts;
   const serviceNetwork = DashboardServiceNetwork.mount(data.services, data.metadata.uasg);
   let showingServices = false;
   document.querySelector('[data-mode="services"]').hidden = !serviceNetwork;
+
   const years = d3.range(+data.metadata.start.slice(0, 4), +data.metadata.end.slice(0, 4) + 1).map(String);
-  // Guarda os filtros de cada visão para recuperá-los ao trocar de aba.
+
+  // Mantém um objeto de filtros independente para cada visão do painel
   const states = { external: {}, history: {}, coverage: {} };
   const itemKind = { service: "Serviço", material: "Material", unknown: "Categoria a conferir" };
   const formatDate = value => value ? value.slice(0, 10).split("-").reverse().join("/") : "—";
   const DASH = "—";
   const pageSize = 12;
+
+  // Mapeamento entre IDs dos <select> HTML e chaves do objeto de filtros
   const controlFields = {
-    "year-filter": "year", "class-filter": "classCode", "institution-filter": "institution",
-    "type-filter": "type", "coverage-filter": "coverage", "unit-filter": "unit",
-    "category-filter": "category", "state-filter": "state", "quality-filter": "quality",
+    "year-filter": "year",
+    "class-filter": "classCode",
+    "institution-filter": "institution",
+    "type-filter": "type",
+    "coverage-filter": "coverage",
+    "unit-filter": "unit",
+    "category-filter": "category",
+    "state-filter": "state",
+    "quality-filter": "quality",
   };
+
+  // Opções de ordenação da tabela conforme a visão ativa
   const sortOptions = {
-    comparison: [["up", "Maior diferença acima"], ["absolute", "Maior diferença absoluta"], ["down", "Maior diferença abaixo"], ["sample", "Mais referências"]],
-    coverage: [["year", "Ano mais recente"], ["name", "Descrição do item"], ["unit", "Maior valor unitário"]],
-    triage: [["unit", "Maior valor unitário"], ["total", "Maior valor total"], ["year", "Ano mais recente"]],
+    comparison: [
+      ["up", "Maior diferença acima"],
+      ["absolute", "Maior diferença absoluta"],
+      ["down", "Maior diferença abaixo"],
+      ["sample", "Mais referências"],
+    ],
+    coverage: [
+      ["year", "Ano mais recente"],
+      ["name", "Descrição do item"],
+      ["unit", "Maior valor unitário"],
+    ],
+    triage: [
+      ["unit", "Maior valor unitário"],
+      ["total", "Maior valor total"],
+      ["year", "Ano mais recente"],
+    ],
   };
+
   const sorting = {
-    up: (a, b) => b.delta - a.delta, down: (a, b) => a.delta - b.delta,
+    up: (a, b) => b.delta - a.delta,
+    down: (a, b) => a.delta - b.delta,
     absolute: (a, b) => Math.abs(b.delta) - Math.abs(a.delta),
     sample: (a, b) => b.refCount - a.refCount || (b.refInstitutions || 0) - (a.refInstitutions || 0),
     unit: (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity),
@@ -1630,24 +2569,30 @@ const DashboardServiceNetwork = (() => {
     year: (a, b) => (b.date || b.year || "").localeCompare(a.date || a.year || ""),
     name: (a, b) => (a.description || "").localeCompare(b.description || "", "pt-BR"),
   };
-  let mode = "external", page = 0, sort = "up", recordsView = "coverage", renderedRows = [];
+
+  let mode = "external";
+  let page = 0;
+  let sort = "up";
+  let recordsView = "coverage";
+  let renderedRows = [];
   let lastDialogFocus = null;
 
+  // Índices auxiliares pré-computados (usando `d3.group` e `Map`) para consultas rápidas
   const productLabels = new Map([...data.external, ...data.history].map(row => [row.product, row.description]));
-  const stateNames = Object.fromEntries(data.geography.features.map(({ properties }) =>
-    [properties.uf, properties.name]));
+  const stateNames = Object.fromEntries(data.geography.features.map(({ properties }) => [properties.uf, properties.name]));
   const stateLabel = code => stateNames[code] + " (" + code + ")";
   const institutionOptions = Object.entries(data.institutions).sort(([, a], [, b]) => a.localeCompare(b, "pt-BR"));
   const coverageId = row => row.coverageObservation || row.observation;
-  // Indexa as evidências pelo item de cobertura para montar os detalhes.
   const evidenceByItem = d3.group(data.evidence, coverageId);
   const coverageItems = new Map(data.coverage.map(r => [r.id, r]));
   const materialClass = row => (coverageItems.get(coverageId(row)) || row).classCode;
   const triageRows = data.evidence.filter(row => row.status === "triage_ready");
+
   const state = () => states[mode];
   const sourceRows = () => mode === "coverage" ? data.coverage : data[mode];
   const modelType = () => mode === "coverage" ? recordsView : "comparison";
 
+  // Helper DOM para criar elementos com texto e classe CSS
   function el(tag, text, css) {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -1657,49 +2602,79 @@ const DashboardServiceNetwork = (() => {
 
   function optionList(id, values, all) {
     const select = $(id);
-    select.replaceChildren(...(all ? [new Option(all, "")] : []),
-      ...values.map(([key, value]) => new Option(value, key)));
+    select.replaceChildren(
+      ...(all ? [new Option(all, "")] : []),
+      ...values.map(([key, value]) => new Option(value, key))
+    );
   }
 
-  // Atualiza as classes de material disponíveis para o filtro de categoria.
+  // --------------------------------------------------------------------------
+  // 3. Configuração das abas e sincronização dos filtros (Cross-filtering)
+  // --------------------------------------------------------------------------
+
+  // Popula o seletor de classes CATMAT agrupado por categoria (usando `d3.group`).
   function classOptions() {
     const category = state().category;
     const select = $("class-filter");
     const codes = [...new Set(sourceRows().map(row => row.classCode))]
       .filter(code => !category || m.categoryCode(code) === category)
       .sort((a, b) => m.classLabel(a).localeCompare(m.classLabel(b), "pt-BR"));
+
     if (category) {
       optionList("class-filter", codes.map(code => [code, m.classLabel(code)]), "Todas da categoria");
       return;
     }
+
     const groups = d3.group(codes, m.categoryCode);
     const options = [...groups].sort(([a], [b]) => m.categoryName(a).localeCompare(m.categoryName(b), "pt-BR"));
-    select.replaceChildren(new Option("Todas as classes", ""), ...options.map(([group, classes]) => {
-      const section = el("optgroup");
-      section.label = m.categoryName(group);
-      section.append(...classes.map(code => new Option(m.classLabel(code), code)));
-      return section;
-    }));
+    select.replaceChildren(
+      new Option("Todas as classes", ""),
+      ...options.map(([group, classes]) => {
+        const section = el("optgroup");
+        section.label = m.categoryName(group);
+        section.append(...classes.map(code => new Option(m.classLabel(code), code)));
+        return section;
+      })
+    );
   }
 
-  // Ajusta os controles e gráficos visíveis conforme a aba selecionada.
+  // Ajusta visibilidade dos filtros, títulos dos cartões e opções disponíveis para a aba ativa.
   function configureMode() {
     const coverageMode = mode === "coverage";
     const history = mode === "history";
     const rows = sourceRows();
+
     const availableYears = [...new Set(rows.map(m.scopeYear))].sort();
     optionList("year-filter", availableYears.map(key => [key, m.labelForYear(key)]), "Todos");
+
     const categories = [...new Set(rows.map(row => m.categoryCode(row.classCode)))]
-      .map(code => [code, m.categoryName(code)]).sort(([, a], [, b]) => a.localeCompare(b, "pt-BR"));
+      .map(code => [code, m.categoryName(code)])
+      .sort(([, a], [, b]) => a.localeCompare(b, "pt-BR"));
     optionList("category-filter", categories, "Todas as categorias");
     optionList("institution-filter", institutionOptions, "Todas");
-    optionList("state-filter", [...new Set(data.external.flatMap(row => row.states))]
-      .sort((a, b) => stateNames[a].localeCompare(stateNames[b], "pt-BR")).map(code => [code, stateLabel(code)]), "Todos");
-    optionList("type-filter", [...new Set(rows.map(r => r.type))].filter(Boolean)
-      .map(type => [type, m.typeLabel(type)]), "Todos");
+    optionList(
+      "state-filter",
+      [...new Set(data.external.flatMap(row => row.states))]
+        .sort((a, b) => stateNames[a].localeCompare(stateNames[b], "pt-BR"))
+        .map(code => [code, stateLabel(code)]),
+      "Todos"
+    );
+    optionList(
+      "type-filter",
+      [...new Set(rows.map(r => r.type))].filter(Boolean).map(type => [type, m.typeLabel(type)]),
+      "Todos"
+    );
     optionList("coverage-filter", Object.entries(m.coverageNames), "Todas");
-    optionList("unit-filter", [...new Set(rows.map(r => r.unitGroup))].filter(Boolean)
-      .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true })).map(unit => [unit, unit]), "Todas");
+    optionList(
+      "unit-filter",
+      [...new Set(rows.map(r => r.unitGroup))]
+        .filter(Boolean)
+        .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
+        .map(unit => [unit, unit]),
+      "Todas"
+    );
+
+    // Exibe ou oculta controles e seções de gráficos conforme o modo ativo
     $("institution-field").hidden = mode !== "external";
     $("state-field").hidden = mode !== "external";
     $("type-field").hidden = coverageMode || $("type-filter").options.length < 3;
@@ -1712,16 +2687,21 @@ const DashboardServiceNetwork = (() => {
     $("network-card").hidden = mode !== "external";
     $("map-card").hidden = mode !== "external";
     $("records-field").hidden = !coverageMode;
-    $("time-card").querySelector("p").textContent = history ?
-      "Mediana da variação por ano posterior de cada par." : "Mediana das diferenças percentuais por mês.";
-    $("scatter-card").querySelector("h2").textContent = history ?
-      "Preço anterior e variação" : "Quantidade e diferença de preço";
-    $("scatter-card").querySelector("p").textContent = history ?
-      "Cada ponto é um par de anos. A mediana anterior usa escala logarítmica." :
-      "Cada ponto é uma comparação. A quantidade usa escala logarítmica.";
-    $("heat-card").querySelector("p").textContent = history ?
-      "Mapa de calor da mediana das variações por classe e ano posterior." :
-      "Mapa de calor da mediana das diferenças em cada célula.";
+
+    // Adapta títulos e subtítulos dos gráficos compartilhados entre "Entre universidades" e "Histórico"
+    $("time-card").querySelector("p").textContent = history
+      ? "Mediana da variação por ano posterior de cada par."
+      : "Mediana das diferenças percentuais por mês.";
+    $("scatter-card").querySelector("h2").textContent = history
+      ? "Preço anterior e variação"
+      : "Quantidade e diferença de preço";
+    $("scatter-card").querySelector("p").textContent = history
+      ? "Cada ponto é um par de anos. A mediana anterior usa escala logarítmica."
+      : "Cada ponto é uma comparação. A quantidade usa escala logarítmica.";
+    $("heat-card").querySelector("p").textContent = history
+      ? "Mapa de calor da mediana das variações por classe e ano posterior."
+      : "Mapa de calor da mediana das diferenças em cada célula.";
+
     $("search-filter").value = state().query || "";
     $("records-view").value = recordsView;
     configureSort();
@@ -1734,28 +2714,39 @@ const DashboardServiceNetwork = (() => {
     $("sort-filter").value = sort;
   }
 
-  // Reflete o estado dos filtros nos campos e nas opções de remoção.
+  // Sincroniza os campos de filtro e gera os botões removíveis ("chips") dos filtros ativos.
   function syncFilters() {
     const filters = state();
-    if ($("class-filter").dataset.category !== String(filters.category || "") ||
-        $("class-filter").dataset.mode !== mode) {
+    if (
+      $("class-filter").dataset.category !== String(filters.category || "") ||
+      $("class-filter").dataset.mode !== mode
+    ) {
       classOptions();
       $("class-filter").dataset.category = filters.category || "";
       $("class-filter").dataset.mode = mode;
     }
+
     for (const [id, key] of Object.entries(controlFields)) $(id).value = filters[key] || "";
     $("strength-filter").checked = Boolean(filters.strong);
+
     const list = $("active-filters");
     list.replaceChildren();
     const chips = {
-      year: m.labelForYear, classCode: m.classLabel, institution: key => data.institutions[key],
-      category: m.categoryName, state: stateLabel,
-      type: m.typeLabel, period: value => value, unit: value => value,
+      year: m.labelForYear,
+      classCode: m.classLabel,
+      institution: key => data.institutions[key],
+      category: m.categoryName,
+      state: stateLabel,
+      type: m.typeLabel,
+      period: value => value,
+      unit: value => value,
       product: key => (productLabels.get(key) || key).slice(0, 52),
       coverage: key => m.coverageNames[key],
-      triage: key => m.triageNames[key], strong: () => "3 referências / 2 universidades",
+      triage: key => m.triageNames[key],
+      strong: () => "3 referências / 2 universidades",
       quality: key => ({ pending: "Em revisão", usable: "Com mediana", documented: "Validação documental" })[key],
     };
+
     for (const [key, read] of Object.entries(chips)) {
       if (!filters[key]) continue;
       const label = m.names[key] + " · " + read(filters[key]);
@@ -1771,37 +2762,47 @@ const DashboardServiceNetwork = (() => {
       });
       list.append(button);
     }
+
     list.hidden = !list.children.length;
     $("reset-filters").disabled = !Object.values(filters).some(Boolean);
   }
 
-  // Aplica mudanças de filtro e alterna seleções disparadas pelos próprios gráficos.
+  // Aplica alterações de filtro (vindo dos controles ou de cliques nos gráficos D3, alternando se repetido).
   function apply(patch, fromChart = true) {
     const filters = state();
     const entries = Object.entries(patch);
     const toggle = fromChart && entries.every(([key, value]) => filters[key] === value);
+
     if ("year" in patch && !("period" in patch)) delete filters.period;
     if ("coverage" in patch && patch.coverage !== "missing") delete filters.triage;
     if (patch.category && filters.classCode && m.categoryCode(filters.classCode) !== patch.category) {
       delete filters.classCode;
     }
+
     for (const [key, value] of entries) {
       if (toggle || !value) delete filters[key];
       else filters[key] = value;
     }
+
     if (patch.triage === "triage_ready" && !toggle) {
       recordsView = "triage";
       $("records-view").value = recordsView;
       configureSort();
     }
+
     refresh();
+
     if (fromChart) {
       const button = $("active-filters").querySelector("[data-filter='" + entries[0][0] + "']");
       (button || $("search-filter")).focus();
     }
   }
 
-  // Calcula os indicadores da seleção conforme a visão ativa.
+  // --------------------------------------------------------------------------
+  // 4. Indicadores resumidos (KPIs) e orquestração dos gráficos D3
+  // --------------------------------------------------------------------------
+
+  // Calcula os 4 indicadores numéricos principais da visão ativa (incluindo `d3.median`).
   function metrics(rows) {
     let values;
     if (mode === "coverage") {
@@ -1826,26 +2827,32 @@ const DashboardServiceNetwork = (() => {
         ["Com ≥3 referências e ≥2 universidades", rows.filter(m.sampleLarge).length],
       ];
     }
-    $("metrics").replaceChildren(...values.map(([label, value]) => {
-      const card = el("div", null, "metric");
-      card.append(el("span", label), el("strong", typeof value === "number" ? m.number(value) : value));
-      return card;
-    }));
+
+    $("metrics").replaceChildren(
+      ...values.map(([label, value]) => {
+        const card = el("div", null, "metric");
+        card.append(el("span", label), el("strong", typeof value === "number" ? m.number(value) : value));
+        return card;
+      })
+    );
   }
 
-  // Encaminha a seleção aos gráficos correspondentes à visão ativa.
+  // Redesenha todos os gráficos D3 visíveis na aba atual a partir do subconjunto filtrado.
   function draw(rows) {
     if (mode === "coverage") {
       charts.coverageBars("coverage-chart", rows, apply);
       charts.triageDonut("triage-chart", rows, apply);
       return;
     }
+
+    // Gráficos de comparação utilizam apenas registros com mediana válida (delta != null)
     rows = rows.filter(row => row.delta != null);
     const history = mode === "history";
     charts.classBars("class-chart", rows, apply);
     charts.timeline("time-chart", rows, history, apply, years);
     charts.scatter("scatter-chart", rows, history, apply);
     charts.heatmap("heat-chart", rows, apply, years);
+
     if (!history) {
       const geography = m.stateCoverage(rows, state());
       charts.geographicMap("map-chart", data.geography, geography.entries, data.metadata.targetUF, apply);
@@ -1854,39 +2861,49 @@ const DashboardServiceNetwork = (() => {
     }
   }
 
-  // Mostra as contagens estaduais e os registros cuja localização ficou indefinida.
+  // Painel lateral acessível ao lado do mapa coroplético (legenda + ranking interativo de UFs).
   function mapSummary({ entries, unlocated }) {
     const summary = $("map-summary");
     const legend = el("div", null, "legend");
     legend.setAttribute("role", "group");
     legend.setAttribute("aria-label", "Comparações por estado");
-    legend.append(...charts.mapLegend.map(([color, label]) => {
-      const swatch = el("i");
-      swatch.style.setProperty("--swatch", color);
-      swatch.setAttribute("aria-hidden", "true");
-      const group = el("span");
-      group.append(swatch, document.createTextNode(label));
-      return group;
-    }));
+    legend.append(
+      ...charts.mapLegend.map(([color, label]) => {
+        const swatch = el("i");
+        swatch.style.setProperty("--swatch", color);
+        swatch.setAttribute("aria-hidden", "true");
+        const group = el("span");
+        group.append(swatch, document.createTextNode(label));
+        return group;
+      })
+    );
+
     const title = entries.length ? "Estados com mais comparações" : "Nenhum estado com referências nesta seleção";
     summary.replaceChildren(el("h3", title), legend);
+
     if (entries.length) {
       const list = el("ol");
       const addStates = (list, entries) => {
         for (const entry of entries) {
-          const item = el("li"), button = el("button", null, "state-button");
+          const item = el("li");
+          const button = el("button", null, "state-button");
           button.type = "button";
           button.dataset.uf = entry.uf;
           button.append(el("span", stateLabel(entry.uf)), el("strong", m.number(entry.comparisons)));
-          button.setAttribute("aria-label", stateLabel(entry.uf) + " · " + m.number(entry.comparisons) + " comparações · " +
-            m.number(entry.references) + " referências distintas · " + m.number(entry.universities) + " universidades");
+          button.setAttribute(
+            "aria-label",
+            stateLabel(entry.uf) + " · " + m.number(entry.comparisons) + " comparações · " +
+              m.number(entry.references) + " referências distintas · " + m.number(entry.universities) + " universidades"
+          );
           button.addEventListener("click", () => apply({ state: entry.uf }));
           item.append(button);
           list.append(item);
         }
       };
+
       addStates(list, entries.slice(0, 6));
       summary.append(list);
+
       if (entries.length > 6) {
         const details = el("details");
         const rest = el("ol");
@@ -1895,38 +2912,57 @@ const DashboardServiceNetwork = (() => {
         details.append(el("summary", "Ver mais " + m.number(entries.length - 6) + " UFs"), rest);
         summary.append(details);
       }
+
       summary.append(el("p", m.number(entries.length) + " UFs com referências na seleção. Uma comparação pode aparecer em mais de uma UF."));
     }
+
     if (unlocated) summary.append(el("p", m.number(unlocated) + " vínculos sem UF confirmada."));
-    if (data.metadata.targetUF) summary.append(el("p", "O contorno destaca a UF da UFC (" +
-      stateNames[data.metadata.targetUF] + ")."));
+    if (data.metadata.targetUF) {
+      summary.append(el("p", "O contorno destaca a UF da UFC (" + stateNames[data.metadata.targetUF] + ")."));
+    }
   }
+
+  // --------------------------------------------------------------------------
+  // 5. Tabela paginada de registros e ciclo principal de atualização (`refresh`)
+  // --------------------------------------------------------------------------
 
   function tableColumn(key, label, format = value => value) {
     return { key, label, read: row => format(row[key], row) };
   }
 
-  // Escolhe as colunas de acordo com o tipo de registro apresentado.
   function tableColumns() {
-    if (modelType() === "triage") return [
-      tableColumn("description", "Item"), tableColumn("year", "Ano da evidência"),
-      tableColumn("type", "Tipo", m.typeLabel), tableColumn("price", "Valor unitário"),
-      tableColumn("total", "Valor total"), tableColumn("quantity", "Quantidade"),
-    ];
-    if (mode === "coverage") return [
-      tableColumn("description", "Item"), tableColumn("year", "Ano do preço", m.displayYear),
-      tableColumn("catmat", "CATMAT"), tableColumn("coverage", "Situação", key => m.coverageNames[key]),
-      tableColumn("price", "Preço observado"), tableColumn("triage", "Triagem", key => m.triageNames[key]),
-    ];
+    if (modelType() === "triage") {
+      return [
+        tableColumn("description", "Item"),
+        tableColumn("year", "Ano da evidência"),
+        tableColumn("type", "Tipo", m.typeLabel),
+        tableColumn("price", "Valor unitário"),
+        tableColumn("total", "Valor total"),
+        tableColumn("quantity", "Quantidade"),
+      ];
+    }
+    if (mode === "coverage") {
+      return [
+        tableColumn("description", "Item"),
+        tableColumn("year", "Ano do preço", m.displayYear),
+        tableColumn("catmat", "CATMAT"),
+        tableColumn("coverage", "Situação", key => m.coverageNames[key]),
+        tableColumn("price", "Preço observado"),
+        tableColumn("triage", "Triagem", key => m.triageNames[key]),
+      ];
+    }
     return [
       tableColumn("description", "Item"),
-      mode === "history" ? tableColumn("year", "Períodos", (v, row) => row.olderYear + "–" + v) : tableColumn("year", "Ano"),
+      mode === "history"
+        ? tableColumn("year", "Períodos", (v, row) => row.olderYear + "–" + v)
+        : tableColumn("year", "Ano"),
       tableColumn("type", "Tipo de preço", m.typeLabel),
       tableColumn("price", mode === "history" ? "Mediana posterior" : "Preço UFC"),
       tableColumn("baseline", mode === "history" ? "Mediana anterior" : "Mediana externa"),
       tableColumn("delta", "Diferença"),
-      mode === "history" ? tableColumn("refCount", "Registros por ano", (value, row) => value + " / " + row.newerCount) :
-        tableColumn("refCount", "Referências / universidades", (value, row) => value + " / " + row.refInstitutions),
+      mode === "history"
+        ? tableColumn("refCount", "Registros por ano", (value, row) => value + " / " + row.newerCount)
+        : tableColumn("refCount", "Referências / universidades", (value, row) => value + " / " + row.refInstitutions),
     ];
   }
 
@@ -1939,24 +2975,31 @@ const DashboardServiceNetwork = (() => {
     return value || DASH;
   }
 
-  // Mostra a página atual da tabela e atualiza os controles de navegação.
   function renderTable() {
     const columns = tableColumns();
     const heading = $("table-head");
     const headRow = el("tr");
-    headRow.append(...columns.map(column => {
-      const field = el("th", column.label);
-      field.scope = "col";
-      return field;
-    }));
+    headRow.append(
+      ...columns.map(column => {
+        const field = el("th", column.label);
+        field.scope = "col";
+        return field;
+      })
+    );
     heading.replaceChildren(headRow);
-    $("results-title").textContent = mode !== "coverage" ? "Comparações da seleção" :
-      modelType() === "triage" ? "Fila de revisão por valor" : "Cobertura e exclusões";
+
+    $("results-title").textContent = mode !== "coverage"
+      ? "Comparações da seleção"
+      : modelType() === "triage"
+        ? "Fila de revisão por valor"
+        : "Cobertura e exclusões";
     $("record-count").textContent = m.number(renderedRows.length) + (mode === "coverage" ? " registros" : " comparações");
+
     const body = $("table-body");
     const maxPage = Math.max(0, Math.ceil(renderedRows.length / pageSize) - 1);
     page = Math.min(page, maxPage);
     body.replaceChildren();
+
     for (const row of renderedRows.slice(page * pageSize, (page + 1) * pageSize)) {
       const tr = el("tr");
       for (const col of columns) {
@@ -1965,8 +3008,13 @@ const DashboardServiceNetwork = (() => {
           const button = el("button", row.description || "Item " + row.item, "row-link");
           button.type = "button";
           button.addEventListener("click", () => details(row));
-          td.append(button, el("small", row.catmat ? "CATMAT " + row.catmat :
-            row.catalog ? "Código de catálogo " + row.catalog : "Item " + row.item));
+          td.append(
+            button,
+            el(
+              "small",
+              row.catmat ? "CATMAT " + row.catmat : row.catalog ? "Código de catálogo " + row.catalog : "Item " + row.item
+            )
+          );
           const classCode = materialClass(row);
           if (classCode && classCode !== "—") td.append(el("small", m.categoryName(m.categoryCode(classCode))));
           if (modelType() === "comparison" && row.unit) td.append(el("small", "Preços por " + row.unit.toLocaleLowerCase("pt-BR")));
@@ -1979,36 +3027,47 @@ const DashboardServiceNetwork = (() => {
       }
       body.append(tr);
     }
+
     if (!renderedRows.length) {
-      const row = el("tr"), cell = el("td", "Nenhum registro nesta seleção.", "empty");
+      const row = el("tr");
+      const cell = el("td", "Nenhum registro nesta seleção.", "empty");
       cell.colSpan = columns.length;
       row.append(cell);
       body.append(row);
     }
+
     $("page-label").textContent = renderedRows.length ? "Página " + (page + 1) + " de " + (maxPage + 1) : "Sem páginas";
     $("previous-page").disabled = page === 0;
     $("next-page").disabled = page >= maxPage;
     $("download").disabled = !renderedRows.length;
   }
 
-  // Usa a mesma seleção para atualizar os controles, a tabela e as visualizações.
+  // Ponto central de sincronização: filtra dados, atualiza KPIs, redesenha gráficos e pagina a tabela.
   function refresh(resetPage = true) {
     if (resetPage) page = 0;
     syncFilters();
-    $("chart-note").textContent = mode === "coverage" ?
-      "Selecione um segmento para atualizar a cobertura, a triagem e a tabela." : mode === "history" ?
-      "Selecione uma classe, um ano, um ponto ou uma célula para filtrar as visões." : (state().institution || state().state) ?
-      "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão." :
-      "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
+
+    $("chart-note").textContent = mode === "coverage"
+      ? "Selecione um segmento para atualizar a cobertura, a triagem e a tabela."
+      : mode === "history"
+        ? "Selecione uma classe, um ano, um ponto ou uma célula para filtrar as visões."
+        : (state().institution || state().state)
+          ? "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão."
+          : "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
+
     const rows = m.filter(sourceRows(), state());
     // Mantém as pendências consultáveis na tabela e limita os indicadores a comparações com diferença calculada.
     const available = mode === "coverage" ? rows : rows.filter(row => row.delta != null);
     const pending = rows.length - available.length;
+
     const reviewNote = $("price-review-note");
     reviewNote.hidden = !pending;
-    reviewNote.textContent = pending ? m.number(pending) +
-      (pending === 1 ? " comparação em revisão. Consulte a tabela para ver a evidência." :
-        " comparações em revisão. Consulte a tabela para ver as evidências.") : "";
+    reviewNote.textContent = pending
+      ? m.number(pending) + (pending === 1
+        ? " comparação em revisão. Consulte a tabela para ver a evidência."
+        : " comparações em revisão. Consulte a tabela para ver as evidências.")
+      : "";
+
     if (pending && state().quality !== "pending") {
       const show = el("button", "Ver em revisão", "secondary-button");
       show.type = "button";
@@ -2018,14 +3077,23 @@ const DashboardServiceNetwork = (() => {
       });
       reviewNote.append(" ", show);
     }
+
     metrics(available);
     draw(rows);
+
     const allowed = new Set(rows.map(row => row.id));
     const tableRows = modelType() === "triage" ? triageRows.filter(row => allowed.has(coverageId(row))) : rows;
-    renderedRows = [...tableRows].sort((a, b) => Number(Boolean(a.qualityReasons)) - Number(Boolean(b.qualityReasons)) ||
-      sorting[sort](a, b) || a.id.localeCompare(b.id));
+    renderedRows = [...tableRows].sort((a, b) =>
+      Number(Boolean(a.qualityReasons)) - Number(Boolean(b.qualityReasons)) ||
+      sorting[sort](a, b) ||
+      a.id.localeCompare(b.id)
+    );
     renderTable();
   }
+
+  // --------------------------------------------------------------------------
+  // 6. Modal de evidências, referências individuais e links oficiais
+  // --------------------------------------------------------------------------
 
   function auditLink(target, url, label) {
     if (!url) return;
@@ -2051,20 +3119,24 @@ const DashboardServiceNetwork = (() => {
     target.append(list);
   }
 
-  // Monta o detalhe com valores, critérios de revisão e referências do registro.
+  // Abre o <dialog> modal com os detalhes completos, pareceres documentais e amostra de referências.
   function details(row) {
-    const dialog = $("detail-dialog"), body = $("detail-body");
+    const dialog = $("detail-dialog");
+    const body = $("detail-body");
     const kind = modelType();
     const history = mode === "history";
+
     $("detail-title").textContent = kind === "comparison" ? "Evidência da comparação" : "Evidência do item";
     body.replaceChildren(el("p", row.description || "Descrição não disponível na fonte exibida."));
     renderSourceLinks(body, row);
+
     const definition = el("dl");
     const evidenceItems = kind === "coverage" ? (evidenceByItem.get(row.id) || []) : [];
     const add = (label, value, parent = definition) => {
       if (value == null || value === "" || value === DASH) return;
       parent.append(el("dt", label), el("dd", value));
     };
+
     if (kind === "comparison") {
       if (row.qualityReasons) {
         const reasons = {
@@ -2092,11 +3164,19 @@ const DashboardServiceNetwork = (() => {
       add(history ? "Mediana anterior" : "Mediana externa", m.money(row.baseline));
       if (!history) add("Média externa", m.money(row.mean));
       add("Diferença", m.pct(row.delta));
-      if (!history) add("Amostra", m.number(row.refCount) + " registros · " +
-        m.number(row.refPurchases) + " compras · " + m.number(row.refInstitutions) + " universidades · " +
-        m.number(row.refSuppliers) + " fornecedores distintos");
+      if (!history) {
+        add(
+          "Amostra",
+          m.number(row.refCount) + " registros · " +
+            m.number(row.refPurchases) + " compras · " +
+            m.number(row.refInstitutions) + " universidades · " +
+            m.number(row.refSuppliers) + " fornecedores distintos"
+        );
+      }
       if (history) add("Períodos", row.olderYear + " / " + row.year + " · " + row.refCount + " / " + row.newerCount + " registros");
-      if (row.unitChanged) add("Unidade no histórico", "A unidade de fornecimento variou entre os períodos. Consulte as observações de cada ano.");
+      if (row.unitChanged) {
+        add("Unidade no histórico", "A unidade de fornecimento variou entre os períodos. Consulte as observações de cada ano.");
+      }
       add("ID da comparação", row.id);
       add("Observação UFC", row.observation);
       if (row.originalComparison) {
@@ -2118,6 +3198,7 @@ const DashboardServiceNetwork = (() => {
       if (row.reasons?.length) add("Motivos", row.reasons.map(reason => m.reasons[reason] || reason).join(" · "));
       if (row.flags?.length) add("Alertas", row.flags.map(flag => m.reasons[flag] || flag).join(" · "));
     }
+
     add("Tipo de preço", m.typeLabel(row.type));
     add("Quantidade", m.number(row.quantity));
     add("Unidade de fornecimento", row.unit);
@@ -2129,6 +3210,7 @@ const DashboardServiceNetwork = (() => {
     add("Item", row.item);
     add("Controle PNCP", row.pncp);
     add("CATMAT", row.catmat);
+
     const classCode = materialClass(row);
     if (classCode && classCode !== "—") {
       add("Categoria", m.categoryName(m.categoryCode(classCode)));
@@ -2137,23 +3219,34 @@ const DashboardServiceNetwork = (() => {
     add("Cópia local usada no painel", row.raw);
     add("Registro no CSV de origem", row.csvRecord);
     body.append(definition);
+
     if (kind === "comparison") renderMembers(body, row, history);
+
     if (evidenceItems.length) {
       body.append(el("h3", "Registros vinculados"));
       for (const evidence of evidenceItems) {
         const sub = el("details");
         const readiness = {
-          triage_ready: "Na fila", duplicate_archive: "Repetição de arquivo", review_required: "A conferir",
+          triage_ready: "Na fila",
+          duplicate_archive: "Repetição de arquivo",
+          review_required: "A conferir",
         };
-        sub.append(el("summary", m.typeLabel(evidence.type) + " · " + readiness[evidence.status] +
-          " · " + m.money(evidence.price ?? evidence.total)));
+        sub.append(
+          el("summary", m.typeLabel(evidence.type) + " · " + readiness[evidence.status] + " · " + m.money(evidence.price ?? evidence.total))
+        );
         const list = el("dl");
         add("Valor unitário", m.money(evidence.price), list);
         add("Valor total", m.money(evidence.total), list);
         add("Quantidade", m.number(evidence.quantity), list);
-        add("Origem do valor total", evidence.totalOrigin === "unit_price_times_quantity" ?
-          "Preço unitário × quantidade" : evidence.totalOrigin === "published_tender_item_total" ?
-          "Total do item de licitação" : "Total homologado publicado", list);
+        add(
+          "Origem do valor total",
+          evidence.totalOrigin === "unit_price_times_quantity"
+            ? "Preço unitário × quantidade"
+            : evidence.totalOrigin === "published_tender_item_total"
+              ? "Total do item de licitação"
+              : "Total homologado publicado",
+          list
+        );
         add("Contrato", evidence.contract, list);
         add("ID da evidência", evidence.id, list);
         add("Registro da fonte", evidence.sourceId, list);
@@ -2165,20 +3258,25 @@ const DashboardServiceNetwork = (() => {
         body.append(sub);
       }
     }
+
     lastDialogFocus = document.activeElement;
     dialog.showModal();
     $("close-dialog").focus();
   }
 
-  // Exibe as observações individuais que compõem a amostra de comparação.
   function renderMembers(body, row, history) {
     body.append(el("h3", history ? "Observações dos dois períodos" : "Referências da comparação"));
     for (const ref of [...row.members, ...(row.excludedMembers || [])]) {
       const item = el("details");
-      const name = history ? (ref.periodRole === "older" ? row.olderYear : row.year) :
-        data.institutions[ref.institution] + (ref.uf ? " · " + ref.uf : "");
-      item.append(el("summary", name + " · " + m.money(ref.price) + (ref.unit ? " / " + ref.unit : "") +
-        (ref.unitReview ? " · Fora do cálculo" : "")));
+      const name = history
+        ? (ref.periodRole === "older" ? row.olderYear : row.year)
+        : data.institutions[ref.institution] + (ref.uf ? " · " + ref.uf : "");
+      item.append(
+        el(
+          "summary",
+          name + " · " + m.money(ref.price) + (ref.unit ? " / " + ref.unit : "") + (ref.unitReview ? " · Fora do cálculo" : "")
+        )
+      );
       if (ref.unitReview) {
         item.append(el("p", ref.unitReview.note));
         auditLink(item, ref.unitReview.source, "Abrir documento da revisão");
@@ -2198,46 +3296,85 @@ const DashboardServiceNetwork = (() => {
     }
   }
 
-  // Exporta toda a seleção filtrada com os campos de origem e os valores exatos disponíveis.
+  // --------------------------------------------------------------------------
+  // 7. Exportação CSV da seleção filtrada
+  // --------------------------------------------------------------------------
   function download() {
     const info = [
-      ["id", "ID do registro"], ["item", "ID do item"], ["purchase", "ID da compra"],
-      ["catmat", "CATMAT"], ["type", "Tipo de preço"], ["date", "Data da fonte"],
-      ["unit", "Unidade de fornecimento"], ["unitOriginal", "Unidade na fonte"],
-      ["unitGroup", "Grupo do filtro de unidade"], ["source", "URL de origem"], ["raw", "Arquivo bruto"],
-      ["publicationDate", "Data de publicação"], ["csvRecord", "Registro no CSV de origem"],
-      ["pncp", "Controle PNCP"], ["pncpItem", "Número do item no PNCP"],
+      ["id", "ID do registro"],
+      ["item", "ID do item"],
+      ["purchase", "ID da compra"],
+      ["catmat", "CATMAT"],
+      ["type", "Tipo de preço"],
+      ["date", "Data da fonte"],
+      ["unit", "Unidade de fornecimento"],
+      ["unitOriginal", "Unidade na fonte"],
+      ["unitGroup", "Grupo do filtro de unidade"],
+      ["source", "URL de origem"],
+      ["raw", "Arquivo bruto"],
+      ["publicationDate", "Data de publicação"],
+      ["csvRecord", "Registro no CSV de origem"],
+      ["pncp", "Controle PNCP"],
+      ["pncpItem", "Número do item no PNCP"],
     ];
-    const more = mode === "external" ? [
-      ["refPurchases", "Compras de referência"], ["refSuppliers", "Fornecedores de referência"],
-      ["refCount", "Número de referências"], ["refInstitutions", "Universidades distintas"],
-      ["institutions", "Códigos das universidades da amostra"],
-      ["states", "UFs das unidades compradoras de referência"],
-    ] : mode === "history" ? [["olderYear", "Ano anterior"], ["refCount", "Registros anteriores"],
-      ["newerCount", "Registros posteriores"]] : modelType() === "triage" ?
-      [["contract", "Contrato"], ["member", "CSV no ZIP"], ["line", "Linha"], ["flags", "Alertas"]] :
-      [["reasons", "Motivos de exclusão"]];
+
+    const more = mode === "external"
+      ? [
+          ["refPurchases", "Compras de referência"],
+          ["refSuppliers", "Fornecedores de referência"],
+          ["refCount", "Número de referências"],
+          ["refInstitutions", "Universidades distintas"],
+          ["institutions", "Códigos das universidades da amostra"],
+          ["states", "UFs das unidades compradoras de referência"],
+        ]
+      : mode === "history"
+        ? [
+            ["olderYear", "Ano anterior"],
+            ["refCount", "Registros anteriores"],
+            ["newerCount", "Registros posteriores"],
+          ]
+        : modelType() === "triage"
+          ? [
+              ["contract", "Contrato"],
+              ["member", "CSV no ZIP"],
+              ["line", "Linha"],
+              ["flags", "Alertas"],
+            ]
+          : [["reasons", "Motivos de exclusão"]];
+
     if (modelType() === "comparison") {
       more.push(["qualityReasons", "Motivos de revisão da comparação"]);
     }
+
     const columns = tableColumns().map(col =>
-      ["price", "baseline", "delta", "total", "quantity"].includes(col.key) ?
-        { ...col, read: row => row[col.key + "Exact"] ? { exact: row[col.key + "Exact"] } : row[col.key] } : col);
+      ["price", "baseline", "delta", "total", "quantity"].includes(col.key)
+        ? { ...col, read: row => row[col.key + "Exact"] ? { exact: row[col.key + "Exact"] } : row[col.key] }
+        : col
+    );
+
     if (modelType() === "comparison") {
-      columns.push({
-        label: "Diferença calculada antes da revisão (%)",
-        read: row => row.originalComparison ? { exact: row.originalComparison.deltaExact } : null,
-      }, {
-        label: "Validação documental",
-        read: row => row.documentaryValidation?.note,
-      });
+      columns.push(
+        {
+          label: "Diferença calculada antes da revisão (%)",
+          read: row => row.originalComparison ? { exact: row.originalComparison.deltaExact } : null,
+        },
+        {
+          label: "Validação documental",
+          read: row => row.documentaryValidation?.note,
+        }
+      );
     }
+
     const extra = [...info, ...more].filter(([key]) => !columns.some(col => col.key === key));
     const catalogColumns = [
       { label: "Categoria de material", read: row => m.categoryName(m.categoryCode(materialClass(row))) },
       { label: "Classe de material", read: row => m.classLabel(materialClass(row)) },
     ];
-    const content = m.csv([...columns, ...catalogColumns, ...extra.map(([key, title]) => tableColumn(key, title))], renderedRows);
+
+    const content = m.csv(
+      [...columns, ...catalogColumns, ...extra.map(([key, title]) => tableColumn(key, title))],
+      renderedRows
+    );
     const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
     const link = el("a");
     link.download = "compras-ufc-" + mode + ".csv";
@@ -2246,7 +3383,11 @@ const DashboardServiceNetwork = (() => {
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  // Liga as abas aos estados de filtro e à atualização da interface.
+  // --------------------------------------------------------------------------
+  // 8. Eventos de interface, redimensionamento responsivo e inicialização
+  // --------------------------------------------------------------------------
+
+  // Alternância entre as 4 abas principais do painel
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       showingServices = button.dataset.mode === "services";
@@ -2271,6 +3412,8 @@ const DashboardServiceNetwork = (() => {
       refresh();
     });
   });
+
+  // Vinculação dos selects, busca textual, checkbox de amostra e controles de paginação
   for (const [id, key] of Object.entries(controlFields)) {
     $(id).addEventListener("change", event => apply({ [key]: event.target.value }, false));
   }
@@ -2291,7 +3434,10 @@ const DashboardServiceNetwork = (() => {
     configureSort();
     refresh();
   });
-  $("sort-filter").addEventListener("change", event => { sort = event.target.value; refresh(); });
+  $("sort-filter").addEventListener("change", event => {
+    sort = event.target.value;
+    refresh();
+  });
   for (const [id, step] of [["previous-page", -1], ["next-page", 1]]) {
     $(id).addEventListener("click", event => {
       page += step;
@@ -2306,8 +3452,12 @@ const DashboardServiceNetwork = (() => {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") charts.hideTooltip();
   });
+
+  // Preenche metadados de auditoria e recorte temporal exibidos no cabeçalho/rodapé
   const snapshotLabels = {
-    consolidated: "Consolidação", disparities: "Disparidades", triage: "Triagem",
+    consolidated: "Consolidação",
+    disparities: "Disparidades",
+    triage: "Triagem",
     increment: "Ampliação do período",
   };
   for (const [key, id] of Object.entries(data.metadata.snapshots)) {
@@ -2317,12 +3467,15 @@ const DashboardServiceNetwork = (() => {
   $("scope-cutoff").textContent = "Até " + formatDate(data.metadata.end);
   $("scope-uasg").textContent = "UASG " + data.metadata.uasg;
   $("scope").hidden = false;
+
   if (data.metadata.snapshots.increment) {
     const triagePeriod = data.metadata.triageStart.slice(0, 4) + "–" + data.metadata.triageEnd.slice(0, 4);
     $("coverage-scope").textContent = "A cobertura reúne a base e a triagem de " + triagePeriod +
       " e os registros de preço avaliados na ampliação. A fila e o levantamento de itens sem preço partem da coleta original.";
     $("coverage-scope").hidden = false;
   }
+
+  // Redesenha os gráficos SVG com debounce de 120 ms ao redimensionar a janela, preservando o foco de teclado
   let resizeTimer;
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer);
@@ -2338,6 +3491,8 @@ const DashboardServiceNetwork = (() => {
       }
     }, 120);
   });
+
+  // Renderização inicial do painel
   $("loading").hidden = true;
   $("dashboard").hidden = false;
   configureMode();
