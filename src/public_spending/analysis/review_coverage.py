@@ -10,6 +10,8 @@ from public_spending.analysis.tables import write_rows
 from public_spending.pipeline.prepare import records
 
 
+# Conta a cobertura da revisão por observação e identifica os itens ainda pendentes de avaliação
+# documental.
 def write_review_coverage(
     source: Path,
     dest: Path,

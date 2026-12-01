@@ -1,3 +1,5 @@
+# Cobre a conclusão da aquisição, da interpretação das unidades ao mart e à reprodução dos
+# arquivos mensais do Portal.
 import csv
 import io
 import json
@@ -116,6 +118,8 @@ def test_group_keys_canonicalize_capacity_but_separate_price_semantics():
     assert kg["price_normalized"] == grams["price_normalized"]
 
 
+# Confere que a cobertura mantém o universo completo e que os registros da UFC ficam fora da
+# referência externa.
 def test_mart_outputs_full_universe_and_excludes_target_from_external_groups(tmp_path):
     source = tmp_path / "source"
     snapshot(source)
@@ -155,6 +159,7 @@ def test_mart_outputs_full_universe_and_excludes_target_from_external_groups(tmp
     )
 
 
+# Cria um ZIP de teste com o esquema e os registros esperados pelo leitor do Portal.
 def portal_archive(path: Path, headers=None, rows=None):
     headers = headers or [
         "Código UG",

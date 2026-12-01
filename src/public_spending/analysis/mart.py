@@ -132,6 +132,7 @@ GAP_FIELDS = (
 )
 
 
+# Exporta uma cópia tabular do Parquet para consulta em ferramentas que leem CSV.
 def export_csv(path: Path) -> None:
     """CSV interoperável: decimal com ponto, JSON apenas para campos compostos."""
     with path.with_suffix(".csv").open("w", newline="", encoding="utf-8-sig") as stream:
@@ -147,6 +148,7 @@ def rounded(value: Decimal) -> Decimal:
         return value.quantize(Decimal("0.00000001"), rounding=ROUND_HALF_EVEN)
 
 
+# Interpola o percentil solicitado sobre a série de preços.
 def percentile(values: list[Decimal], fraction: Decimal) -> Decimal:
     """Linear interpolation on sorted observations (descriptive, not a benchmark)."""
     with localcontext() as ctx:
@@ -159,6 +161,7 @@ def percentile(values: list[Decimal], fraction: Decimal) -> Decimal:
         )
 
 
+# Organiza as informações de catálogo para consulta pelo código CATMAT.
 def catalog_index(directory: Path) -> dict[str, dict[str, Any]]:
     candidates: dict[str, dict[str, dict[str, set[str]]]] = defaultdict(
         lambda: defaultdict(lambda: defaultdict(set))
@@ -182,6 +185,7 @@ def catalog_index(directory: Path) -> dict[str, dict[str, Any]]:
     return result
 
 
+# Completa a classificação do registro com os campos disponíveis no catálogo.
 def enrich_catalog(
     row: dict[str, Any], catalog: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -196,6 +200,7 @@ def enrich_catalog(
     return row
 
 
+# Empacota valores originais, conversões e resultado da elegibilidade no formato do mart.
 def observation_record(row, role, start, end, uasg, orgao):
     normalized = unit(row)
     factor = normalized["factor"]
@@ -259,6 +264,7 @@ def observation_record(row, role, start, end, uasg, orgao):
     return record
 
 
+# Grava o universo de observações, as tabelas agregadas de candidatos e a cobertura da seleção.
 def build_mart(directory, dest, target_rows, start, end, uasg, orgao):
     # Full-universe output streams references; only eligible group members are retained.
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)

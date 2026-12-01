@@ -37,6 +37,8 @@ def median(values: list[Decimal]) -> Decimal:
         return (values[n // 2] + values[(n - 1) // 2]) / 2
 
 
+# Calcula a diferença relativa em relação à referência. Um preço igual à referência produz zero
+# por cento.
 def percent(price: Decimal, baseline: Decimal) -> Decimal:
     if not price.is_finite() or not baseline.is_finite() or baseline <= 0:
         raise ValueError("Base da comparação deve ser positiva e finita")
@@ -45,6 +47,7 @@ def percent(price: Decimal, baseline: Decimal) -> Decimal:
         return (price / baseline - 1) * 100
 
 
+# Retira o ano da chave do produto para permitir a comparação das medianas anuais.
 def history_key(row: dict) -> tuple:
     key = product_key(row)
     return key[:1] + key[2:]  # Only calendar year is removed.
@@ -66,6 +69,7 @@ def as_table(path: Path, rows: list[dict]) -> None:
     export_csv(path)
 
 
+# Reconstrói referências com as respostas oficiais preservadas no cache local.
 def cached_references(
     consolidated: Path, enrichment: Path, parameters: dict
 ) -> tuple[list[dict], dict]:
@@ -247,6 +251,8 @@ def cached_references(
     }
 
 
+# Busca referências com a mesma chave de produto e compara o preço da UFC com a mediana e a
+# média da amostra.
 def compare_universities(
     targets: list[dict], references: list[dict]
 ) -> tuple[list[dict], list[dict]]:
@@ -266,6 +272,8 @@ def compare_universities(
         with localcontext() as context:
             context.prec = 50
             med, mean = median(prices), sum(prices, Decimal(0)) / Decimal(len(prices))
+            # As estatísticas são calculadas na unidade normalizada e convertidas para a unidade
+            # de fornecimento da UFC na saída.
             factor = Decimal(target["conversion_factor"])
             tp = Decimal(target["price_normalized_exact"])
             gid = identifier("university_disparity", target["observation_id"])
@@ -328,6 +336,8 @@ def compare_universities(
     ), members
 
 
+# Compara as medianas em pares de anos consecutivos entre os anos com observações de cada
+# produto.
 def compare_years(targets: list[dict]) -> tuple[list[dict], list[dict]]:
     grouped: dict[tuple, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for row in targets:
@@ -395,6 +405,8 @@ def compare_years(targets: list[dict]) -> tuple[list[dict], list[dict]]:
     ), members
 
 
+# Carrega os insumos, executa as duas comparações e salva as tabelas com seus membros e
+# manifesto.
 def assess(consolidated: Path, enrichment: Path, output: Path) -> dict:
     consolidated, enrichment, output = (
         p.resolve() for p in (consolidated, enrichment, output)

@@ -19,12 +19,15 @@ def decode(body: bytes) -> Any:
     return json.loads(body, parse_float=Decimal)
 
 
+# Usa JSON com chaves ordenadas para identificar o mesmo conteúdo independentemente da ordem dos
+# campos.
 def fingerprint(value: object) -> str:
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, default=str).encode()
     ).hexdigest()
 
 
+# Separa os metadados de coleta no SQLite das respostas brutas gravadas em arquivos.
 class Store:
     def __init__(self, root: Path) -> None:
         self.root = root
@@ -47,11 +50,13 @@ class Store:
           id TEXT PRIMARY KEY, started TEXT, finished TEXT, state TEXT, config TEXT, error TEXT);
         """)
 
+    # Identifica a consulta pela combinação de fonte, rota e parâmetros.
     def query_id(
         self, resource: str, url: str, params: dict[str, Any], snapshot: str
     ) -> str:
         return fingerprint([resource, url, params, snapshot])
 
+    # Recupera uma página já registrada junto com o caminho da resposta bruta.
     def cached(self, query: str, page: int) -> tuple[Any, str] | None:
         row = self.db.execute(
             "SELECT path FROM pages WHERE query=? AND page=?", (query, page)
@@ -61,6 +66,7 @@ class Store:
         path = row[0]
         return decode((self.root / path).read_bytes()), path
 
+    # Procura uma requisição idêntica que possa ser reutilizada a partir de outra consulta.
     def reuse(
         self, query: str, page: int, url: str, params: dict[str, Any]
     ) -> tuple[Any, str] | None:
@@ -86,6 +92,8 @@ class Store:
         self.db.commit()
         return decode((self.root / path).read_bytes()), path
 
+    # Grava o corpo pelo hash de conteúdo e registra o caminho correspondente nos metadados da
+    # página.
     def save(
         self, query: str, page: int, url: str, params: dict[str, Any], body: bytes
     ) -> tuple[Any, str]:
@@ -115,6 +123,7 @@ class Store:
         self.db.commit()
         return value, rel
 
+    # Relaciona a consulta à execução e ao recurso que a solicitou.
     def bind(self, run_id: str, query: str, resource: str) -> None:
         self.db.execute(
             "CREATE TABLE IF NOT EXISTS run_queries (run_id TEXT, query TEXT, resource TEXT, PRIMARY KEY(run_id,query))"
@@ -125,6 +134,7 @@ class Store:
         )
         self.db.commit()
 
+    # Fixa a versão da página usada pela execução para permitir reprocessamento auditável.
     def pin(self, run_id: str, query: str, page: int, resource: str, path: str) -> None:
         self.db.execute(
             """INSERT OR REPLACE INTO run_pages
@@ -134,6 +144,7 @@ class Store:
         )
         self.db.commit()
 
+    # Registra o estado da consulta e as contagens associadas à paginação.
     def progress(
         self,
         run_id: str,

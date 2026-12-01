@@ -49,6 +49,8 @@ PACKAGING = {
 }
 
 
+# Interpreta a unidade declarada e procura evidências explícitas de conteúdo antes de aplicar um
+# fator de conversão.
 def unit(row: dict[str, Any]) -> dict[str, Any]:
     # Local import avoids a cycle while retaining the public rules.unit entry point.
     from public_spending.analysis.rules import VERSION, search_text

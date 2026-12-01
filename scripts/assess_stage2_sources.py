@@ -16,6 +16,7 @@ from public_spending.storage import now
 DIMENSIONS = ("identity", "product", "unit", "conditions", "price_semantics")
 
 
+# Relaciona a observação aos arquivos e campos que podem sustentar sua avaliação.
 def evidence(obs: dict, root: Path) -> list[dict]:
     sources = list(obs.get("target_source_records", []))
     research = obs.get("research_source_record")
@@ -109,6 +110,8 @@ def evidence(obs: dict, root: Path) -> list[dict]:
     return results
 
 
+# Percorre os pares do pacote e registra pendências por dimensão para orientar a leitura
+# documental.
 def assess(packet: Path, cases_path: Path | None = None) -> list[dict]:
     manifest = json.loads((packet / "packet_manifest.json").read_text())
     for name, checksum in manifest["outputs_sha256"].items():

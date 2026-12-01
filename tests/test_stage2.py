@@ -1,3 +1,4 @@
+# Simula pareceres independentes para conferir consenso, cobertura e liberação de comparações.
 """A liberação exige consenso, provas completas e a cobertura preservada."""
 
 import copy
@@ -113,6 +114,7 @@ def test_coverage_does_not_label_unreviewed_pairs_as_documentary_findings():
     )
 
 
+# Monta as entradas e os pareceres usados para testar a publicação restrita da etapa.
 @pytest.fixture
 def snapshot(tmp_path):
     analysis, packet, text = (
@@ -258,6 +260,7 @@ def snapshot(tmp_path):
     }
 
 
+# Muda a decisão na massa de teste para simular outro desfecho de revisão.
 def change_decision(snapshot: dict, decision: str) -> None:
     directory = snapshot["independent_directory"]
     rows = json.loads((directory / "decisions.json").read_text())

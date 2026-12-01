@@ -143,6 +143,7 @@ def university(label: str | None, unit_name: str | None) -> bool:
     )
 
 
+# Percorre os dados do arquivo com projeção de colunas e filtro para reduzir a leitura.
 def scan(path: Path, columns: tuple[str, ...], select):
     """Filtra por lotes e mantém o ordinal do registro no CSV, sem o cabeçalho."""
     with ZipFile(path) as archive:
@@ -194,6 +195,7 @@ def archive_url(path: Path) -> str:
     return f"{ARCHIVE_BASE}/{dataset}/{year}/{month}/{path.name}"
 
 
+# Indexa registros por identidade, priorizando a versão mais recente segundo os campos da fonte.
 def latest(rows, key_fields: tuple[str, ...]) -> dict:
     records: dict[tuple, tuple[int, dict]] = {}
     conflicts = set()
@@ -215,6 +217,7 @@ def latest(rows, key_fields: tuple[str, ...]) -> dict:
     return records
 
 
+# Cruza compras, itens e resultados dos arquivos oficiais para recuperar registros no escopo.
 def official_rows(directory: Path, target_codes: set[str]):
     """Junção por compra, item, órgão e UASG, dentro da partição de publicação."""
     for purchases_path in sorted(directory.glob("compra_[0-9]*.csv.zip")):
@@ -337,6 +340,7 @@ def official_rows(directory: Path, target_codes: set[str]):
         print(f"PNCP {suffix.removesuffix('.csv.zip')} processado", flush=True)
 
 
+# Seleciona as observações que vêm dos arquivos de pesquisa de preços.
 def research_rows(directory: Path, target_codes: set[str]):
     for path in sorted(directory.glob("material_*.csv.zip")):
         for line, row in scan(
@@ -392,6 +396,7 @@ def research_rows(directory: Path, target_codes: set[str]):
         print(f"Pesquisa {path.name} processada", flush=True)
 
 
+# Reaproveita as observações disponíveis na coleta local.
 def api_rows(acquisition: Path, run: str):
     processed = acquisition / "processed" / run
     items = {
@@ -427,6 +432,7 @@ def api_rows(acquisition: Path, run: str):
         }
 
 
+# Converte cada candidato para o formato usado na comparação com a base existente.
 def normalized(row: dict, end: str) -> dict:
     # O formato de alvo normaliza ambos os conceitos. O papel final permanece explícito.
     record = observation_record(
@@ -463,6 +469,7 @@ def normalized(row: dict, end: str) -> dict:
     return record
 
 
+# Compõe a chave de identidade usada na seleção de observações novas.
 def row_key(row: dict) -> tuple:
     return (
         row["price_type"],
@@ -473,6 +480,7 @@ def row_key(row: dict) -> tuple:
     )
 
 
+# Representa os valores e campos relacionados ao preço para comparar versões do mesmo evento.
 def fingerprint_prices(row: dict) -> tuple:
     return tuple(
         row.get(key)
@@ -488,6 +496,7 @@ def fingerprint_prices(row: dict) -> tuple:
     )
 
 
+# Analisa registros do recorte ampliado e separa as observações aproveitáveis das pendências.
 def select_new(rows, end: str) -> tuple[list[dict], list[dict]]:
     by_identity: dict[tuple, dict] = {}
     conflicts: set[tuple] = set()
@@ -526,6 +535,7 @@ def select_new(rows, end: str) -> tuple[list[dict], list[dict]]:
     )
 
 
+# Confere se os arquivos necessários para o recorte escolhido estão disponíveis.
 def check_archives(directory: Path, end: str) -> list[Path]:
     archives = sorted(directory.glob("*.csv.zip"))
     available = {path.name for path in archives}
@@ -544,6 +554,8 @@ def write_observations(path: Path, data: list[dict]) -> None:
         export_csv(path)
 
 
+# Integra arquivos e coleta local, preserva o vínculo com a base original e registra a
+# ampliação.
 def build(
     acquisition: Path, run: str, consolidated: Path, disparities: Path, output: Path
 ) -> dict:
@@ -612,6 +624,8 @@ def build(
         inputs[str(path)] = path.stem.split("-", 1)[1]
     verify_files(inputs)
 
+    # Reúne as observações da UFC disponíveis para descobrir quais códigos CATMAT devem ser
+    # buscados também como referência.
     api = [r for r in api_rows(acquisition, run) if in_scope(r["result_date"], end)]
     research_targets = [
         r for r in research_rows(directory, set()) if in_scope(r["result_date"], end)
@@ -637,6 +651,8 @@ def build(
                 row[field] = str(old_source / row[field])
         row["source_kind"] = "prior_consolidation"
     targets = [*old_targets, *new_targets]
+    # Mantém as comparações externas publicadas e calcula as externas apenas para os novos
+    # alvos.
     old_external = pq.read_table(
         disparities / "university_disparities.parquet"
     ).to_pylist()
@@ -644,6 +660,7 @@ def build(
         [r for r in new_targets if r["comparison_eligible"]],
         [r for r in references if r["comparison_eligible"]],
     )
+    # Refaz o histórico anual com a base anterior e as observações do período ampliado.
     historic, historic_members = compare_years(
         [
             r
@@ -741,6 +758,7 @@ def build(
     return {"directory": str(dest), **summary}
 
 
+# Verifica os arquivos e as contagens registrados no manifesto do incremento.
 def verify(directory: Path) -> dict:
     manifest = verified_artifact(directory, "period_manifest.json")
     verify_files(manifest["inputs_sha256"])

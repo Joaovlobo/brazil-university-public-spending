@@ -1,3 +1,4 @@
+# Cobre o enriquecimento, a seleção do piloto e a verificação dos anexos com artefatos locais.
 import json
 import zipfile
 from decimal import Decimal
@@ -29,6 +30,7 @@ def same_partition(prefix, wanted="development"):
     )
 
 
+# Prepara um mart reduzido com estratos e controles para exercitar a seleção do piloto.
 def pilot_mart(tmp_path):
     source = tmp_path / "source"
     snapshot(source)
@@ -160,6 +162,7 @@ def test_coverage_does_not_call_automatic_rejection_documentary_rejection(tmp_pa
     assert summary["status_counts"] == {"rejected": 1}
 
 
+# Fornece uma referência e uma resposta oficial para testar as regras de correspondência.
 @pytest.fixture
 def official_case():
     ref = observation_record(reference(), "reference", START, END, "153045", "26233")

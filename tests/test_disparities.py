@@ -1,3 +1,5 @@
+# Usa séries de preços pequenas para conferir os percentuais, as medianas e os limites de cada
+# grupo de referência.
 from decimal import Decimal
 
 import pytest
@@ -54,6 +56,8 @@ def test_different_supply_sizes_and_descriptions_are_not_merged():
     )[0]
 
 
+# Usa observações com apresentações compatíveis para conferir a unidade em que as medianas são
+# comparadas.
 def test_history_compares_annual_medians_in_a_common_supply_unit():
     old = canonical("a")
     old.update(

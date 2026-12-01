@@ -24,6 +24,7 @@ from public_spending.storage import now
 LIMIT = 128 * 1024**2
 
 
+# Localiza PDFs dentro dos contêineres e contabiliza o tamanho descompactado.
 def zip_pdfs(
     archive: zipfile.ZipFile,
     depth: int = 0,
@@ -71,6 +72,7 @@ def zip_pdfs(
     return pdfs
 
 
+# Indexa o texto por página para permitir a localização do trecho na revisão.
 def pdf_text(job: tuple[str, str]) -> dict:
     source, destination = map(Path, job)
     result = {"pdf_path": str(source), "pdf_sha256": digest(source)}
@@ -101,6 +103,7 @@ def pdf_text(job: tuple[str, str]) -> dict:
     return result
 
 
+# Identifica os documentos disponíveis de acordo com o formato do arquivo preservado.
 def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]]]:
     with path.open("rb") as stream:
         header = stream.read(16)
@@ -172,6 +175,8 @@ def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]
     return details, entries
 
 
+# Processa os anexos indicados pelo plano de revisão e registra as origens e pendências de
+# extração.
 def extract(
     packet: Path, output: Path, plan: Path, archive_tool: Path | None = None
 ) -> dict:

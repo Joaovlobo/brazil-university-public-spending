@@ -7,6 +7,7 @@ from typing import Any
 from public_spending.analysis.tables import digest
 
 
+# Confere as assinaturas dos artefatos analíticos antes de permitir seu consumo por outra etapa.
 def verified_analysis(directory: Path) -> dict[str, Any]:
     manifest = json.loads((directory / "analysis_manifest.json").read_text())
     if manifest.get("state") != "complete" or not manifest.get("inputs_unchanged"):
@@ -20,6 +21,7 @@ def verified_analysis(directory: Path) -> dict[str, Any]:
     return manifest
 
 
+# Lê o manifesto de uma etapa e confirma a integridade dos artefatos que ele identifica.
 def verified_artifact(directory: Path, manifest_name: str) -> dict[str, Any]:
     """Confere os arquivos de um artefato; o chamador confere sua filiação."""
     manifest = json.loads((directory / manifest_name).read_text())

@@ -1,3 +1,5 @@
+# Exercita a seleção de grupos, as estatísticas e a preservação do recorte e das fontes no
+# relatório.
 """Exploração separa conceitos e produtos e reproduz os denominadores dos gráficos."""
 
 import json
@@ -29,6 +31,8 @@ def save(path, data):
     path.write_text(json.dumps(data, default=str))
 
 
+# Simula um resultado oficial com seus próprios campos para testar a criação de uma nova
+# observação.
 def recovered(parent, *, unit="UNIDADE", **result_updates):
     item = {
         "idCompra": parent["purchase_id"],
@@ -67,6 +71,7 @@ def recovered(parent, *, unit="UNIDADE", **result_updates):
     return check
 
 
+# Reúne os insumos mínimos para executar a exploração e verificar o relatório resultante.
 @pytest.fixture
 def dataset(inputs, tmp_path):  # noqa: F811
     analysis, stage2 = inputs

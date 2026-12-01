@@ -166,6 +166,7 @@ def amount_text(value: str | None):
     return None
 
 
+# Estrutura a evidência de preço encontrada nos resultados oficiais de Compras.
 def official_evidence(row: dict, item: dict, source: Path) -> dict:
     raw = json.loads(row["original_fields"])
     value = row["homologated_unit_price"]
@@ -206,6 +207,7 @@ def official_evidence(row: dict, item: dict, source: Path) -> dict:
     }
 
 
+# Monta a evidência do Portal com seus localizadores, valores e dados de contrato.
 def portal_evidence(row: dict, item: dict, headers: list[dict]) -> dict:
     raw = json.loads(row["original_fields"])
     contract = row["resource"] == "ITEMCOMPRA"
@@ -271,6 +273,7 @@ def portal_evidence(row: dict, item: dict, headers: list[dict]) -> dict:
     }
 
 
+# Aplica critérios de identidade, data, quantidade e semântica para qualificar a evidência.
 def assess_evidence(row: dict, start: str, end: str) -> None:
     reasons = row["reasons"]
     flags = []
@@ -303,6 +306,7 @@ def assess_evidence(row: dict, start: str, end: str) -> None:
     )
 
 
+# Analisa versões repetidas de um item de contrato para identificar duplicatas e divergências.
 def resolve_contract_events(evidence: list[dict]) -> None:
     contracts = defaultdict(list)
     for row in evidence:
@@ -332,6 +336,7 @@ def resolve_contract_events(evidence: list[dict]) -> None:
                     row["reasons"].append("same_contract_item_in_another_archive")
 
 
+# Define os campos que precisam coincidir antes de propor referências para a mesma evidência.
 def comparison_key(row: dict) -> tuple | None:
     description = row["description_original"]
     if (
@@ -352,6 +357,7 @@ def comparison_key(row: dict) -> tuple | None:
     )
 
 
+# Monta grupos de candidatos considerando as condições e a origem dos registros.
 def comparison_candidates(
     eligible: list[dict], consolidated: Path, source: Path, parameters: dict
 ) -> list[dict]:
@@ -403,6 +409,7 @@ def comparison_candidates(
     return members
 
 
+# Resume os vínculos encontrados para cada item do universo sem preço.
 def describe_coverage(items: list[dict], evidence: list[dict]) -> list[dict]:
     by_item = defaultdict(list)
     for row in evidence:
@@ -424,6 +431,7 @@ def describe_coverage(items: list[dict], evidence: list[dict]) -> list[dict]:
     return coverage
 
 
+# Organiza as evidências aptas a seguir para revisão.
 def make_queue(eligible: list[dict]) -> list[dict]:
     buckets = defaultdict(list)
     for row in eligible:
@@ -439,6 +447,7 @@ def make_queue(eligible: list[dict]) -> list[dict]:
     ]
 
 
+# Reúne evidências de Compras e do Portal para os itens do recorte.
 def collect_evidence(
     consolidated: Path, source: Path, processed: Path, portal: Path, parameters: dict
 ) -> tuple[list[dict], list[dict]]:
@@ -516,6 +525,7 @@ def collect_evidence(
     return list(cohort.values()), evidence
 
 
+# Conta itens e evidências por situação, preservando a distinção entre esses denominadores.
 def summarize(
     coverage: list[dict],
     evidence: list[dict],
@@ -549,12 +559,14 @@ def summarize(
     }
 
 
+# Compara os hashes atuais dos caminhos registrados com as assinaturas esperadas.
 def verify_files(paths: dict[str, str]) -> None:
     for location, checksum in paths.items():
         if digest(Path(location)) != checksum:
             raise ValueError(f"Arquivo de origem alterado: {location}")
 
 
+# Valida insumos, produz a fila e publica as saídas com manifesto.
 def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
     consolidated, portal, output = (p.resolve() for p in (consolidated, portal, output))
     verify_consolidation(consolidated)
@@ -685,6 +697,7 @@ def run_triage(consolidated: Path, portal: Path, output: Path) -> dict:
     return {"directory": str(dest), "triage_run_id": triage_id, **summary}
 
 
+# Confere a integridade das tabelas e a coerência dos vínculos e das contagens.
 def verify_triage(directory: Path) -> dict:
     manifest = verified_artifact(directory, MANIFEST)
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

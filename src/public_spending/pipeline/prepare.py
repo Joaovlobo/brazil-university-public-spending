@@ -22,11 +22,14 @@ def records(path: Path) -> Iterator[dict[str, Any]]:
             yield from batch.to_pylist()
 
 
+# Reconhece o nome institucional usado para delimitar as universidades na base de referências.
 def university_name(name: str | None) -> bool:
     """Indicador textual baseado no nome oficial do órgão; não classifica hospital como universidade."""
     return bool(name and re.search(r"\bUNIVERSIDADE\b|\bUNIVERS\.", name.upper()))
 
 
+# Cruza compras, itens e resultados e prepara a base da UFC e o universo de referências com seus
+# vínculos de origem.
 def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
     effective = quality.get("effective_config", {})
     config = replace(
@@ -92,6 +95,7 @@ def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
             if university_name(ref["institution_name"]):
                 university_counts[key] += 1
                 institutions[ref["institution_code"]] = ref["institution_name"]
+    # Exige coincidência de item e compra para associar um resultado ao cadastro do item.
     outcomes: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in records(directory / "results.parquet"):
         if (
@@ -115,6 +119,8 @@ def prepare(config: Config, quality: dict[str, Any]) -> dict[str, Any]:
             == 1
             and not json.loads(r["original_fields"]).get("dataCancelamentoPncp")
         ]
+        # Prioriza resultados ativos. A pesquisa de preços só entra como fonte quando o item não
+        # tem resultados registrados.
         sources: list[dict[str, Any] | None] = list(
             active_awards or ([] if awards else refs)
         ) or [None]

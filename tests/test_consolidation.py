@@ -1,3 +1,5 @@
+# Monta snapshots mínimos de análise e revisão para conferir a publicação, as exclusões e a
+# integridade da base consolidada.
 """Falhas locais não bloqueiam a base; semântica e rastreabilidade são preservadas."""
 
 import json
@@ -44,6 +46,8 @@ def save(path, data):
     path.write_text(json.dumps(data))
 
 
+# Prepara as entradas verificáveis de consolidação e inclui observações com situações
+# diferentes.
 @pytest.fixture
 def inputs(tmp_path):
     analysis, stage2 = tmp_path / "analysis", tmp_path / "stage2"

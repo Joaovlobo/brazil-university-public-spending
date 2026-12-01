@@ -16,6 +16,8 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import now
 
 
+# Identifica o formato e registra os testes possíveis sobre a integridade do arquivo e seus
+# membros.
 def inspect(path: Path, max_uncompressed: int) -> dict:
     with path.open("rb") as stream:
         header = stream.read(16)
@@ -90,6 +92,7 @@ def inspect(path: Path, max_uncompressed: int) -> dict:
     }
 
 
+# Percorre os anexos do snapshot e consolida os resultados das verificações em um relatório.
 def check(source: Path, output: Path, max_uncompressed_mb: int = 1024) -> dict:
     source, output = source.resolve(), output.resolve()
     if output == source or source in output.parents or max_uncompressed_mb < 1:

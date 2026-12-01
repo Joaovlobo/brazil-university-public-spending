@@ -178,17 +178,20 @@ PAIR_FIELDS = (
 )
 
 
+# Produz a assinatura SHA-256 usada para verificar a integridade de arquivos.
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+# Gera identificadores estáveis para observações e pares a partir de suas partes.
 def identifier(*parts: Any) -> str:
     return hashlib.sha256(
         json.dumps(parts, default=str, ensure_ascii=False).encode()
     ).hexdigest()
 
 
+# Escreve em lotes com um esquema conhecido, inclusive quando a tabela está vazia.
 def write_rows(
     path: Path, rows: Iterable[dict[str, Any]], fields: tuple[str, ...]
 ) -> None:
@@ -228,6 +231,7 @@ def write_rows(
             writer.write_table(pa.Table.from_pylist(clean, schema=schema))
 
 
+# Extrai campos de origem no formato compartilhado pelas tabelas analíticas.
 def provenance(row: dict[str, Any]) -> dict[str, Any]:
     return {
         key: row.get(key)

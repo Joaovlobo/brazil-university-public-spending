@@ -9,6 +9,7 @@ from public_spending.analysis.tables import digest
 from public_spending.pipeline.prepare import records
 
 
+# Compara os arquivos locais com as assinaturas e verifica a coerência do mart e da cobertura.
 def verify(directory: Path) -> dict:
     manifest = json.loads((directory / "analysis_manifest.json").read_text())
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

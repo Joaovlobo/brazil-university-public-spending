@@ -1,4 +1,5 @@
 :root {
+  /* Centraliza cores, medidas e valores compartilhados entre os componentes. */
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #192740;
@@ -24,6 +25,7 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .48; }
 :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid #1d51dc; outline-offset: 3px; }
+/* Mantém o atalho fora da área visível até receber foco pelo teclado. */
 .skip-link { position: fixed; z-index: 5; left: 12px; top: 12px; padding: .65rem 1rem; background: #fff; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 .shell { max-width: 1360px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 58px); }
@@ -42,10 +44,12 @@ h1 { letter-spacing: -.065em; line-height: .99; font-size: clamp(2.55rem, 6vw, 4
 .intro-copy p { color: var(--muted); line-height: 1.5; margin-top: .9rem; max-width: 56ch; }
 .scope { display: grid; justify-items: end; flex: 0 0 auto; gap: 2px; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--paper); font-weight: 700; font-variant-numeric: tabular-nums; }
 .scope small { color: var(--muted); font-size: .79rem; font-weight: 550; }
+/* Estiliza a navegação por abas e indica qual visão está ativa. */
 .views { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
 .views button { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: .82rem .75rem .68rem; color: var(--muted); white-space: nowrap; font-size: .95rem; font-weight: 660; }
 .views button[aria-pressed="true"] { color: var(--blue-dark); border-bottom-color: var(--blue); }
 .views button:focus-visible { outline-offset: -3px; }
+/* Organiza os controles e a indicação dos filtros que estão em uso. */
 .filters { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .filter-help { margin-top: .6rem; color: var(--muted); font-size: .86rem; line-height: 1.38; }
@@ -63,11 +67,13 @@ select { appearance: none; padding-right: 1.75rem; background-image: url("data:i
 .secondary-button:hover:not(:disabled) { background: var(--blue-pale); }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
 .chips button { background: var(--blue-pale); border: 1px solid #d7dfff; color: var(--blue-dark); border-radius: 5px; padding: .27rem .47rem; font-size: .82rem; }
+/* Dispõe os indicadores em cartões que acompanham a largura da página. */
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
 .metric { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: .86rem 1rem .95rem; }
 .metric span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.25; font-weight: 620; }
 .metric strong { display: block; font-size: clamp(1.32rem, 2.7vw, 2rem); letter-spacing: -.047em; margin-top: .21rem; font-weight: 780; font-variant-numeric: tabular-nums; }
 .reading-note { color: var(--muted); margin: 1rem 0 .82rem; font-size: .9rem; line-height: 1.45; }
+/* Distribui os gráficos na grade e permite que cartões largos ocupem toda a linha. */
 .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .card { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem clamp(.75rem, 2vw, 1.25rem) .85rem; }
 .card.wide { grid-column: 1 / -1; }
@@ -76,6 +82,7 @@ select { appearance: none; padding-right: 1.75rem; background-image: url("data:i
 .legend { display: flex; flex-wrap: wrap; gap: .36rem .65rem; margin-top: .52rem; color: var(--muted); font-size: .84rem; }
 .legend span { display: inline-flex; align-items: center; gap: .32rem; }
 .legend i { width: .62rem; height: .62rem; border-radius: 3px; background: var(--swatch); }
+/* Define estilos comuns para eixos, marcas interativas e seus estados de foco. */
 .plot { min-width: 0; margin-top: .8rem; overflow: auto; }
 .plot svg { display: block; width: 100%; overflow: hidden; }
 .plot .axis .domain { stroke: #9eacc3; }
@@ -89,6 +96,7 @@ select { appearance: none; padding-right: 1.75rem; background-image: url("data:i
 .plot .network-link .link-hit { fill: none; stroke: transparent; stroke-width: 18; }
 .plot .network-link:is(:focus-visible, :hover) .hit { stroke: #172b70; }
 .plot .mark-text { pointer-events: none; font-weight: 660; font-size: 14px; }
+/* Posiciona o mapa e o resumo por estado lado a lado quando há espaço. */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(245px, .62fr); gap: clamp(.5rem, 3vw, 2rem); align-items: start; }
 #map-chart svg { height: auto; }
 .map-summary { padding: .95rem 0 .75rem; min-width: 0; }
@@ -102,6 +110,7 @@ select { appearance: none; padding-right: 1.75rem; background-image: url("data:i
 .state-button:hover { background: var(--blue-pale); }
 .state-name { font: 700 12px system-ui, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #ffffffc8; stroke-width: 2px; pointer-events: none; }
 .empty { padding: 2.05rem .55rem; text-align: center; color: var(--muted); }
+/* Agrupa o cabeçalho, a área de rolagem da tabela e a paginação dos registros. */
 .records { margin-top: 1rem; }
 .records-head { display: flex; justify-content: space-between; gap: .75rem; align-items: end; padding-bottom: .85rem; flex-wrap: wrap; }
 .table-controls { align-items: end; }
@@ -124,6 +133,7 @@ td small { display: block; margin-top: .2rem; color: var(--muted); font-size: .8
 .method summary { cursor: pointer; font-weight: 700; color: var(--blue-dark); }
 .method details div { margin-top: .45rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0; font-size: .88rem; }
+/* Estiliza o detalhe do registro e sua sobreposição sobre o painel. */
 dialog { width: min(870px, calc(100vw - 28px)); max-height: calc(100vh - 32px); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
 dialog::backdrop { background: #1c2a5280; }
 .dialog-head { display: flex; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
@@ -135,10 +145,12 @@ dialog::backdrop { background: #1c2a5280; }
 #detail-body dt { font-weight: 700; color: var(--muted); }
 #detail-body dd { margin: 0; }
 .tooltip { position: fixed; z-index: 10; pointer-events: none; padding: .55rem .68rem; background: #142443; color: #fff; max-width: min(315px, 90vw); border-radius: 8px; box-shadow: 0 4px 12px #172a5140; font-size: .85rem; white-space: pre-line; line-height: 1.4; }
+/* Reduz o número de colunas quando o espaço disponível diminui. */
 @media (max-width: 860px) {
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Empilha os gráficos e o mapa em telas estreitas, preservando a rolagem da rede. */
 @media (max-width: 660px) {
   .intro { padding-top: 27px; align-items: start; }
   .scope { padding: .33rem .48rem; font-size: .84rem; }

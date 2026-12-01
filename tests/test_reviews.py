@@ -1,3 +1,4 @@
+# Verifica que decisões e histórico documental guardam o vínculo com o par e as evidências.
 import copy
 
 import pytest
@@ -6,6 +7,7 @@ from public_spending.analysis.reviews import DIMENSIONS, validate_reviews
 from public_spending.analysis.tables import digest
 
 
+# Monta um par com evidências locais para que cada teste possa alterar um requisito do parecer.
 @pytest.fixture
 def case(tmp_path):
     document = tmp_path / "result.txt"

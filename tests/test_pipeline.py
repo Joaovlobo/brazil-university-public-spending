@@ -1,3 +1,5 @@
+# Testa a coleta com respostas controladas para reproduzir paginação, falhas e retomadas em
+# disco.
 import json
 from datetime import date
 from decimal import Decimal
@@ -42,6 +44,8 @@ def test_windows_cover_leap_year():
             ).days == 1
 
 
+# Compara uma leitura inicial, uma retomada pelo cache e uma atualização que busca páginas
+# novamente.
 def test_checkpoint_resume_and_refresh(tmp_path):
     config = Config(output=tmp_path, rate=1e12, retries=0)
     calls = []
@@ -227,6 +231,7 @@ def test_sample_orchestration_preserves_pncp_link(tmp_path, monkeypatch):
     assert report["financial"]["state"] == "not_collected"
 
 
+# Simula uma falha de coleta para conferir o estado e o conteúdo do relatório produzido.
 def test_failure_generates_report_without_financial_claim(tmp_path, monkeypatch):
     from public_spending.pipeline import collect as pipeline
     from public_spending.pipeline.normalize import normalize

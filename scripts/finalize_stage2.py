@@ -6,6 +6,7 @@ from pathlib import Path
 
 from public_spending.analysis.stage2 import finalize
 
+# Os argumentos identificam os insumos da avaliação e o diretório do novo snapshot.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis", required=True, type=Path)

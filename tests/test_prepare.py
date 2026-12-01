@@ -1,3 +1,5 @@
+# Constrói tabelas pequenas para conferir as junções dos valores e a classificação das
+# instituições.
 import json
 from datetime import date
 from decimal import Decimal
@@ -10,6 +12,8 @@ from public_spending.pipeline.prepare import prepare, university_name
 from public_spending.storage import Store
 
 
+# Usa compras, itens e resultados controlados para testar a precisão da junção e o recorte
+# institucional.
 def test_precise_price_join_and_other_university_scope(tmp_path):
     store = Store(tmp_path)
     effective = {

@@ -1,3 +1,4 @@
+# Declara as dependências necessárias para executar a coleta, a análise e a geração do painel.
 [project]
 name = "university-public-spending"
 version = "0.1.0"
@@ -11,9 +12,11 @@ dependencies = [
     "pypdf>=7,<8",
 ]
 
+# Disponibiliza o comando do projeto ao instalar o pacote.
 [project.scripts]
 public-spending = "public_spending.cli:main"
 
+# Reúne as ferramentas de teste e verificação usadas no desenvolvimento.
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.11", "mypy>=1.15"]
 
@@ -24,6 +27,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/public_spending"]
 
+# Permite que os testes carreguem o pacote diretamente do diretório src.
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 

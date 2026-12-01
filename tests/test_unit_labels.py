@@ -1,3 +1,5 @@
+# Confere os rótulos exibidos e os agrupamentos aceitos a partir da unidade original e de seu
+# conteúdo declarado.
 import pytest
 
 from public_spending.analysis.unit_labels import supply_unit_labels
@@ -43,6 +45,7 @@ def test_supply_unit_uses_structured_content_when_available():
     ) == ("Frasco de 50 mL", "Frasco de 50 mL")
 
 
+# Verifica o tratamento de um registro cujos campos indicam conteúdos incompatíveis.
 def test_conflicting_unit_fields_are_kept_for_review():
     label, group = supply_unit_labels(
         {

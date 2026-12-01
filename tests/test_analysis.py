@@ -1,3 +1,5 @@
+# Usa observações sintéticas para exercitar as regras do piloto e verificar a geração offline
+# das tabelas.
 import json
 from decimal import Decimal
 
@@ -19,6 +21,8 @@ from public_spending.analysis.run import analyze, deduplicate_references, digest
 START, END = "2023-01-01", "2025-12-31"
 
 
+# Fornece um registro da UFC com padrões conhecidos para isolar o efeito de cada variação no
+# teste.
 def observation(**updates):
     row = {
         "item_id": "target",
@@ -47,6 +51,8 @@ def observation(**updates):
     return dict(row, **updates)
 
 
+# Fornece o lado externo do par, permitindo trocar características sem recriar a observação
+# inteira.
 def reference(**updates):
     row = {
         "item_id": "ref",
@@ -241,6 +247,8 @@ def test_duplicate_observation_preserves_origins_and_does_not_create_independenc
     assert deduplicate_references([first, second])[0]["duplicate_conflict"]
 
 
+# Prepara os arquivos locais necessários para percorrer a análise completa em um diretório
+# temporário.
 def snapshot(root):
     directory = root / "processed/test"
     reports = root / "reports"

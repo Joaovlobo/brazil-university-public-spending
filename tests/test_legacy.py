@@ -1,3 +1,5 @@
+# Confronta dados legados e respostas oficiais simuladas para verificar quais vínculos podem ser
+# sustentados.
 import importlib
 import json
 from decimal import Decimal
@@ -27,6 +29,8 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import Store
 
 
+# Prepara a identidade legada e sua contrapartida oficial para testar a recuperação controlada
+# de campos.
 @pytest.fixture
 def legacy_case():
     observation = observation_record(

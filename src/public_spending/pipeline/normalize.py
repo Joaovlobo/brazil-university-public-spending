@@ -38,6 +38,7 @@ NUMBERS = (
 )
 
 
+# Escolhe a versão mais recente pela data fornecida pela origem.
 def newer_version(previous: dict[str, Any], current: dict[str, Any]) -> dict[str, Any]:
     """Use source update time when comparable; otherwise retain the latest observation."""
     old, new = previous.get("updated_at_source"), current.get("updated_at_source")
@@ -48,6 +49,8 @@ def newer_version(previous: dict[str, Any], current: dict[str, Any]) -> dict[str
     return current if current["collected_at"] >= previous["collected_at"] else previous
 
 
+# Mapeia os nomes dos campos de cada API para a estrutura comum, preservando os conceitos de
+# preço de cada fonte.
 def canonical(resource: str, row: dict[str, Any]) -> dict[str, Any]:
     def first(*names: str) -> Any:
         return next((row[n] for n in names if row.get(n) is not None), None)
@@ -155,6 +158,8 @@ def canonical(resource: str, row: dict[str, Any]) -> dict[str, Any]:
     return r
 
 
+# Transforma as páginas brutas em tabelas tipadas e contabiliza duplicatas, ausências e
+# problemas de qualidade.
 def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
     store = Store(config.output)
     run = store.db.execute(
@@ -166,6 +171,8 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
         raise ValueError("Nenhuma execução encontrada")
     effective = json.loads(run[4])
     start, end = effective["start"], effective["end"]
+    # Usa as páginas fixadas para esta execução, preservando o vínculo com as respostas
+    # efetivamente coletadas.
     pages = store.db.execute(
         """SELECT resource,path,url,params,fetched_at,query,page FROM run_pages
         WHERE run_id=? ORDER BY fetched_at,page""",
@@ -226,6 +233,8 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
                             notes.append(f"{name}_missing")
                     if row["quantity"] == 0:
                         notes.append("quantity_zero")
+                # Cada recurso tem seu próprio campo de preço esperado. A ausência é registrada
+                # com o nome desse campo.
                 if resource in ("items", "references", "results"):
                     expected_price = {
                         "items": "estimated_unit_price",
@@ -320,6 +329,7 @@ def normalize(config: Config, run_id: str | None = None) -> dict[str, Any]:
         "pncp": {"process_id"},
     }
 
+    # Relê as referências da tabela temporária em ordem de chave e restaura os valores decimais.
     def reference_records():
         for (payload,) in store.db.execute("SELECT payload FROM ref_rows ORDER BY key"):
             r = json.loads(payload)

@@ -22,6 +22,8 @@ from public_spending.pipeline.transparency import collect_transparency
 from public_spending.storage import Store
 
 
+# Define os subcomandos disponíveis e encaminha cada execução para a etapa correspondente do
+# pipeline.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -111,6 +113,7 @@ def main() -> None:
             "--offline é uma opção de portal, enrich-pilot, enrich-legacy, consolidate, explore ou triage"
         )
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # Triagem, exploração, consolidação e revisão recebem os caminhos dos artefatos locais.
     if args.command == "triage":
         if not args.consolidated_directory or not args.portal_directory or args.refresh:
             parser.error(
@@ -164,6 +167,7 @@ def main() -> None:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # Os comandos a seguir usam os caminhos e o recorte definidos na configuração do ambiente.
     config = Config.from_env()
     if args.command == "enrich-legacy":
         if (
@@ -263,6 +267,8 @@ def main() -> None:
             http.close()
             store.db.close()
         return
+    # Amostra e coleta criam uma execução. Os comandos de processamento usam a execução
+    # escolhida.
     if args.command in ("sample", "collect"):
         try:
             run_id = collect(config, args.command == "sample", args.refresh, args.stage)

@@ -1,9 +1,13 @@
 "use strict";
 
+// Reúne os rótulos, as regras de filtro e as agregações que a interface usa para ler os dados
+// do painel.
 const DashboardModel = (catalog => {
   const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const precise = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
   const compact = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
+  // Fornece nomes curtos para alguns grupos do CATMAT e mantém o catálogo como fonte para os
+  // demais.
   const friendlyGroups = {
     "41": "Climatização e refrigeração", "58": "Comunicação", "61": "Energia e materiais elétricos",
     "64": "Medicamentos e produtos biológicos", "65": "Saúde, odontologia e veterinária",
@@ -75,6 +79,7 @@ const DashboardModel = (catalog => {
   const displayYear = value => value || "Sem ano";
   const scopeYear = row => row.year || "unknown";
   const labelForYear = value => value === "unknown" ? "Sem ano" : value;
+  // Inclui identificadores, descrição e categorias na busca textual normalizada.
   const searchText = row => norm([
     row.description, row.catmat, row.catalog, row.item, row.purchase, row.model, row.contract,
     classLabel(row.classCode), categoryName(categoryCode(row.classCode)),
@@ -87,6 +92,8 @@ const DashboardModel = (catalog => {
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
 
+  // Aplica os filtros em conjunto. O filtro geográfico verifica se a comparação possui uma
+  // referência correspondente.
   function filter(rows, filters) {
     const query = norm(filters.query);
     return rows.filter(row =>
@@ -105,6 +112,8 @@ const DashboardModel = (catalog => {
       (!query || searchText(row).includes(query)));
   }
 
+  // Conta comparações, referências e universidades distintas por UF. As referências sem UF têm
+  // uma contagem própria.
   function stateCoverage(rows, filters) {
     const states = new Map();
     let unlocated = 0;
@@ -131,6 +140,8 @@ const DashboardModel = (catalog => {
     return { entries, unlocated };
   }
 
+  // Conta uma ligação por comparação e universidade e limita a rede às classes e instituições
+  // com maior presença.
   function network(rows, filters) {
     const links = new Map();
     const universityCounts = new Map();
@@ -159,6 +170,7 @@ const DashboardModel = (catalog => {
     };
   }
 
+  // Aplica a formatação e o escape de campos usados pelo arquivo exportado.
   function csv(columns, rows) {
     const cell = value => {
       if (value == null) return "";

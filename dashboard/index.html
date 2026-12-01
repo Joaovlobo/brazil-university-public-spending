@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Análise exploratória das compras da Universidade Federal do Ceará.">
   <title>Compras da UFC · Observatório de preços</title>
+  <!-- O gerador incorpora os estilos do painel neste ponto. -->
   <!-- STYLES -->
 </head>
 <body>
@@ -24,6 +25,7 @@
       <div class="scope" hidden id="scope"><span id="scope-years"></span><small id="scope-cutoff"></small><small id="scope-uasg"></small></div>
     </section>
 
+    <!-- Escolhe a visão ativa. O JavaScript controla os filtros e gráficos disponíveis em cada aba. -->
     <nav class="views" aria-label="Visões do painel">
       <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
       <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
@@ -33,6 +35,7 @@
     <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
     <p id="loading" role="status">Carregando dados e gráficos…</p>
     <div id="dashboard" hidden>
+      <!-- Os identificadores dos controles são usados pelo JavaScript para sincronizar a seleção. -->
       <section class="filters" aria-label="Filtros coordenados">
         <div class="filter-grid">
           <label>Buscar item ou código
@@ -58,6 +61,7 @@
       <section class="metrics" id="metrics" aria-label="Indicadores da seleção" aria-live="polite"></section>
       <p class="reading-note" id="chart-note"></p>
 
+      <!-- Contêineres para os gráficos D3 das visões de comparação. -->
       <section class="chart-grid" id="external-charts" aria-label="Gráficos de comparação">
         <article class="card" id="class-card">
           <h2>Comparações por classe</h2><p>Até sete classes com mais comparações na seleção.</p>
@@ -90,6 +94,7 @@
         </article>
       </section>
 
+      <!-- A visão de cobertura usa gráficos próprios para inclusão de registros e triagem. -->
       <section class="chart-grid" id="coverage-charts" aria-label="Gráficos de cobertura" hidden>
         <article class="card">
           <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
@@ -102,6 +107,7 @@
         </article>
       </section>
 
+      <!-- A tabela mostra os registros da seleção e permite ordenar, abrir detalhes ou baixar o CSV. -->
       <section class="card wide records" aria-labelledby="results-title">
         <div class="records-head">
           <div><h2 id="results-title">Comparações da seleção</h2><p id="record-count" aria-live="polite"></p></div>
@@ -122,6 +128,7 @@
       </section>
     </div>
 
+    <!-- Explica a interpretação das medidas e recebe os identificadores das fontes usadas. -->
     <section id="metodologia" class="method" aria-labelledby="method-title">
       <h2 id="method-title">Como ler os dados</h2>
       <div class="method-grid">
@@ -134,12 +141,14 @@
     </section>
   </main>
 
+  <!-- Área preenchida pelo JavaScript para exibir a origem e os detalhes do registro selecionado. -->
   <dialog id="detail-dialog" aria-labelledby="detail-title">
     <div class="dialog-head"><h2 id="detail-title">Detalhe do registro</h2><form method="dialog"><button class="secondary-button" id="close-dialog">Fechar</button></form></div>
     <div id="detail-body"></div>
   </dialog>
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <footer class="site-footer"><div class="shell">Universidade Federal do Ceará · Visualização de Dados</div></footer>
+  <!-- O gerador insere aqui os dados, a biblioteca D3 e o código da interface. -->
   <!-- SCRIPTS -->
 </body>
 </html>

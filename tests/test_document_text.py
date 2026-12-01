@@ -1,3 +1,5 @@
+# Simula documentos e arquivos compactados para testar extração por página, rastreabilidade e
+# limites de leitura.
 import importlib
 import io
 import json
@@ -16,6 +18,7 @@ def extractor(monkeypatch):
     return importlib.import_module("extract_document_text")
 
 
+# Organiza o plano e o material preservado de um caso para testar a extração dirigida.
 @pytest.fixture
 def directed_packet(tmp_path):
     packet = tmp_path / "packet"

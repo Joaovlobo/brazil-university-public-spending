@@ -10,6 +10,8 @@ from public_spending.analysis.tables import digest
 from public_spending.pipeline.transparency import BASE, archive_rows
 from public_spending.storage import now
 
+# O arquivo manual é registrado no mesmo formato usado pelo cache de downloads para permitir o
+# reuso posterior.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)

@@ -73,6 +73,8 @@ def months(start: date, end: date) -> list[str]:
     return result
 
 
+# Identifica os meses anunciados na página do Portal antes de buscar os arquivos
+# correspondentes.
 def announced_months(html: str) -> set[str]:
     return {
         year + month
@@ -82,6 +84,8 @@ def announced_months(html: str) -> set[str]:
     }
 
 
+# Lê o CSV dentro do ZIP e guarda os campos e localizadores necessários para localizar a linha
+# original.
 def archive_rows(path: Path, dataset: str, month: str, uasg: str, url: str):
     """Stream CSV inside ZIP; no extraction to paths supplied by the archive."""
     with zipfile.ZipFile(path) as archive:
@@ -164,6 +168,7 @@ def archive_rows(path: Path, dataset: str, month: str, uasg: str, url: str):
             )
 
 
+# Interpreta os separadores decimais e de milhar usados pelo Portal.
 def decimal_br(value: str | None) -> Decimal | None:
     if not value:
         return None
@@ -174,6 +179,8 @@ def decimal_br(value: str | None) -> Decimal | None:
         return None
 
 
+# Usa os identificadores disponíveis para ligar os registros do Portal aos itens da base de
+# Compras.
 def link_rows(rows, source: Path, run_id: str):
     directory = source / "processed" / run_id
     items = {}
@@ -217,6 +224,8 @@ def link_rows(rows, source: Path, run_id: str):
         }
 
 
+# Organiza a obtenção ou a releitura dos arquivos mensais e documenta o alcance dos vínculos
+# encontrados.
 def collect_transparency(
     source: Path, run_id: str, output: Path, *, offline: bool = False
 ) -> dict[str, Any]:

@@ -17,6 +17,7 @@ from public_spending.analysis.triage import verify_triage
 from public_spending.pipeline.prepare import records
 
 
+# Identifica o tipo de snapshot e executa as conferências correspondentes à etapa.
 def verify(directory: Path) -> dict:
     if (directory / TRIAGE_MANIFEST).is_file():
         return verify_triage(directory)
@@ -153,6 +154,7 @@ def verify(directory: Path) -> dict:
     }
 
 
+# Confirma os vínculos do índice de anexos e a integridade do conteúdo preservado.
 def verify_documents(directory: Path, manifest: dict) -> dict:
     analysis = verified_analysis(Path(manifest["analysis_directory"]))
     extra = verify(Path(manifest["enrichment_directory"]))
@@ -226,6 +228,7 @@ def verify_documents(directory: Path, manifest: dict) -> dict:
     }
 
 
+# Confere a relação do texto extraído com o anexo e o localizador registrados.
 def verify_document_content(directory: Path, manifest: dict) -> dict:
     source = Path(manifest["source_directory"])
     upstream = verify(source)
@@ -271,6 +274,7 @@ def verify_document_content(directory: Path, manifest: dict) -> dict:
     }
 
 
+# Confere as saídas da recuperação legada e a cadeia de entradas usadas para obtê-las.
 def verify_legacy(directory: Path, manifest: dict) -> dict:
     analysis = Path(manifest["analysis_directory"])
     enrichment = Path(manifest["enrichment_directory"])

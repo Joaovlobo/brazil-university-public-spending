@@ -21,6 +21,7 @@ ROUTES = {
 }
 
 
+# Adapta as respostas da API Compras.gov.br para o formato consumido pela coleta.
 class Compras:
     def __init__(
         self,
@@ -40,6 +41,8 @@ class Compras:
         self.run_id = run_id
         self.offline = offline
 
+    # Percorre as páginas da rota e usa o armazenamento local para reaproveitar respostas e
+    # registrar o progresso.
     def rows(
         self, resource: str, params: dict[str, Any], sample: bool = False
     ) -> list[dict[str, Any]]:

@@ -102,6 +102,8 @@ STAT_FIELDS = (
 )
 
 
+# Normaliza o texto usado na chave, preservando detalhes da descrição relevantes para distinguir
+# produtos.
 def description_key(text: str | None) -> str:
     normalized = search_text(text)
     # Preserve 1,5 / 15, ranges and every qualifier. No semantic synonym inference.
@@ -114,6 +116,7 @@ def usable_description(text: str | None) -> bool:
     return bool(value and not re.match(r"^(OBJETO\b|AQUISICAO\b|CONTRATACAO\b)", value))
 
 
+# Define o grupo de comparação a partir do produto, do ano, do tipo de preço e da apresentação.
 def product_key(row: dict) -> tuple:
     # Recompute from actual fields, rather than trusting a stale candidate hash.
     return (
@@ -122,6 +125,8 @@ def product_key(row: dict) -> tuple:
     )
 
 
+# Cria uma observação de resultado oficial com os próprios valor, unidade e origem, vinculada à
+# referência que motivou a busca.
 def official_observation(
     check: dict, parameters: dict, cache: Path, parent_record: dict | None = None
 ) -> tuple[dict | None, list[str]]:
@@ -229,6 +234,7 @@ def official_observation(
     return row, []
 
 
+# Classifica cada linha para contabilizar inclusão, exclusão e disponibilidade de preço.
 def coverage_state(row: dict) -> str:
     reasons = json.loads(row["reasons"])
     if not row["eligible"]:
@@ -242,6 +248,7 @@ def coverage_state(row: dict) -> str:
     )
 
 
+# Resume a cobertura por grupos de interesse mantendo os denominadores da base.
 def aggregate_coverage(
     targets: list[dict], excluded: list[dict], coverage: list[dict]
 ) -> tuple[list[dict], list[dict], list[dict]]:
@@ -318,6 +325,8 @@ def aggregate_coverage(
     )
 
 
+# Calcula estatísticas descritivas das observações de um grupo com os preços em precisão
+# decimal.
 def group_statistics(gid: str, rows: list[dict]) -> list[dict]:
     by_scope: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
@@ -354,6 +363,8 @@ def group_statistics(gid: str, rows: list[dict]) -> list[dict]:
     return result
 
 
+# Seleciona os grupos pela disponibilidade de dados para evitar que os preços direcionem a
+# escolha da amostra.
 def select_groups(groups: dict, categories: list[dict], limit: int) -> list[dict]:
     """Cobertura e compras escolhem o exemplo; valores de preço não participam."""
     selected_classes = [
@@ -423,6 +434,7 @@ def select_groups(groups: dict, categories: list[dict], limit: int) -> list[dict
     )
 
 
+# Monta o universo exploratório e prepara as tabelas que alimentam o relatório e as figuras.
 def build_exploration(
     consolidated: Path,
     enrichment: Path | None,
@@ -655,6 +667,7 @@ def build_exploration(
     }
 
 
+# Verifica os insumos locais e registra as saídas da exploração em uma nova execução.
 def explore(
     consolidated: Path,
     output: Path,
@@ -763,6 +776,7 @@ def explore(
     return {"directory": str(dest), "exploration_run_id": run_id, **summary}
 
 
+# Confronta o manifesto com os arquivos e as contagens materializadas.
 def verify_exploration(directory: Path) -> dict:
     manifest = verified_artifact(directory, "exploration_manifest.json")
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

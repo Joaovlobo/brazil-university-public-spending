@@ -40,6 +40,8 @@ FIELDS = (
 )
 
 
+# Reúne observações, documentos e localizadores em materiais que os revisores possam avaliar de
+# forma independente.
 def prepare() -> dict:
     base = verified_analysis(ANALYSIS)
     policy = ROOT / "docs/stage2_quality_policy.json"

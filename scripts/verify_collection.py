@@ -19,6 +19,7 @@ parser.add_argument(
 )
 args = parser.parse_args()
 root = args.output_dir
+# Consulta os metadados em modo somente leitura para identificar a execução a ser conferida.
 with sqlite3.connect(f"file:{root / 'state.sqlite'}?mode=ro", uri=True) as metadata:
     run = (
         args.run_id
@@ -87,6 +88,8 @@ if report["source_links"]:
         == report["source_links"]
     )
     checks["parquet_row_counts_verified"] += 1
+# Cruza o relatório de preparação com os totais materializados nas tabelas e com os checkpoints
+# da coleta.
 ready = json.load(open(root / "reports" / f"{run}-readiness.json"))
 assert (
     pq.ParquetFile(dest / "target_price_observations.parquet").metadata.num_rows

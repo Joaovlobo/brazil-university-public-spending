@@ -34,6 +34,7 @@ SELECTION_FIELDS = (
 )
 
 
+# O hash do ID usa um dos cinco resíduos possíveis para reservar compras para a avaliação.
 def partition(purchase_id: str) -> str:
     # A compra permanece na mesma partição, inclusive quando aparece nos dois papéis.
     return (
@@ -41,6 +42,7 @@ def partition(purchase_id: str) -> str:
     )
 
 
+# Descreve a distribuição dos registros para apoiar o desenho da amostra do piloto.
 def diagnose(directory: Path) -> dict[str, Any]:
     groups: dict[tuple, dict[str, Any]] = {}
     totals: Counter[str] = Counter()
@@ -109,6 +111,8 @@ def diagnose(directory: Path) -> dict[str, Any]:
     return summary
 
 
+# Monta uma seleção estratificada de alvos e referências segundo a disponibilidade e os
+# controles previstos.
 def select_pilot(
     directory: Path, per_stratum: int = 1, references_per_target: int = 2
 ) -> tuple[list[dict[str, Any]], list[tuple[str, str]]]:

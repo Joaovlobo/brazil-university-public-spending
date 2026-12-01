@@ -1,3 +1,5 @@
+# Verifica se evidências de itens sem preço formam candidatos coerentes e se conflitos seguem
+# para revisão.
 from decimal import Decimal
 from pathlib import Path
 
@@ -97,6 +99,7 @@ def test_conflicting_versions_of_a_contract_require_review():
     assert all(r["reasons"] == ["contract_versions_differ"] for r in rows)
 
 
+# Variar texto, conceito de preço e compra permite verificar cada condição de agrupamento.
 def test_candidate_groups_depend_on_text_price_type_and_distinct_purchases(
     tmp_path: Path,
 ):

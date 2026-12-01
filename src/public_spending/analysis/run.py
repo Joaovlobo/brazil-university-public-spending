@@ -40,6 +40,7 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import now
 
 
+# Vincula o resultado das regras de qualidade à observação e à sua linhagem.
 def eligibility_record(
     row: dict[str, Any],
     start: str,
@@ -69,6 +70,7 @@ def eligibility_record(
     }
 
 
+# Registra as versões do código usadas para produzir a análise.
 def source_inventory() -> dict[str, Any]:
     root = Path(__file__).resolve().parents[3]
     paths = sorted((root / "src").rglob("*.py")) + [
@@ -89,6 +91,7 @@ def source_inventory() -> dict[str, Any]:
     }
 
 
+# Valida a coleta de entrada e controla a criação de um snapshot analítico independente.
 def analyze(
     source: Path,
     run_id: str,
@@ -202,6 +205,8 @@ def analyze(
     return {"analysis_run_id": analysis_id, "directory": str(dest), **summary}
 
 
+# Coordena a montagem do mart, a seleção do piloto, a triagem dos pares e a preparação das
+# tabelas de revisão.
 def build(
     directory: Path,
     dest: Path,
@@ -239,6 +244,8 @@ def build(
     reference_reasons: Counter[str] = Counter()
     reference_counts: Counter[str] = Counter()
 
+    # Percorre as referências para contabilizar o universo e separar as selecionadas para o
+    # piloto.
     def reference_eligibility() -> Iterator[dict[str, Any]]:
         for ref in records(directory / "references.parquet"):
             ref["observation_id"] = identifier(
@@ -288,6 +295,8 @@ def build(
     ref_index: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ref in refs:
         ref_index[ref["catmat"]].append(ref)
+    # O piloto inicial cruza candidatos por CATMAT. A seleção estratificada percorre os pares
+    # previamente planejados.
     if selected_target_ids is None:
         pairs = [
             pair_record(t, r, start, end, uasg, orgao)
@@ -367,6 +376,7 @@ def build(
     return summary
 
 
+# Resume as contagens em cada etapa para explicitar a relação entre universo, seleção e pares.
 def coverage(
     dest: Path,
     rows: list[dict[str, Any]],

@@ -15,6 +15,8 @@ class FetchError(RuntimeError):
     """Falha de transporte ou resposta definitiva."""
 
 
+# Interpreta o tempo de espera informado pelo servidor tanto em segundos quanto na forma de uma
+# data HTTP.
 def retry_after(value: str | None) -> float:
     if not value:
         return 0
@@ -44,6 +46,8 @@ class HttpClient:
     def close(self) -> None:
         self.client.close()
 
+    # Controla o intervalo entre chamadas e repete as falhas temporárias dentro do limite
+    # configurado.
     def get(self, url: str, params: dict[str, Any]) -> bytes:
         for attempt in range(self.config.retries + 1):
             time.sleep(max(0, self.interval - (time.monotonic() - self.last_request)))

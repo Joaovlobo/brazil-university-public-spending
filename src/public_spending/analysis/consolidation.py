@@ -81,6 +81,7 @@ def positive(value: Any) -> bool:
         return False
 
 
+# Identifica um evento de preço pelos campos de negócio usados na deduplicação.
 def event_key(row: dict) -> tuple:
     return tuple(
         row.get(k)
@@ -113,6 +114,7 @@ def signature(row: dict) -> str:
     )
 
 
+# Localiza chaves repetidas cujas versões apresentam valores ou condições distintos.
 def duplicate_conflicts(path: Path) -> set[tuple]:
     signatures: dict[tuple, str] = {}
     identities: dict[str, tuple] = {}
@@ -128,6 +130,7 @@ def duplicate_conflicts(path: Path) -> set[tuple]:
     return conflicts
 
 
+# Separa os motivos de inelegibilidade da observação dos bloqueios adicionais para comparações.
 def classify(row: dict, parameters: dict, concerns: dict, conflicts: set) -> dict:
     reasons = set(json.loads(row["reasons"]))
     if not row["eligible"] and not reasons:
@@ -180,6 +183,8 @@ def classify(row: dict, parameters: dict, concerns: dict, conflicts: set) -> dic
             reasons.add("institution_scope_unknown")
     if event_key(row) in conflicts:
         reasons.add("conflicting_duplicate_observation")
+    # As marcas de qualidade dão contexto às observações. Os bloqueios documentais são
+    # considerados na elegibilidade de comparação.
     flags = ["documentary_equivalence_unverified"]
     for field, reason in (
         ("description_original", "description_missing"),
@@ -205,6 +210,7 @@ def classify(row: dict, parameters: dict, concerns: dict, conflicts: set) -> dic
     }
 
 
+# Acumula contagens de cobertura e motivos de exclusão por grupo.
 def add_aggregate(groups: dict, key: tuple, row: dict) -> None:
     if key not in groups:
         groups[key] = {
@@ -241,6 +247,8 @@ def aggregate_counts(group: dict) -> dict:
     }
 
 
+# Aplica as regras da base acadêmica e mantém as exclusões no universo usado para medir
+# cobertura.
 def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
     source = analysis / "price_observations.parquet"
     conflicts = duplicate_conflicts(source)
@@ -386,6 +394,7 @@ def build(analysis: Path, stage2: Path, dest: Path, parameters: dict) -> dict:
     }
 
 
+# Confere a linhagem dos insumos e grava uma nova consolidação com manifesto.
 def consolidate(analysis: Path, stage2: Path, output: Path) -> dict:
     analysis, stage2, output = (p.resolve() for p in (analysis, stage2, output))
     base = verified_analysis(analysis)
@@ -458,6 +467,7 @@ def consolidate(analysis: Path, stage2: Path, output: Path) -> dict:
     return {"directory": str(dest), "consolidation_run_id": run_id, **summary}
 
 
+# Reconfere integridade, identidade dos insumos e coerência dos totais publicados.
 def verify_consolidation(directory: Path) -> dict:
     manifest = verified_artifact(directory, "consolidation_manifest.json")
     if manifest["state"] != "complete" or not manifest["inputs_unchanged"]:

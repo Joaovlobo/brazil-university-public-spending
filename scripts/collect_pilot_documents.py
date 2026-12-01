@@ -22,6 +22,7 @@ BASE = "https://pncp.gov.br/api/pncp/v1"
 CONTROL = re.compile(r"(\d{14})-1-(\d{6})/(\d{4})")
 
 
+# Decompõe o número de controle PNCP nos campos usados pela rota de documentos.
 def document_url(control: str) -> str:
     match = CONTROL.fullmatch(control)
     if not match or int(match[2]) < 1:
@@ -29,11 +30,14 @@ def document_url(control: str) -> str:
     return f"{BASE}/orgaos/{match[1]}/compras/{match[3]}/{int(match[2])}/arquivos"
 
 
+# Centraliza a recuperação de respostas preservadas e o acesso à rede quando habilitado.
 class Archive:
     def __init__(self, root: Path, http: HttpClient, offline: bool):
         self.root, self.http, self.offline = root, http, offline
         self.hashes: dict[str, str] = {}
 
+    # Retorna o conteúdo com os metadados necessários para verificar sua origem e reutilizá-lo
+    # em outra execução.
     def get(self, url: str) -> tuple[bytes, dict]:
         pointer = self.root / "requests" / (identifier(url) + ".json")
         if pointer.exists():
@@ -64,6 +68,7 @@ class Archive:
         return body, entry
 
 
+# Vincula os alvos do piloto às compras oficiais e salva o índice dos documentos encontrados.
 def collect(
     analysis: Path, enrichment: Path, output: Path, limit: int, offline: bool
 ) -> dict:

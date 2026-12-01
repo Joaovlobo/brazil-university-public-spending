@@ -1,5 +1,7 @@
 "use strict";
 
+// Implementa as visualizações D3 e encaminha seleções de marcas à função de atualização da
+// interface.
 const DashboardCharts = (() => {
   const m = DashboardModel;
   const blue = "#344fce", softBlue = "#a0aff3", below = "#13766f", above = "#ab4231";
@@ -18,6 +20,7 @@ const DashboardCharts = (() => {
     view(id).append("p").attr("class", "empty").text(message);
   }
 
+  // Cria a área SVG com dimensões ajustadas ao contêiner e um título de acessibilidade.
   function frame(id, height, title, minWidth = 286) {
     const plot = view(id);
     plot.selectAll("*").remove();
@@ -28,6 +31,7 @@ const DashboardCharts = (() => {
     return { svg, width, height };
   }
 
+  // Usa os mesmos eventos de seleção e dicas para as marcas acessadas por mouse ou teclado.
   function marks(selection, tooltip, select, focusable = () => 0) {
     const tip = document.getElementById("tooltip");
     const reveal = (text, x, y) => {
@@ -65,6 +69,7 @@ const DashboardCharts = (() => {
     return svg.append("text").attr("class", css).attr("x", x).attr("y", y).text(value);
   }
 
+  // Mostra as sete classes de material mais frequentes na seleção atual.
   function classBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const groups = d3.rollups(rows, group => group.length, r => r.classCode)
@@ -89,6 +94,7 @@ const DashboardCharts = (() => {
       .attr("dominant-baseline", "middle").text(([, count]) => m.number(count));
   }
 
+  // Calcula a mediana das diferenças por mês na comparação externa e por ano no histórico.
   function timeline(id, rows, history, apply, years) {
     if (!rows.length) return empty(id);
     const { svg, width, height } = frame(id, 235, "Linha de medianas das diferenças por período");
@@ -124,6 +130,8 @@ const DashboardCharts = (() => {
       .attr("r", 6).attr("fill", blue).attr("stroke", "#fff").attr("stroke-width", 1.5);
   }
 
+  // Relaciona a diferença à quantidade na comparação externa ou à mediana anterior no
+  // histórico.
   function scatter(id, rows, history, apply) {
     const basis = history ? "baseline" : "quantity";
     const points = rows.filter(r => r[basis] > 0 && Number.isFinite(r.delta));
@@ -134,6 +142,7 @@ const DashboardCharts = (() => {
     const xmin = d3.min(points, d => d[basis]), xmax = d3.max(points, d => d[basis]);
     const x = d3.scaleLog().domain([xmin / 1.14, xmax * 1.14])
       .range([margin.left, width - margin.right]);
+    // A escala acomoda diferenças negativas, zero e valores positivos muito maiores.
     const y = d3.scaleSymlog().constant(20)
       .domain([Math.min(-15, d3.min(points, d => d.delta)), Math.max(15, d3.max(points, d => d.delta))])
       .range([height - margin.bottom, margin.top]);
@@ -165,6 +174,7 @@ const DashboardCharts = (() => {
       .attr("stroke", "#fff").attr("stroke-width", .75);
   }
 
+  // Representa a mediana das diferenças para cada combinação de classe e ano.
   function heatmap(id, rows, apply, years) {
     if (!rows.length) return empty(id);
     const classes = d3.rollups(rows, subset => subset.length, r => r.classCode)
@@ -206,6 +216,8 @@ const DashboardCharts = (() => {
     });
   }
 
+  // Projeta a geometria das UFs e colore cada estado pela quantidade de comparações com
+  // referências nele.
   function geographicMap(id, geography, entries, target, apply) {
     if (!orientedMaps.has(geography)) {
       // A projeção esférica do D3 espera exteriores no sentido horário e furos no oposto.
@@ -266,6 +278,7 @@ const DashboardCharts = (() => {
     }
   }
 
+  // Desenha as conexões entre classes CATMAT e universidades da amostra.
   function network(id, rows, institutions, filters, apply) {
     if (!rows.length) return empty(id);
     const graph = m.network(rows, filters);
@@ -300,6 +313,7 @@ const DashboardCharts = (() => {
     nodes("institution", graph.universities, end, yUniversity, code => institutions[code], "start");
   }
 
+  // Mostra a composição da base por situação de cobertura.
   function coverageBars(id, rows, apply) {
     if (!rows.length) return empty(id);
     const keys = Object.keys(m.coverageNames);
@@ -326,6 +340,7 @@ const DashboardCharts = (() => {
     text(svg, left, height - 6, "Observações da UFC");
   }
 
+  // Mostra os encaminhamentos da triagem entre os itens sem preço.
   function triageDonut(id, rows, apply) {
     const missing = rows.filter(r => r.triage);
     if (!missing.length) return empty(id, "Nenhum item da triagem nesta seleção.");

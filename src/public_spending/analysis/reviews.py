@@ -46,6 +46,8 @@ REVIEW_FIELDS = (
 )
 
 
+# Confere o formato dos pareceres, sua associação aos pares e as evidências exigidas para cada
+# decisão.
 def validate_reviews(
     pairs: list[dict[str, Any]],
     history: list[dict[str, Any]],
@@ -154,6 +156,8 @@ def validate_reviews(
     return active, documents
 
 
+# Publica a revisão em um novo diretório a partir do snapshot analítico e do arquivo de
+# pareceres.
 def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]:
     source, review_file, output = (
         source.resolve(),

@@ -24,12 +24,14 @@ DECISIONS = {"accepted", "rejected", "insufficient_evidence"}
 SUPPORTED = {"supported", "sufficient"}
 
 
+# Lê JSON e confere a assinatura quando o chamador fornece um hash esperado.
 def checked_json(path: Path, checksum: str | None = None) -> Any:
     if checksum is not None and digest(path) != checksum:
         raise ValueError(f"Arquivo alterado: {path}")
     return json.loads(path.read_text())
 
 
+# Reúne os documentos apontados nos pareceres para permitir a conferência de origem.
 def review_evidence(review: dict) -> list[dict]:
     """Aceita provas no nível da revisão ou da dimensão, sem duplicá-las."""
     result = list(review.get("evidence", []))
@@ -46,6 +48,7 @@ def review_evidence(review: dict) -> list[dict]:
     return list(unique.values())
 
 
+# Confere a identidade do par e os requisitos de evidência da decisão.
 def validate_review(review: dict, pair: dict, file_hashes: dict[str, str]) -> None:
     for field in (
         "pair_id",
@@ -115,6 +118,7 @@ def validate_review(review: dict, pair: dict, file_hashes: dict[str, str]) -> No
         raise ValueError("Rejeição sem evidência positiva")
 
 
+# Carrega os pareceres congelados usando os arquivos e hashes do manifesto de revisão.
 def frozen_reviews(
     directory: Path, packet: Path, pairs: dict, files: dict[str, str]
 ) -> tuple[dict, dict]:
@@ -166,6 +170,7 @@ def frozen_reviews(
     return reviewed, meta
 
 
+# Aplica a política de concordância entre o parecer primário e o independente.
 def consensus(primary: dict, independent: dict) -> str:
     if primary["reviewer_id"] == independent["reviewer_id"]:
         raise ValueError("Revisores devem ser distintos")
@@ -174,6 +179,7 @@ def consensus(primary: dict, independent: dict) -> str:
     return primary["decision"]
 
 
+# Confronta a classificação institucional da observação com os dados do pacote de revisão.
 def institutional_checks(observation: dict, packet_observation: dict) -> list[str]:
     reasons = []
     if observation["institution_code"] in (None, "", "26233") or observation[
@@ -190,6 +196,7 @@ def institutional_checks(observation: dict, packet_observation: dict) -> list[st
     return reasons
 
 
+# Resume o estágio da avaliação de um item de acordo com sua elegibilidade, seleção e pares.
 def coverage_status(eligible: bool, pairs: list[dict], selected: bool) -> str:
     if not eligible:
         return "ineligible"
@@ -211,6 +218,8 @@ def coverage_status(eligible: bool, pairs: list[dict], selected: bool) -> str:
     return "reviewed_insufficient_evidence"
 
 
+# Integra pareceres, verificações institucionais e cobertura antes de aplicar a política de
+# liberação.
 def finalize(
     analysis: Path,
     packet: Path,
@@ -452,6 +461,7 @@ def finalize(
             if r.get("review_decision")
         }
     dispositions, evidence_rows = [], []
+    # Parte do universo original de pares para preservar também os casos ainda não avaliados.
     for pid, pair in original_pairs.items():
         current = {
             "pair_id": pid,
@@ -485,6 +495,8 @@ def finalize(
                     independent[pid]["reviewer_id"],
                 ],
             )
+            # Mesmo com consenso, verifica a elegibilidade dos dois lados e a independência das
+            # compras antes de liberar.
             if state == "accepted":
                 target, reference = (
                     mart[pair["target_observation_id"]],
@@ -515,6 +527,7 @@ def finalize(
         for k in ("target_observation_id", "reference_observation_id")
     }
 
+    # Identifica registros que representam o mesmo evento para as verificações de repetição.
     def event_key(row: dict) -> tuple:
         return tuple(
             row[k] for k in ("purchase_id", "item_id", "supplier_id", "price_type")
@@ -716,6 +729,8 @@ def finalize(
     code = source_inventory()
     summary["code"] = code
     root = Path(__file__).resolve().parents[3]
+    # Preserva uma cópia do código usado nesta execução para permitir a verificação posterior do
+    # snapshot.
     for name, checksum in code["files_sha256"].items():
         saved = dest / "code" / name
         saved.parent.mkdir(parents=True, exist_ok=True)
@@ -829,6 +844,7 @@ def finalize(
     return summary
 
 
+# Reconfere os insumos congelados e os resultados produzidos pela etapa.
 def verify_stage2(directory: Path) -> dict:
     """Reconfere artefato e denominadores sem rede ou reescrever snapshots."""
     manifest = verified_artifact(directory, "stage2_manifest.json")

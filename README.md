@@ -1,16 +1,45 @@
 # Public Spending Intelligence — aquisição e exploração de preços
 
-Pipeline Python e painel interativo em D3 para analisar compras da UFC de **2022 a 30/11/2026**. O painel reúne comparações com outras universidades, histórico da UFC, cobertura e triagem de valores. UASG 153045 e órgão cadastral 26233 confirmados em 09/11/2026 na API oficial. [Objetivo e recorte original](docs/analysis_scope.md) · [Ampliação para 2022–2026](documentacao/incremento-2022-2026.md)
+Pipeline Python e painel D3 para investigar como os preços unitários das compras da UFC variam ao longo do tempo e entre universidades federais. O recorte vai de **2022 a 30/11/2026** e cobre a UASG **153045** (órgão cadastral 26233). [Objetivo e recorte original](docs/analysis_scope.md) · [Ampliação para 2022–2026](documentacao/incremento-2022-2026.md)
 
 ## Painel interativo
 
-Na página do arquivo HTML no GitHub, use **Download raw file** e abra o arquivo baixado no navegador. A versão inicial funciona offline e inclui gráficos coordenados, mapa de cobertura por estado, categorias por nome, unidades de fornecimento padronizadas e exportação CSV. O código da interface está em `dashboard/`. [Painel em HTML](docs/painel/index.html) · [Resultados, reprodução e verificação](docs/next_steps.md#painel-entregue-para-a-disciplina)
+Abra o [arquivo do painel](docs/painel/index.html) no GitHub, clique em **Download raw file** e abra o HTML no navegador. O painel funciona offline e permite filtrar os gráficos, consultar os registros de origem e exportar a seleção em CSV.
+
+A versão atual reúne **6.371 observações de preço da UFC**, **2.247 comparações com outras universidades** e **404 comparações entre pares de anos**. [Resultados e reprodução](docs/next_steps.md#painel-entregue-para-a-disciplina)
+
+![Mapa do painel com a contagem de comparações por UF da unidade compradora de referência](docs/figures/mapa-referencias-painel.png)
+
+O mapa mostra a cobertura das referências nas **27 UFs**. Uma comparação pode aparecer em mais de um estado quando sua amostra inclui unidades compradoras de UFs diferentes.
 
 ## Exploração e primeiras visualizações concluídas
 
-O **[relatório inicial das análises de disparidades](docs/price_disparities.md)** reúne os resultados mencionados: compara 1.064 alvos com outras universidades e 337 pares de anos da UFC, mostrando percentuais frente à média/mediana e alertas de unidade/modelo. O relatório, as evidências e as figuras são consultáveis diretamente no GitHub; os snapshots completos permanecem locais em `data/`. Rankings numéricos são exploratórios e não demonstram superfaturamento.
+A exploração inicial, de **2023 a 2025**, aproveitou **481 observações homologadas** recuperadas de resultados oficiais. Encontrou **166 alvos** com candidatos universitários de mesma descrição normalizada, ano, unidade e tipo de preço. Seis grupos foram selecionados pela disponibilidade de dados. [Relatório da exploração](docs/exploration.md) · [Análise inicial de diferenças de preço](docs/price_disparities.md)
 
-`explore` produz **seis figuras em PNG/SVG, relatório HTML offline e nove tabelas em CSV/Parquet**. A exploração aproveitou 481 observações homologadas dos resultados oficiais já recuperados, sem alterar os preços da pesquisa. Há 166 alvos com candidatos universitários de mesma descrição normalizada, ano, unidade e conceito de preço; a seleção visual inicial detalha seis grupos. Consulte o [relatório e as figuras](docs/exploration.md) e o [roteiro atualizado](docs/next_steps.md).
+![Preços unitários homologados da UFC e das referências externas nos seis grupos selecionados](docs/figures/exploration-20261122/04_prices.png)
+
+Cada ponto representa uma observação. No sal refinado, por exemplo, a UFC registrou **R$ 1,10/kg**, ante **R$ 1,75 a R$ 2,67/kg** nas duas referências. Diferenças assim orientam a conferência de documentos e condições da compra. [Preços dos produtos selecionados](docs/exploration.md#preços-dos-produtos-selecionados)
+
+<details>
+<summary>Ver mais gráficos da exploração de 2023–2025</summary>
+
+**Cobertura por classe de material**
+
+![Contagem de observações incluídas e excluídas por classe de material](docs/figures/exploration-20261122/02_categories.png)
+
+**Disponibilidade de candidatos universitários**
+
+![Disponibilidade de referências universitárias por ano e tipo de preço](docs/figures/exploration-20261122/03_availability.png)
+
+**Preço e quantidade**
+
+![Dispersão de preços unitários e quantidades nos seis grupos selecionados](docs/figures/exploration-20261122/05_quantities.png)
+
+**Composição institucional**
+
+![Contagem de referências por instituição nos grupos selecionados](docs/figures/exploration-20261122/06_institutions.png)
+
+</details>
 
 ```sh
 uv run public-spending explore \
@@ -21,15 +50,19 @@ uv run python scripts/verify_validation.py \
   data/exploration/56a8ad04027344068de36773c6c1537e
 ```
 
-O relatório está em `data/exploration/56a8ad04027344068de36773c6c1537e/report.html`; abre diretamente no navegador, sem servidor ou rede. A seleção considera cobertura e compras, preserva os valores altos e baixos e mostra o tamanho das amostras. Os resultados continuam exploratórios, sem benchmark validado ou atribuição de irregularidade.
+A execução gera seis figuras em PNG/SVG, nove tabelas em CSV/Parquet e o relatório offline em `data/exploration/<ID>/report.html`. Os resultados são exploratórios. A equivalência dos itens depende de conferência documental.
 
 ## Triagem dos itens sem preço consolidado
 
-O comando offline `triage` recupera resultados homologados e itens de contrato por vínculo exato. A execução atual levou **791 itens sem CATMAT** à fila de revisão por valor, com quantidade, tipo de preço, situação e fonte consultável. As quatro tabelas em CSV e Parquet servem ao painel de cobertura e à revisão dos valores. [Tabelas, critérios e comandos de reprodução](docs/next_steps.md#triagem-dos-itens-sem-preço-na-base-consolidada)
+O comando offline `triage` vinculou resultados homologados e itens de contrato aos registros da base original. **791 itens sem CATMAT** entraram na fila de revisão. O painel mostra quantidade, tipo de preço, situação e fonte de cada evidência. [Critérios e reprodução da triagem](docs/next_steps.md#triagem-dos-itens-sem-preço-na-base-consolidada)
 
 ## Consolidação concluída
 
-O comando offline `consolidate` entrega a base limpa para a disciplina: **3.246 observações da UFC (91,26% das 3.557 com preço) e 274.985 referências externas**, com cobertura das 7.210 observações-alvo. Pendências documentais pontuais ficam registradas; 48 alvos são conservados apenas na exploração descritiva, sem bloquear os demais. Preços homologados e praticados permanecem separados. Consulte o [resultado e dicionário da consolidação](docs/data_consolidation.md) e o [roteiro atual](docs/next_steps.md).
+Na base inicial, de **2023 a 2025**, a consolidação incluiu **3.246 das 3.557 observações da UFC com preço positivo** (91,26%) e **274.985 referências externas**. As **7.210 observações-alvo** continuam representadas na cobertura, incluindo **3.653 sem preço**. [Resultado e dicionário da consolidação](docs/data_consolidation.md)
+
+![Cobertura anual da base inicial com observações incluídas, excluídas e sem preço](docs/figures/exploration-20261122/01_coverage.png)
+
+O gráfico também mostra registros datados de 2026 que já estavam na coleta inicial. Eles ficaram fora do recorte analítico de 2023 a 2025. [Cobertura por ano](docs/exploration.md#cobertura-por-ano)
 
 ```sh
 uv run public-spending consolidate \
@@ -40,13 +73,13 @@ uv run python scripts/verify_validation.py \
   data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451
 ```
 
-Cada execução escreve um snapshot em `data/consolidated/<ID>/`, com CSV, Parquet, política, resumos, exclusões e hashes. A exploração e as visualizações podem prosseguir; os grupos continuam candidatos estruturados, sem certificação documental de equivalência nem benchmark validado.
+Cada execução grava um snapshot em `data/consolidated/<ID>/`, com tabelas, política, motivos de exclusão e hashes. Pendências documentais mantêm 48 alvos apenas na exploração descritiva. Preços homologados e preços da pesquisa são analisados separadamente.
 
 ## Aquisição e preparação anteriores
 
 A ampliação de unidades e as tabelas completas para exploração foram entregues: veja o [encerramento da aquisição e suas ressalvas](docs/acquisition_completion.md) e o [dicionário e exemplos de consulta](docs/price_tables.md). `analyze` agora gera observações, grupos exploratórios, cobertura por alvo e lacunas em CSV e Parquet, além do piloto. Downloads públicos do Portal podem ser incorporados com `portal`, sem chave de API.
 
-O [guia de próximos passos](docs/next_steps.md) orienta agora a exploração e as visualizações. A preparação e a triagem do piloto continuam reproduzíveis sobre o snapshot auditado. [Resultado e limitações do piloto](docs/matching_2023_2025.md). A revisão documental dupla pertence à política anterior de certificação; não é requisito geral da exploração acadêmica.
+O piloto e sua triagem podem ser reproduzidos sobre o snapshot auditado. [Resultado e limitações do piloto](docs/matching_2023_2025.md) · [Roteiro de exploração](docs/next_steps.md)
 
 ```sh
 # Offline: lê o snapshot existente e escreve em data/analysis/<ID próprio>/.
@@ -54,11 +87,11 @@ OUTPUT_DIR=data/ufc-2023-2025 uv run public-spending analyze \
   --run-id 90370d170cad49e5830ff1867a45ab37
 ```
 
-`analyze` exige um ID explícito, extração completa e relatório de integridade verificado. Não executa `normalize`, não coleta dados e recusa escrever dentro da aquisição. `--analysis-output` muda a raiz dos derivados; `--pilot-limit` limita a quantidade de CATMATs, escolhidos pela cobertura real de equipamentos de informática. Cada execução gera um ID novo e registra hashes dos arquivos de entrada, código efetivo, regras, parâmetros e saídas. O manifesto registra o commit disponível em `git_head`; nas execuções anteriores ao primeiro commit, esse campo é nulo e os hashes do código identificam a versão.
+`analyze` lê uma extração completa, identificada por `--run-id`, e salva os derivados em um novo snapshot. O manifesto guarda os parâmetros, as regras e os hashes usados na execução. `--analysis-output` escolhe o diretório de saída e `--pilot-limit` limita os CATMATs do piloto.
 
-Os derivados incluem `eligibility.parquet` para todo o universo-alvo, `reference_eligibility.parquet` para todas as referências, `normalized_attributes.parquet`, `unit_conversions.parquet`, `comparison_pairs.parquet`, `target_coverage.parquet`, `coverage.json`, `matching_quality.md` e `review_sample.csv`. A normalização cobre todos os alvos e as referências do piloto. As colunas de evidência, motivos e origens usam JSON textual dentro dos Parquets. Preços/quantidades originais continuam decimais; derivados de conversão são texto decimal com política de precisão explícita.
+O resultado inclui tabelas de elegibilidade, atributos, conversões de unidade, pares e cobertura, além de `review_sample.csv`. [Tabelas e critérios de comparação](docs/matching_2023_2025.md)
 
-Nesta versão, incompatibilidades conhecidas são rejeitadas e os demais pares precisam de revisão documental. Não há aprovação automática por CATMAT, descrição ou proximidade de preços. O relatório distingue falta de elegibilidade, itens fora do piloto e pares pendentes; a amostra de revisão é entregue sem decisões humanas preenchidas. Tipos de preço diferentes continuam separados. Unidades ausentes, ainda não suportadas ou contraditórias impedem a elegibilidade inicial; isso não comprova um erro na fonte.
+As regras excluem incompatibilidades conhecidas e registram as pendências. CATMAT, descrição e proximidade de preços ajudam a selecionar candidatos para revisão.
 
 ## Instalação e configuração
 
@@ -72,9 +105,9 @@ set +a
 uv run public-spending check
 ```
 
-Python >=3.12, ambiente `.venv` criado por uv; `uv.lock` fixa as versões. Dependências de execução: httpx (HTTP), PyArrow (Parquet), pypdf (texto documental) e Matplotlib (figuras PNG/SVG). SQLite é da biblioteca padrão. Não requer banco servidor, pandas ou DuckDB. O `.env` não é carregado automaticamente: exporte-o no shell conforme acima. A consolidação e a exploração são offline e não exigem credenciais.
+O projeto requer **Python 3.12 ou superior**. O `uv sync` usa as versões fixadas em `uv.lock`. O shell carrega o `.env` conforme o exemplo acima. A consolidação e a exploração funcionam offline.
 
-Variáveis: `UASG_CODE`, `ORGAO_CODE`, `START_DATE`, `END_DATE` (padrão 2025-12-31), `CATEGORY_KEYWORDS`, `OUTPUT_DIR`, `REQUEST_TIMEOUT`, `MAX_RETRIES`, `RATE_LIMIT_PER_MINUTE`, `PAGE_SIZE`, `MODALITIES`, `PORTAL_TRANSPARENCIA_API_KEY`, `PNCP_ENABLED`. Valores padrão e validações estão em `src/public_spending/config.py`. `.env` e `.env.example` são arquivos locais ignorados pelo Git. Intervalos inclusivos; datas ISO. Categorias apenas sinalizam `category_match`, nunca descartam dados. CATMAT/PDM e unidade permanecem disponíveis para seleção posterior; palavras-chave não estabelecem equivalência.
+As opções de recorte, UASG, diretório de saída e limites de requisições estão em [`src/public_spending/config.py`](src/public_spending/config.py).
 
 ## Operação
 
@@ -145,7 +178,7 @@ OUTPUT_DIR=data/ufc-2023-2025 uv run public-spending portal \
 
 ## Execução de 2023–2025
 
-Amostras iniciais são apenas validação histórica. A extração ampliada foi concluída; os resultados e as lacunas estão em [extraction_2023_2025.md](docs/extraction_2023_2025.md).
+A extração inicial cobre 2023–2025. [Resultados e lacunas](docs/extraction_2023_2025.md).
 
 ```sh
 START_DATE=2023-01-01 END_DATE=2025-12-31 OUTPUT_DIR=data/ufc-2023-2025 \
@@ -154,13 +187,11 @@ START_DATE=2023-01-01 END_DATE=2025-12-31 OUTPUT_DIR=data/ufc-2023-2025 \
 OUTPUT_DIR=data/ufc-2023-2025 uv run public-spending report
 ```
 
-PNCP retornou HTTP 429 na execução ampliada; `PNCP_ENABLED=false` suspende novas consultas complementares e reutiliza as já armazenadas. O cliente Compras reduz a taxa após 429, respeita Retry-After e recupera gradualmente o limite configurado após sucessos. O padrão permanece conservador (30/min); 120/min é o teto local desta execução, não um limite oficial publicado.
+Durante essa execução, o PNCP retornou HTTP 429. A opção `PNCP_ENABLED=false` suspende novas consultas ao PNCP e permite reutilizar as já preservadas.
 
-`extraction_plan.json` registra todos os CATMAT recuperados, os códigos selecionados para referências e cada operação. Comparadores são recuperados pelo CATMAT exato, esfera federal e período completo; PDM não prova equivalência. Materiais sem resultado de aquisição continuam preservados em `items`; não exigem a mesma extração de comparadores que materiais com homologação ativa e preço positivo. Materiais legados são incluídos na pesquisa para tentar recuperar o preço efetivo.
+O `extraction_plan.json` documenta os códigos CATMAT encontrados e os selecionados para consultas de referência. O relatório `*-readiness.json` descreve a disponibilidade de preços e referências por CATMAT e ano.
 
-Após normalizar, `target_price_observations.parquet` reúne itens, resultados e observações da UFC por identificadores oficiais, sem substituir preço ausente por estimativa. O relatório `*-readiness.json` mede preços disponíveis e candidatos de outras instituições/universidades por CATMAT/ano. Classes, grupos de catálogo e dados originais permitem restringir categorias posteriormente. Referências são normalizadas em lotes com deduplicação temporária SQLite para limitar memória; Parquet é gravado em lotes de mil registros.
-
-A análise de anomalias ainda exige validar equivalência de descrição, unidade/capacidade, quantidade e época. Os arquivos não atribuem um preço padrão nem uma irregularidade automaticamente.
+`target_price_observations.parquet` vincula itens, resultados e observações da UFC pelos identificadores oficiais. Estimativas ficam em campos próprios.
 
 ## Revisões documentais versionadas
 

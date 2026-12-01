@@ -6,6 +6,8 @@ from datetime import date
 from pathlib import Path
 
 
+# Reúne os parâmetros compartilhados pela coleta, incluindo recorte, órgão, unidade compradora e
+# opções de acesso.
 @dataclass(frozen=True)
 class Config:
     uasg: str = "153045"
@@ -40,6 +42,7 @@ class Config:
     pncp_enabled: bool = True
     transparency_key: str = field(default="", repr=False)
 
+    # Valida o recorte e os limites logo após a construção da configuração.
     def __post_init__(self) -> None:
         if self.start > self.end or self.timeout <= 0 or self.rate <= 0:
             raise ValueError("Datas, timeout ou taxa inválidos")
@@ -48,6 +51,7 @@ class Config:
         if not self.uasg.isdigit() or len(self.uasg) != 6:
             raise ValueError("UASG deve ter seis dígitos")
 
+    # Converte as variáveis de ambiente para os tipos usados no restante do projeto.
     @classmethod
     def from_env(cls) -> "Config":
         e = os.environ

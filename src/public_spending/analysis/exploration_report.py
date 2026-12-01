@@ -56,6 +56,7 @@ def number(value) -> str:
     return f"{value:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+# Salva a figura com sua nota de leitura e libera o objeto do Matplotlib.
 def finish(fig, dest: Path, name: str, note: str) -> None:
     # Reserve a physical margin so footnotes never share tick/axis labels.
     bottom = 0.55 / fig.get_figheight()
@@ -78,6 +79,7 @@ def unit_label(code: str) -> str:
     }.get(code, code)
 
 
+# Mostra a composição da base entre observações incluídas, excluídas e sem preço.
 def coverage_plot(dest: Path, rows: list[dict]) -> None:
     years = sorted({r["analysis_year"] for r in rows})
     statuses = (
@@ -123,6 +125,7 @@ def coverage_plot(dest: Path, rows: list[dict]) -> None:
     )
 
 
+# Visualiza a distribuição das observações por categoria.
 def category_plot(dest: Path, rows: list[dict]) -> None:
     shown = rows[:10]
     labels = [r["catalog_class"] for r in shown]
@@ -156,6 +159,7 @@ def category_plot(dest: Path, rows: list[dict]) -> None:
     )
 
 
+# Mostra onde há dados para exploração segundo os grupos e o recorte.
 def availability_plot(dest: Path, rows: list[dict]) -> None:
     keys = sorted({(r["analysis_year"], r["price_type"]) for r in rows})
     statuses = (
@@ -201,6 +205,7 @@ def panel_title(group: dict) -> str:
     )
 
 
+# Detalha preços e quantidades dos produtos selecionados a partir dos membros de cada grupo.
 def product_plots(dest: Path, selection: list[dict], observations: list[dict]) -> None:
     selected = [r for r in selection if r["selected"]]
     by_group: dict[str, list[dict]] = defaultdict(list)
@@ -306,6 +311,7 @@ def product_plots(dest: Path, selection: list[dict], observations: list[dict]) -
         )
 
 
+# Mostra a distribuição institucional dos registros de referência.
 def institution_plot(dest: Path, rows: list[dict]) -> None:
     fig, ax = plt.subplots(figsize=(12, 5.3), layout="constrained")
     shown = sorted(
@@ -354,6 +360,7 @@ def table(headers: list[str], rows: list[list], *, searchable: bool = False) -> 
     return f"<div class='table-wrap'><table{attrs}><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
 
 
+# Expõe os membros dos grupos e suas informações de origem para conferência no relatório.
 def observation_table(members: list[dict]) -> str:
     headers = (
         "Órgão",
@@ -394,6 +401,7 @@ def observation_table(members: list[dict]) -> str:
     )
 
 
+# Gera as figuras e monta o relatório HTML com tabelas, resultados e notas metodológicas.
 def render(directory: Path, summary: dict) -> None:
     figures = directory / "figures"
     figures.mkdir()

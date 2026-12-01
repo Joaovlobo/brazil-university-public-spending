@@ -53,6 +53,7 @@ STATES = {
 STATE_NAMES = dict(STATES.values())
 
 
+# Prepara a geometria e os identificadores das UFs usados na visualização.
 def brazil_geography() -> dict:
     geography = json.loads(BRAZIL.read_text())
     if {f["properties"]["codarea"] for f in geography["features"]} != set(STATES):
@@ -64,6 +65,7 @@ def brazil_geography() -> dict:
     return geography
 
 
+# Indexa a localização informada nos resultados oficiais para associar as referências às UFs.
 @lru_cache
 def result_locations(path: Path) -> dict:
     """Indexa a UF informada no resultado homologado, pela identidade completa."""
@@ -83,6 +85,7 @@ def result_locations(path: Path) -> dict:
     return locations
 
 
+# Resolve a UF da referência a partir dos campos de origem disponíveis.
 def reference_state(row: dict) -> str | None:
     item, supplier, sequence = json.loads(row["source_key"])
     if str(item) != str(row["item_id"]) or str(supplier) != str(row["supplier_id"]):
@@ -130,6 +133,7 @@ def raw_location(value: str | None, directory: Path | None) -> str | None:
     )
 
 
+# Reúne os campos que o painel precisa para mostrar a origem de uma observação.
 def audit(row: dict, source: Path, *, with_description: bool = True) -> dict:
     source_fields = {
         "publicationDate": (row.get("publication_date") or "")[:10],
@@ -152,11 +156,13 @@ def audit(row: dict, source: Path, *, with_description: bool = True) -> dict:
     }
 
 
+# Prepara os campos de unidade usados nos rótulos e filtros.
 def unit_fields(row: dict) -> dict:
     label, group = unit_labels.supply_unit_labels(row)
     return {"unit": label, "unitGroup": group, "unitOriginal": row["unit_original"]}
 
 
+# Cria a identificação do produto usada para coordenar as seleções entre gráficos.
 def product(row: dict, supply_unit: str | None) -> str:
     return identifier(
         row["catmat"],
@@ -166,6 +172,7 @@ def product(row: dict, supply_unit: str | None) -> str:
     )[:24]
 
 
+# Transforma as comparações e seus membros em registros prontos para os gráficos e detalhes.
 def price_analysis(
     disparities: Path, source: Path, increment: Path | None
 ) -> tuple[list[dict], list[dict], dict]:
@@ -312,6 +319,7 @@ def price_analysis(
     return external, historical, names
 
 
+# Combina os campos da observação, sua inclusão e a situação da triagem.
 def coverage_row(row: dict, source: Path, included: bool, triage_item: dict) -> dict:
     price = number(row["price_original"])
     return {
@@ -353,6 +361,7 @@ def evidence_source_id(row: dict) -> str:
     return source_id
 
 
+# Carrega os itens de cobertura e liga cada evidência à observação exibida no painel.
 def coverage_data(
     consolidated: Path, triage: Path, source: Path, increment: Path | None
 ) -> tuple[list[dict], list[dict]]:
@@ -435,6 +444,8 @@ def coverage_data(
     return coverage, evidence
 
 
+# Verifica as entradas e prepara um HTML que inclui os dados, a biblioteca D3 e o código da
+# interface.
 def build(
     consolidated: Path,
     disparities: Path,
@@ -599,6 +610,7 @@ def build(
     data = json.dumps(
         payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False
     )
+    # Escapa o caractere de abertura de tag antes de inserir os dados no script do HTML.
     javascript = "const DASHBOARD_DATA=" + data.replace("<", r"\u003c") + ";"
     template = (SOURCE / "index.html").read_text()
     sources = [
@@ -609,6 +621,8 @@ def build(
         f"<script>{text}</script>"
         for text in [javascript, *(path.read_text() for path in sources)]
     )
+    # Substitui os marcadores do template para publicar uma página que abre com todos os
+    # recursos embutidos.
     page = template.replace(
         "<!-- STYLES -->", f"<style>{(SOURCE / 'styles.css').read_text()}</style>"
     )
@@ -663,6 +677,7 @@ def build(
     return {"directory": str(output), **counts}
 
 
+# Confere as assinaturas e recalcula as contagens a partir do JSON produzido.
 def verify_dashboard(output: Path) -> dict:
     manifest = json.loads((output / "dashboard_manifest.json").read_text())
     verify_files(manifest["inputs_sha256"])

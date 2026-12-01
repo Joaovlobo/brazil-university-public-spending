@@ -65,6 +65,8 @@ def number(value: Any) -> Decimal | None:
         return None
 
 
+# Valida identificadores explícitos de fornecedor sem inferir um código a partir da razão
+# social.
 def supplier_identifier(value: Any) -> str | None:
     text = str(value or "").strip()
     if re.fullmatch(r"\d{11}|\d{14}", text):
@@ -83,6 +85,8 @@ def same_uasg(left: Any, right: Any) -> bool:
     return a == b
 
 
+# Prepara uma hipótese de vínculo com a fonte oficial a partir das pistas de identidade
+# registradas.
 def proposed_identity(
     observation: dict[str, Any], raw: dict[str, Any]
 ) -> tuple[str, dict[str, Any]]:
@@ -118,6 +122,8 @@ def proposed_identity(
     return candidate, evidence
 
 
+# Confronta os campos legados com a evidência oficial e mantém explícitas as pendências de
+# identidade e preço.
 def inspect_legacy(
     observation: dict[str, Any],
     items: list[dict[str, Any]],
@@ -313,6 +319,7 @@ def inspect_legacy(
     }
 
 
+# Verifica os snapshots utilizados como ponto de partida da recuperação.
 def checked_inputs(analysis: Path, enrichment: Path, documents: Path) -> dict[str, Any]:
     base = verified_analysis(analysis)
     extra = verified_artifact(enrichment, "enrichment_manifest.json")
@@ -338,6 +345,8 @@ def checked_inputs(analysis: Path, enrichment: Path, documents: Path) -> dict[st
     return base
 
 
+# Tenta recuperar evidências legadas e grava o resultado da conferência com a proveniência das
+# respostas.
 def recover_legacy(
     analysis: Path,
     enrichment: Path,

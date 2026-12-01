@@ -1,3 +1,4 @@
+# Exercita a paginação diretamente na API quando o teste de integração com rede está habilitado.
 """Opt-in, rede real: RUN_LIVE_TESTS=1 uv run pytest tests/test_live.py -s."""
 
 import os

@@ -12,6 +12,7 @@ from public_spending.analysis.units import unit
 VERSION = "comparability-0.2.0"
 
 
+# Padroniza acentos, caixa e espaços para permitir buscas e comparações textuais.
 def search_text(value: str | None) -> str:
     text = "".join(
         c
@@ -22,6 +23,7 @@ def search_text(value: str | None) -> str:
     return " ".join(text.upper().split())
 
 
+# Extrai atributos técnicos explícitos e preserva os fragmentos que sustentam cada leitura.
 def attributes(row: dict[str, Any]) -> dict[str, Any]:
     original = row.get("description_original") or ""
     evidence = []
@@ -78,6 +80,8 @@ def attributes(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# Acumula todos os motivos de exclusão de uma observação, considerando seu papel de alvo ou
+# referência.
 def eligibility(
     row: dict[str, Any], start: str, end: str, *, reference: bool = False
 ) -> list[str]:
@@ -139,6 +143,8 @@ def eligibility(
     return reasons
 
 
+# Identifica a instituição de compra e distingue a UFC, as demais universidades e o contexto
+# hospitalar.
 def institution(row: dict[str, Any], uasg: str, orgao: str) -> tuple[str, str]:
     """codigoOrgao from pesquisa-preco/cadastro only; never a PNCP code."""
     name = search_text(row.get("institution_name"))
@@ -157,6 +163,7 @@ def institution(row: dict[str, Any], uasg: str, orgao: str) -> tuple[str, str]:
     return "other_federal_institution", "cadastro_identity_and_response_esfera_F"
 
 
+# Aplica as exclusões objetivas ao par e encaminha possíveis candidatos para revisão documental.
 def triage(
     target: dict[str, Any],
     ref: dict[str, Any],
@@ -243,6 +250,7 @@ def triage(
     )
 
 
+# Calcula preço e quantidade em uma unidade comum usando o fator fornecido pela normalização.
 def converted_values(
     row: dict[str, Any], normalized_unit: dict[str, Any]
 ) -> dict[str, Any]:

@@ -16,6 +16,7 @@ from public_spending.storage import Store, fingerprint, now
 LOG = logging.getLogger(__name__)
 
 
+# Divide o período em intervalos inclusivos usados nas consultas por data.
 def windows(start: date, end: date) -> Iterator[tuple[str, str]]:
     while start <= end:
         stop = min(end, start + timedelta(days=364))
@@ -23,6 +24,7 @@ def windows(start: date, end: date) -> Iterator[tuple[str, str]]:
         start = stop + timedelta(days=1)
 
 
+# Confirma na fonte oficial que a UASG pertence ao órgão configurado antes de coletar compras.
 def verify(client: Compras, config: Config) -> dict[str, Any]:
     rows = client.rows("uasg", {"codigoUasg": config.uasg, "statusUasg": "true"})
     matches = [
@@ -36,6 +38,7 @@ def verify(client: Compras, config: Config) -> dict[str, Any]:
     return matches[0]
 
 
+# Monta o cliente e o armazenamento responsáveis pela coleta e fecha a conexão ao final.
 def collect(
     config: Config, sample: bool = False, refresh: bool = False, stage: str = "all"
 ) -> str:
@@ -53,6 +56,7 @@ def collect(
     state = "failed"
     pncp_available = config.pncp_enabled
 
+    # Executa uma consulta paginada e registra falhas para o estado final da coleta.
     def fetch(
         resource: str, params: dict[str, Any], small: bool = sample
     ) -> list[dict[str, Any]]:
@@ -73,6 +77,8 @@ def collect(
             LOG.error(errors[-1])
             return []
 
+    # Confirma a unidade compradora antes de montar as consultas de compras por período e
+    # modalidade.
     try:
         unit = verify(client, config)  # No purchases until identity is confirmed.
         spans = list(windows(config.start, config.end))
@@ -201,6 +207,7 @@ def collect(
                         reference_codes.add(str(code))
                     if item.get("codigoPdm"):
                         pdms[str(code)] = str(item["codigoPdm"])
+        # Registra os códigos descobertos e o subconjunto que orienta a busca de referências.
         plan: dict[str, Any] = {
             "start": str(config.start),
             "end": str(config.end),

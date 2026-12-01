@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any
 
 
+# Resume o universo analisado, a amostra selecionada e os motivos registrados pelas regras de
+# qualidade.
 def write_quality(
     dest: Path, summary: dict[str, Any], pairs: list[dict[str, Any]]
 ) -> None:

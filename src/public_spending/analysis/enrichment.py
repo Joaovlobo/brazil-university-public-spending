@@ -60,6 +60,8 @@ def equal_number(left: Any, right: Any) -> bool:
         return False
 
 
+# Confere se a resposta oficial corresponde à identidade, ao estado e aos campos relevantes da
+# referência.
 def check_reference(
     reference: dict[str, Any],
     items: list[dict[str, Any]],
@@ -166,6 +168,8 @@ def check_reference(
     }
 
 
+# Consulta resultados oficiais para referências selecionadas e registra a evidência num snapshot
+# de enriquecimento.
 def enrich_pilot(
     source: Path,
     output: Path,
