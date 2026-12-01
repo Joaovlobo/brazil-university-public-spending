@@ -35,7 +35,7 @@ As contagens são de observações, não de compras ou produtos únicos. Os conj
 
 As 48 observações-alvo envolvidas em revisões inconclusivas, divergentes ou negativas, incluindo os casos de papel e cadeados, não bloqueiam a base. Conservam-se seus preços para descrição, mas ficam fora dos grupos comparativos. Essa exclusão é conservadora: uma restrição encontrada em um par suspende a observação inteira nos grupos desta versão.
 
-O [relatório da consolidação](data_consolidation.md) descreve os campos e a reprodução; a [evidência da execução](evidence/consolidation-20261122.json) registra os resultados e a integridade. O [roteiro anterior](next_steps_20261116.md), a [avaliação documental](stage2_validation.md) e seus snapshots continuam disponíveis como histórico.
+O [relatório da consolidação](data_consolidation.md) descreve os campos e a reprodução; a [evidência da execução](evidence/consolidation-20261122.json) registra os resultados e a integridade. A [avaliação documental](stage2_validation.md) e seus snapshots registram a validação técnica anterior.
 
 ## Reproduzir ou conferir
 

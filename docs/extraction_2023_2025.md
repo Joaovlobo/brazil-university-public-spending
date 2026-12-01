@@ -80,4 +80,4 @@ uv run python scripts/verify_collection.py data/ufc-2023-2025 --run-id 90370d170
 uv run pytest -q
 ```
 
-As amostras de 2023/2025 descritas em validation_results.md são histórico da validação inicial. Este relatório substitui a declaração anterior de que a extração integral do recorte ainda estava pendente. A próxima etapa é validar equivalência e definir a referência estatística para o subconjunto com cobertura.
+As amostras iniciais de 2023/2025 pertencem ao histórico da validação preliminar. Este relatório registra a extração integral posterior do recorte. A próxima etapa é validar equivalência e definir a referência estatística para o subconjunto com cobertura.
