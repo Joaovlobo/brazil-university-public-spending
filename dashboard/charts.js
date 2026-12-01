@@ -414,5 +414,5 @@ const DashboardCharts = (() => {
     });
   }
 
-  return { classBars, coverageBars, geographicMap, heatmap, hideTooltip, mapLegend, network, scatter, timeline, triageDonut };
+  return { classBars, coverageBars, frame, geographicMap, heatmap, hideTooltip, label, mapLegend, marks, network, scatter, text, timeline, triageDonut };
 })();

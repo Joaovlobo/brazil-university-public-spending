@@ -14,7 +14,13 @@ from urllib.parse import urlsplit
 import build_period_increment
 import pyarrow.parquet as pq
 
-from public_spending.analysis import price_review, rules, unit_labels, units
+from public_spending.analysis import (
+    price_review,
+    rules,
+    service_network,
+    unit_labels,
+    units,
+)
 from public_spending.analysis.consolidation import verify_consolidation
 from public_spending.analysis.snapshots import verified_artifact
 from public_spending.analysis.tables import digest, identifier
@@ -579,6 +585,31 @@ def build(
     parameters = consolidation_meta["parameters"]
     processed = source / "processed" / analysis_meta["extraction_run_id"]
     purchase_tables = [processed / "purchases.parquet"]
+    triage_inputs = triage_meta["inputs_sha256"]
+    (portal_manifest,) = (
+        Path(path)
+        for path in triage_inputs
+        if Path(path).name == "portal_manifest.json"
+    )
+    portal = portal_manifest.parent
+    service_inputs = [
+        processed / "items.parquet",
+        portal_manifest,
+        portal / "portal_records.parquet",
+        portal / "portal_item_links.parquet",
+    ]
+    if any(str(path) not in triage_inputs for path in service_inputs):
+        raise ValueError(
+            "As fontes da rede de serviços devem pertencer à triagem verificada"
+        )
+    services = service_network.build_rows(
+        parquet(processed, "items"),
+        parquet(portal, "portal_records"),
+        parquet(portal, "portal_item_links"),
+        uasg=parameters["uasg"],
+        start=parameters["start"],
+        end=parameters["end"],
+    )
     start, end = parameters["start"], parameters["end"]
     snapshots = {
         "consolidated": verified["consolidation_run_id"],
@@ -714,6 +745,7 @@ def build(
         "geography": brazil_geography(),
         "coverage": coverage,
         "evidence": evidence,
+        "services": services,
     }
     payload["metadata"]["priceReview"] = price_review.review_counts(payload)
     add_public_lookup(payload, purchase_tables)
@@ -726,7 +758,7 @@ def build(
     template = (SOURCE / "index.html").read_text()
     sources = [
         SOURCE / "vendor" / "d3.min.js",
-        *(SOURCE / f"{name}.js" for name in ("analysis", "charts", "app")),
+        *(SOURCE / f"{name}.js" for name in ("analysis", "charts", "services", "app")),
     ]
     scripts = "\n".join(
         f"<script>{text}</script>"
@@ -751,6 +783,7 @@ def build(
         "evidence": len(evidence),
         "reference_states": location_counts["states"],
         "references_without_state": location_counts["unlinked"],
+        **service_network.counts(services),
     }
     manifest = {
         "built_at": datetime.now(UTC).isoformat(),
@@ -766,10 +799,12 @@ def build(
                 Path(__file__),
                 Path(unit_labels.__file__),
                 Path(price_review.__file__),
+                Path(service_network.__file__),
                 Path(units.__file__),
                 Path(rules.__file__),
                 Path(build_period_increment.__file__),
                 *purchase_tables,
+                *service_inputs,
                 SOURCE / "index.html",
                 SOURCE / "styles.css",
                 license_path,
@@ -816,6 +851,8 @@ def verify_dashboard(output: Path) -> dict:
     actual["references_without_state"] = sum(
         ref["uf"] is None for row in usable for ref in row["members"]
     )
+    if "services" in payload:
+        actual.update(service_network.counts(payload["services"]))
     review = price_review.review_counts(payload)
     if (
         actual != manifest["counts"]

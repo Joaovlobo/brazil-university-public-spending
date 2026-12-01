@@ -303,6 +303,18 @@ select {
 .plot .mark:focus-visible { opacity: 1; }
 .plot .network-link .link-hit { fill: none; stroke: transparent; stroke-width: 18; }
 .plot .network-link:is(:focus-visible, :hover) .hit { stroke: var(--focus); stroke-opacity: 1; stroke-width: 4px; }
+.service-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.1rem; }
+.service-filters { grid-template-columns: minmax(0, 1fr) minmax(8rem, .28fr) auto; }
+#service-chart svg { min-width: 710px; }
+#service-chart .service-heading { fill: var(--ink); font-weight: 700; }
+#service-chart .service-id { font-size: 11px; }
+#service-chart .service-node[aria-pressed="true"] circle { fill: var(--accent-dark); }
+#service-chart .service-edge[aria-pressed="true"] .hit { stroke: var(--accent-dark); stroke-opacity: .9; }
+#service-chart .service-dimmed { opacity: .35; }
+#servicos-registros th:nth-child(2), #servicos-registros td:nth-child(2) { white-space: normal; min-width: 180px; }
+#servicos-registros td:last-child { white-space: normal; min-width: 130px; }
+#servicos-registros details { margin-top: .35rem; }
+#servicos-metodologia p { margin-block: .65rem; }
 .plot .mark-text { pointer-events: none; font-weight: 660; font-size: 14px; }
 #heat-chart .mark-text { font-size: 12px; }
 /* Organiza o mapa e seu resumo textual lado a lado quando há espaço disponível. */
@@ -404,7 +416,8 @@ dialog::backdrop { background: var(--backdrop); }
   }
   .scope strong { font-size: 1.18rem; }
   .scope #scope-cutoff, .scope #scope-uasg { font-size: .79rem; }
-  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
+  .views { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .views button { flex: 1 0 40%; }
   .views button { padding: .66rem .2rem .53rem; font-size: .84rem; line-height: 1.25; }
   .filters { grid-template-columns: minmax(0, 1fr) auto; }
   .filter-quick { grid-column: 1 / -1; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); }
@@ -414,6 +427,9 @@ dialog::backdrop { background: var(--backdrop); }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric:nth-child(odd) { border-inline-start: 0; }
   .metric:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .service-filters > label:first-child { grid-column: 1 / -1; }
+  .service-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .service-metrics .metric:nth-child(3) { border-top: 0; border-inline-start: 1px solid var(--line); }
   .chart-grid, .map-layout, .method-grid { grid-template-columns: minmax(0, 1fr); }
   #external-charts { grid-template-columns: minmax(0, 1fr); }
   #external-charts > .card, #external-charts > #time-card, #external-charts > #class-card { grid-column: 1 / -1; }

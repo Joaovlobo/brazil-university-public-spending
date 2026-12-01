@@ -156,15 +156,30 @@ uv run python scripts/build_dashboard.py \
   --consolidated data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451 \
   --disparities data/disparities/6cdcca694e2e4aa4adcd453c770fcba9 \
   --triage data/triage/496135512e3246e3a693b569ebbd3114 \
-  --increment data/period-increment/71c2937bfffc48ad893b7e39da91f91c
+  --increment data/period-increment/b69b942203f34f209bbeb2ed72803c5b
 
 uv run python scripts/build_dashboard.py --verify
 ```
 
 Abra `data/dashboard/index.html` diretamente no navegador. A geração verifica a filiação e a integridade dos snapshots. O manifesto local permite conferir os arquivos do painel e `dashboard_data.json` contém os dados usados pelos gráficos. Para atualizar a versão distribuída pelo repositório, copie o HTML verificado para `docs/painel/index.html`. Os arquivos brutos de auditoria ficam em `data/`.
 
+Se o snapshot do incremento estiver ausente ou registrar o hash de uma versão anterior do script, execute novamente a integração offline e use o diretório que ela informar em `--increment`. A regeneração após sincronizar a `main` reproduziu os 12 arquivos do incremento com hashes idênticos. [Comando para reproduzir o incremento](../documentacao/incremento-2022-2026.md#arquivos-e-reprodução)
+
 ## Revisão antes da apresentação
 
 O painel recalcula as medianas após retirar referências com conflito documental de unidade ou especificação. O ácido cítrico de 2025 ficou sem mediana e o mercaptoetanol de 2026 passou a R$ 200,00/L, com uma referência. A revisão documental examinou a fila original de 402 comparações. Vinte foram validadas, 35 apresentaram conflito documentado e 347 ainda exigem confirmação de equivalência. Use **Mais filtros → Revisão de preços → Validação documental** para consultar os casos confirmados. O detalhe e o CSV preservam os percentuais originais. [Revisão documental da fila](../documentacao/revisao-documental-painel.md)
 
 Usar a diferença de cobertura entre anos e o efeito do filtro de amostra para explicar os limites das comparações. Priorizar a conferência documental dos poucos itens em que unidade, embalagem ou modelo possam mudar a interpretação. A fila de valores altos sem CATMAT permanece disponível para revisão descritiva. Um benchmark comparativo para esses itens depende de descrições técnicas e referências compatíveis.
+
+## Piloto da rede de contratos de serviços
+
+A aba **Contratos de serviços** reúne **52 contratos assinados**, **60 itens**, **10 grupos de serviço** e **14 fornecedores identificados por CNPJ** na UASG 153045. Por ano de assinatura, são 23 contratos em 2023, 25 em 2024 e 4 em 2025. As contagens refletem a cobertura parcial do Portal da Transparência. Os 60 itens do grafo foram conferidos diretamente nos CSVs de 13 arquivos mensais, com verificação dos hashes dos ZIPs. [Painel offline](painel/index.html)
+
+O grafo usa os identificadores oficiais de compra e item para localizar os serviços e o cabeçalho do contrato no mesmo ZIP para identificar a assinatura e o fornecedor. Cada ligação conta contratos distintos. Os nós de serviço usam o código CATSER quando disponível. Sem código, a descrição integral do item no Portal serve para agrupar textos coincidentes após normalização de espaços e maiúsculas. A tabela detalha os itens por contrato, com a data, o CNPJ e as linhas dos CSVs de origem. [Dicionário de contratos do Portal da Transparência](https://portaldatransparencia.gov.br/dicionario-de-dados/contratos)
+
+### Possíveis atualizações
+
+1. **Ampliar a cobertura.** Importar os contratos e seus itens do PNCP e do Compras.gov.br, recuperar os meses ausentes no Portal e conferir a identidade da unidade, do contrato, do item e do fornecedor entre fontes. Medir a cobertura por ano e UASG, preservando a origem de cada registro. [Dados abertos do Compras.gov.br](https://dadosabertos.compras.gov.br/swagger-ui/index.html)
+2. **Documentar vínculos societários na época da assinatura.** Consultar o Quadro de Sócios e Administradores (QSA) pelo CNPJ e buscar registros históricos quando a situação cadastral atual for insuficiente. Registrar função, período, fonte e data da consulta. Um quadro cadastral atual deixa a situação histórica em aberto. [Consulta de CNPJ e QSA na Receita Federal](https://www.gov.br/pt-br/servicos/consultar-cadastro-nacional-de-pessoas-juridicas)
+3. **Testar a hipótese de vínculo com agentes públicos.** Verificar, em atos oficiais ou registros públicos de nomeação e mandato, se a pessoa do quadro societário exercia função pública no período relevante. Usar o cadastro de Pessoas Politicamente Expostas (PEP) como uma das fontes. Exigir confirmação documental da identidade e da coincidência de datas. Tratar homônimos e lacunas como casos indeterminados. Se houver evidência, exibir o papel, o período e a fonte no painel, sem publicar CPFs. Um vínculo documentado, por si só, é insuficiente para inferir favorecimento ou conflito de interesses. [Cadastro PEP da CGU](https://portaldatransparencia.gov.br/download-de-dados/pep)
+4. **Analisar execução financeira.** Vincular, quando houver chaves oficiais, os empenhos e pagamentos aos instrumentos assinados. Apresentar os valores por etapa e contabilizar os contratos cuja execução permanece sem cobertura. [Despesas públicas no Portal da Transparência](https://portaldatransparencia.gov.br/despesas)

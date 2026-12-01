@@ -34,6 +34,9 @@
   }
 
   const data = DASHBOARD_DATA, m = DashboardModel, charts = DashboardCharts;
+  const serviceNetwork = DashboardServiceNetwork.mount(data.services, data.metadata.uasg);
+  let showingServices = false;
+  document.querySelector('[data-mode="services"]').hidden = !serviceNetwork;
   const years = d3.range(+data.metadata.start.slice(0, 4), +data.metadata.end.slice(0, 4) + 1).map(String);
   // Guarda os filtros de cada visão para recuperá-los ao trocar de aba.
   const states = { external: {}, history: {}, coverage: {} };
@@ -152,9 +155,6 @@
     $("heat-card").querySelector("p").textContent = history ?
       "Mapa de calor da mediana das variações por classe e ano posterior." :
       "Mapa de calor da mediana das diferenças em cada célula.";
-    document.querySelectorAll("[data-mode]").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-    });
     $("search-filter").value = state().query || "";
     $("records-view").value = recordsView;
     configureSort();
@@ -682,6 +682,23 @@
   // Liga as abas aos estados de filtro e à atualização da interface.
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
+      showingServices = button.dataset.mode === "services";
+      document.querySelectorAll("[data-mode]").forEach(tab => {
+        tab.setAttribute("aria-pressed", String(tab === button));
+      });
+      $("dashboard").hidden = showingServices;
+      $("metodologia").hidden = showingServices;
+      $("service-network").hidden = !showingServices;
+      $("price-intro").hidden = showingServices;
+      $("service-intro").hidden = !showingServices;
+      document.querySelector(".intro").setAttribute("aria-labelledby", showingServices ? "service-page-title" : "page-title");
+      $("records-link").href = showingServices ? "#servicos-registros" : "#registros";
+      $("method-link").href = showingServices ? "#servicos-metodologia" : "#metodologia";
+      charts.hideTooltip();
+      if (showingServices) {
+        serviceNetwork.refresh();
+        return;
+      }
       mode = button.dataset.mode;
       configureMode();
       refresh();
@@ -746,7 +763,8 @@
       const focused = document.activeElement;
       const plot = focused.closest(".plot");
       const label = focused.getAttribute("aria-label");
-      draw(m.filter(sourceRows(), state()));
+      if (showingServices) serviceNetwork.refresh();
+      else draw(m.filter(sourceRows(), state()));
       if (plot && label && !focused.isConnected) {
         const marks = [...plot.querySelectorAll(".mark")];
         (marks.find(mark => mark.getAttribute("aria-label") === label) || marks[0])?.focus({ preventScroll: true });
