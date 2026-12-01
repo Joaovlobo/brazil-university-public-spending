@@ -33,14 +33,14 @@
         </svg>
       </button>
       <nav aria-label="Atalhos do painel">
-        <a href="#registros">Registros</a>
-        <a href="#metodologia">Metodologia e fontes</a>
+        <a href="#registros" id="records-link">Registros</a>
+        <a href="#metodologia" id="method-link">Metodologia e fontes</a>
       </nav>
     </div>
   </header>
   <main id="painel" tabindex="-1">
     <section class="intro" aria-labelledby="page-title">
-      <div class="shell intro-inner">
+      <div class="shell intro-inner" id="price-intro">
         <div class="intro-copy">
           <p class="eyebrow">Compras públicas</p>
           <h1 id="page-title">Como variam os preços<br class="headline-break"> das compras da <em>UFC?</em></h1>
@@ -53,14 +53,21 @@
           <span id="scope-uasg"></span>
         </div>
       </div>
+      <div class="shell intro-inner" id="service-intro" hidden>
+        <div class="intro-copy">
+          <p class="eyebrow">Compras públicas</p>
+          <h1 id="service-page-title">Contratos de serviços da <em>UFC</em></h1>
+          <p class="intro-description">Explore as ligações entre serviços contratados e os fornecedores registrados no Portal da Transparência.</p>
+        </div>
+      </div>
     </section>
 
     <div class="shell">
-      <!-- As abas alternam a comparação externa, o histórico e a visão de cobertura. -->
       <nav class="views" aria-label="Visões do painel">
         <button type="button" data-mode="external" aria-pressed="true">Entre universidades</button>
         <button type="button" data-mode="history" aria-pressed="false">Histórico da UFC</button>
         <button type="button" data-mode="coverage" aria-pressed="false">Cobertura e triagem</button>
+        <button type="button" data-mode="services" aria-pressed="false" hidden>Contratos de serviços</button>
       </nav>
 
       <noscript><p>Ative o JavaScript para usar os gráficos e filtros do painel.</p></noscript>
@@ -166,6 +173,46 @@
           </section>
         </div>
       </div>
+
+      <section id="service-network" aria-labelledby="service-title" hidden>
+        <section class="filters service-filters" aria-label="Filtros dos contratos de serviços">
+          <label>Buscar serviço, fornecedor ou contrato
+            <input type="search" id="service-search" placeholder="Ex. vigilância, CNPJ ou CATSER" autocomplete="off">
+          </label>
+          <label>Ano da assinatura
+            <select id="service-year"><option value="">Todos</option></select>
+          </label>
+          <button type="button" class="secondary-button" id="service-reset">Limpar filtros</button>
+        </section>
+        <div class="metrics service-metrics" aria-label="Totais da seleção">
+          <div class="metric"><span>Contratos</span><strong id="service-contract-count"></strong></div>
+          <div class="metric"><span>Fornecedores</span><strong id="service-supplier-count"></strong></div>
+          <div class="metric"><span>Serviços agrupados</span><strong id="service-group-count"></strong></div>
+        </div>
+        <section class="card" aria-labelledby="service-title">
+          <h2 id="service-title">Quem a UFC contratou para cada serviço?</h2>
+          <p id="service-chart-help">A espessura de cada ligação indica quantos contratos ela reúne. Selecione um serviço, fornecedor ou ligação para consultar os registros. Use Tab e as setas para percorrer o grafo e Enter para selecionar.</p>
+          <div id="service-chart" class="plot network"></div>
+        </section>
+        <section class="card records" id="servicos-registros" aria-labelledby="service-records-title" tabindex="-1">
+          <div class="records-head">
+            <div><h2 id="service-records-title">Itens por contrato</h2><p id="service-record-count" aria-live="polite"></p></div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Itens e contratos da seleção">
+            <table aria-labelledby="service-records-title">
+              <thead><tr><th scope="col">Serviço</th><th scope="col">Fornecedor</th><th scope="col">Contrato</th><th scope="col">Assinatura</th><th scope="col">Fonte</th></tr></thead>
+              <tbody id="service-records"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="servicos-metodologia" class="method" aria-labelledby="service-method-title">
+          <h2 id="service-method-title">De onde vêm as ligações</h2>
+          <p id="service-scope"></p>
+          <p>O vínculo usa os códigos oficiais da compra e do item. O fornecedor vem do cabeçalho do contrato no mesmo arquivo mensal. Cada linha da tabela localiza o contrato e o item nos CSVs de origem.</p>
+          <p>O piloto mostra contratos assinados com fornecedores identificados por CNPJ. A cobertura parcial do Portal limita o recorte. A rede documenta a assinatura e deixa em aberto a execução, o pagamento e eventuais vínculos societários ou políticos.</p>
+          <p><a href="https://portaldatransparencia.gov.br/dicionario-de-dados/contratos">Dicionário de contratos do Portal da Transparência</a></p>
+        </section>
+      </section>
 
       <section id="metodologia" class="method" aria-labelledby="method-title">
         <h2 id="method-title">Como ler os dados</h2>
