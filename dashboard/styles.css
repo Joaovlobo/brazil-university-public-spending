@@ -308,6 +308,7 @@ select {
 #service-chart svg { min-width: 710px; }
 #service-chart .service-heading { fill: var(--ink); font-weight: 700; }
 #service-chart .service-id { font-size: 11px; }
+#service-chart .service-amount { fill: var(--ink); font-weight: 600; }
 #service-chart .service-node[aria-pressed="true"] circle { fill: var(--accent-dark); }
 #service-chart .service-edge[aria-pressed="true"] .hit { stroke: var(--accent-dark); stroke-opacity: .9; }
 #service-chart .service-dimmed { opacity: .35; }

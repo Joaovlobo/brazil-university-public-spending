@@ -30,6 +30,7 @@ def test_network_requires_contract_header_from_same_archive_and_valid_cnpj():
                     {
                         "Nome Contratado": "Fornecedor",
                         "Data Assinatura Contrato": "01/01/2024",
+                        "Valor Final Compra": "1.234,5600",
                     }
                 ),
             }
@@ -72,6 +73,7 @@ def test_network_requires_contract_header_from_same_archive_and_valid_cnpj():
     assert [(row["contract"], row["itemLine"], row["cnpj"]) for row in rows] == [
         ("1", 4, "07272636000131"),
     ]
+    assert rows[0]["contractValueCents"] == 123456
     assert counts(rows) == {
         "service_contracts": 1,
         "service_suppliers": 1,

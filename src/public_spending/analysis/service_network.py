@@ -4,7 +4,12 @@ import json
 import re
 from collections import Counter, defaultdict
 
-from public_spending.analysis.triage import contract_key, item_key, read_date
+from public_spending.analysis.triage import (
+    amount_text,
+    contract_key,
+    item_key,
+    read_date,
+)
 
 
 def supplier_cnpj(value: str | None) -> str | None:
@@ -54,7 +59,9 @@ def build_rows(
             cnpj = supplier_cnpj(row["supplier_id"])
             signed = read_date(original.get("Data Assinatura Contrato"), "%d/%m/%Y")
             name = (original.get("Nome Contratado") or "").strip()
-            headers[contract_key(row)].append((row, cnpj, signed, name))
+            amount = amount_text(original.get("Valor Final Compra"))
+            cents = round(amount * 100) if amount is not None else None
+            headers[contract_key(row)].append((row, cnpj, signed, name, cents))
             identities[row["contract_number"]].add((cnpj, signed))
 
     by_item = {}
@@ -74,7 +81,7 @@ def build_rows(
         matches = headers.get(contract_key(record), [])
         if not contract or len(matches) != 1 or len(identities[contract]) != 1:
             continue
-        header, cnpj, signed, name = matches[0]
+        header, cnpj, signed, name, cents = matches[0]
         if not (cnpj and signed and start <= signed <= end):
             continue
         item = services[key]
@@ -98,6 +105,7 @@ def build_rows(
             "cnpj": cnpj,
             "supplier": name or cnpj,
             "contract": contract,
+            "contractValueCents": cents,
             "signed": signed,
             "purchase": key[0],
             "item": key[1],

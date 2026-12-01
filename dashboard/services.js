@@ -9,6 +9,39 @@ const DashboardServiceNetwork = (() => {
   const contractLabel = count => m.number(count) + (count === 1 ? " contrato" : " contratos");
   const codeLabel = row => row.serviceCode ? "CATSER " + row.serviceCode : "Sem código CATSER";
 
+  function contractSource(row) {
+    if (row.contractDetailId) {
+      return {
+        url: "https://contratos.comprasnet.gov.br/transparencia/contratos/" + row.contractDetailId,
+        label: "Ver contrato no Contratos.gov.br",
+      };
+    }
+    const filters = new URLSearchParams({ assinaturaDe: formatDate(row.signed), assinaturaAte: formatDate(row.signed) });
+    const number = /^(\d{5})(\d{4})$/.exec(row.contract);
+    if (number) {
+      filters.set("numeroContrato", number[1]);
+      filters.set("anoContrato", number[2]);
+    }
+    if (row.purchase.startsWith("153045")) filters.set("orgaos", "OR26233");
+    return {
+      url: "https://portaldatransparencia.gov.br/contratos/consulta?" + filters,
+      label: "Buscar contrato no Portal da Transparência",
+    };
+  }
+
+  function summarizeContracts(group) {
+    const amounts = d3.rollups(group, items => {
+      const published = items.filter(item => Number.isFinite(item.contractValueCents));
+      return d3.greatest(published, item => item.contractMember)?.contractValueCents;
+    }, row => row.contract);
+    const known = amounts.filter(([, cents]) => cents !== undefined);
+    const total = known.length ? m.money(d3.sum(known, ([, cents]) => cents) / 100) : "Valor indisponível";
+    return {
+      count: amounts.length,
+      amountLabel: total + (known.length && known.length < amounts.length ? " · parcial" : ""),
+    };
+  }
+
   function showTable(rows) {
     const lines = d3.select("#service-records").selectAll("tr").data(rows).join("tr");
     lines.selectAll("*").remove();
@@ -21,9 +54,10 @@ const DashboardServiceNetwork = (() => {
     lines.append("td").text(row => row.contract);
     lines.append("td").text(row => formatDate(row.signed));
     const sources = lines.append("td");
-    sources.append("a").attr("href", row => row.source)
-      .attr("aria-label", row => "Arquivo mensal do Portal para o contrato " + row.contract)
-      .text("Arquivo do Portal");
+    sources.append("a").datum(row => ({ contract: row.contract, ...contractSource(row) }))
+      .attr("href", source => source.url)
+      .attr("aria-label", source => source.label + " (" + source.contract + ")")
+      .text(source => source.label);
     const details = sources.append("details");
     details.append("summary").text("Localizar no CSV");
     details.append("small").text(row => row.contractMember + " · linha " + row.contractLine);
@@ -41,7 +75,7 @@ const DashboardServiceNetwork = (() => {
     const byName = (a, b) => a.name.localeCompare(b.name, "pt-BR");
     const services = d3.rollups(rows, group => ({
       filters: { service: group[0].service }, name: group[0].serviceLabel,
-      id: codeLabel(group[0]), count: contractCount(group),
+      id: codeLabel(group[0]), ...summarizeContracts(group),
     }), row => row.service).map(([, node]) => node).sort(byName);
     const suppliers = d3.rollups(rows, group => ({
       filters: { cnpj: group[0].cnpj }, name: group[0].supplier,
@@ -51,11 +85,11 @@ const DashboardServiceNetwork = (() => {
       .flatMap(([service, suppliers]) => suppliers.map(([cnpj, count]) => ({
         filters: { service, cnpj }, count,
       })));
-    const height = Math.max(150, 62 + Math.max(services.length, suppliers.length) * 35);
+    const height = Math.max(150, 66 + Math.max(services.length * 44, suppliers.length * 35));
     const { svg, width } = charts.frame(chartId, height, "Rede de serviços e fornecedores da UFC", 710);
     svg.attr("aria-describedby", "service-chart-help");
     const left = Math.round(width * .33), right = Math.round(width * .67);
-    const serviceY = d3.scalePoint(services.map(node => node.filters.service), [44, height - 20]);
+    const serviceY = d3.scalePoint(services.map(node => node.filters.service), [44, height - 28]);
     const supplierY = d3.scalePoint(suppliers.map(node => node.filters.cnpj), [44, height - 20]);
     const serviceById = new Map(services.map(node => [node.filters.service, node]));
     const supplierById = new Map(suppliers.map(node => [node.filters.cnpj, node]));
@@ -76,12 +110,13 @@ const DashboardServiceNetwork = (() => {
     charts.text(svg, right + 13, 16, "Fornecedores", "axis-label service-heading");
     function addNodes(nodes, x, position, key, anchor) {
       const offset = anchor === "end" ? -13 : 13;
+      const showAmount = key === "service";
       const group = charts.marks(svg.append("g").selectAll(".service-node").data(nodes).join("g")
         .attr("class", "service-node").attr("transform", node => "translate(" + x + "," + position(node.filters[key]) + ")"),
-      node => node.name + "\n" + node.id + "\n" + contractLabel(node.count), select);
+      node => [node.name, node.id, contractLabel(node.count), node.amountLabel].filter(Boolean).join("\n"), select);
       group.append("circle").attr("class", "hit").attr("r", 6).attr("fill", "var(--data)");
       const available = (anchor === "end" ? left : width - right) - 20;
-      group.append("text").attr("class", "axis-label").attr("x", offset).attr("y", -2)
+      group.append("text").attr("class", "axis-label").attr("x", offset).attr("y", showAmount ? -10 : -2)
         .attr("text-anchor", anchor).text(node => node.name)
         .each(function (node) {
           let length = node.name.length;
@@ -92,8 +127,12 @@ const DashboardServiceNetwork = (() => {
             measured = this.getComputedTextLength();
           }
         });
-      group.append("text").attr("class", "axis-label service-id").attr("x", offset).attr("y", 12)
+      group.append("text").attr("class", "axis-label service-id").attr("x", offset).attr("y", showAmount ? 4 : 12)
         .attr("text-anchor", anchor).text(node => node.id);
+      if (showAmount) {
+        group.append("text").attr("class", "axis-label service-amount").attr("x", offset).attr("y", 18)
+          .attr("text-anchor", anchor).text(node => node.amountLabel);
+      }
     }
     addNodes(services, left, serviceY, "service", "end");
     addNodes(suppliers, right, supplierY, "cnpj", "start");
