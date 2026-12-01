@@ -1,5 +1,7 @@
 # Auditoria de unidade e escala nos preços da UFC
 
+Esta etapa registra a primeira revisão do painel. A [auditoria posterior de diferenças acima de +100%](auditoria-diferencas-acima-100.md) amplia o recorte e documenta as regras e contagens atuais.
+
 Nos dois casos reportados, o painel reproduziu a aritmética definida no tratamento. O problema foi aceitar a unidade cadastrada como unidade do preço sem confrontá-la com a apresentação descrita no documento da compra. Os registros oficiais trazem o preço na escala original. O tratamento converte esse preço para a unidade da UFC e pode ampliar uma incompatibilidade de origem em até mil vezes nesses casos.
 
 ## Ácido cítrico, CATMAT 351610

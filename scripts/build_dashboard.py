@@ -25,6 +25,7 @@ SOURCE = ROOT / "dashboard"
 CATALOG = SOURCE / "assets" / "catmat-classes.json"
 BRAZIL = SOURCE / "assets" / "brasil-ufs.geojson"
 PRICE_UNIT_REVIEWS = SOURCE / "assets" / "price-unit-reviews.json"
+PRICE_VALIDATIONS = SOURCE / "assets" / "price-validations.json"
 STATES = {
     "11": ("RO", "Rondônia"),
     "12": ("AC", "Acre"),
@@ -658,7 +659,13 @@ def build(
     if any(expected[key] != count for key, count in reported_comparisons.items()):
         raise ValueError("Indicadores de disparidades divergentes do manifesto")
     unit_reviews = json.loads(PRICE_UNIT_REVIEWS.read_text())
-    price_review.review_comparisons(external, historical, observations, unit_reviews)
+    price_review.review_comparisons(
+        external,
+        historical,
+        observations,
+        unit_reviews,
+        json.loads(PRICE_VALIDATIONS.read_text()),
+    )
     priced_comparisons = [r for r in external if r["delta"] is not None]
     location_counts = {
         "states": len({uf for row in priced_comparisons for uf in row["states"]}),
@@ -760,6 +767,7 @@ def build(
                 CATALOG,
                 BRAZIL,
                 PRICE_UNIT_REVIEWS,
+                PRICE_VALIDATIONS,
                 *sources,
                 *([increment_manifest_path] if increment_manifest_path else []),
             )

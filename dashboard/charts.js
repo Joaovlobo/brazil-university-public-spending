@@ -3,6 +3,7 @@
 const DashboardCharts = (() => {
   const m = DashboardModel;
   const seriesColor = "var(--data)", connectionColor = "var(--data-connection)";
+  const categoryColors = [seriesColor, "var(--above)", "var(--zero)"];
   const mapLegend = [
     ["var(--map-0)", "Sem referência"], ["var(--map-1)", "1–9"],
     ["var(--map-2)", "10–49"], ["var(--map-3)", "50–99"], ["var(--map-4)", "100 ou mais"],
@@ -82,21 +83,6 @@ const DashboardCharts = (() => {
         event.preventDefault();
         nodes[Math.max(0, Math.min(next, nodes.length - 1))].focus();
       });
-  }
-
-  function categoricalFills(svg, id) {
-    const defs = svg.append("defs");
-    const pattern = (name, base) => {
-      const tile = defs.append("pattern").attr("id", id + "-" + name)
-        .attr("patternUnits", "userSpaceOnUse").attr("width", 6).attr("height", 6);
-      tile.append("rect").attr("width", 6).attr("height", 6).attr("fill", base);
-      return tile;
-    };
-    pattern("stripes", "var(--excluded)").append("path").attr("d", "M-1,5L5,-1M1,7L7,1")
-      .attr("stroke", "var(--pattern)").attr("stroke-width", 1);
-    pattern("dots", "var(--zero)").append("circle").attr("cx", 3).attr("cy", 3).attr("r", 1.25)
-      .attr("fill", "var(--pattern)");
-    return [seriesColor, "url(#" + id + "-stripes)", "url(#" + id + "-dots)"];
   }
 
   function axis(svg, transform, drawing, css = "axis") {
@@ -206,6 +192,7 @@ const DashboardCharts = (() => {
     series.attr("transform", d => "translate(" + x(d[basis]) + "," + y(d.delta) + ")" +
       (d.delta < 0 ? " rotate(180)" : ""))
       .attr("d", symbol)
+      .attr("opacity", points.length > 120 ? .48 : .8)
       .attr("fill", d => d.delta === 0 ? "var(--zero)" : d.delta > 0 ? "var(--above)" : "var(--below)")
       .attr("stroke", "var(--paper)").attr("stroke-width", .7);
   }
@@ -251,14 +238,20 @@ const DashboardCharts = (() => {
     marks(series.filter(d => d.count),
       d => m.classLabel(d.code) + " · " + d.year + "\nMediana: " + m.pct(d.median) + " · " + m.number(d.count) + " comparações",
       d => apply({ classCode: d.code, year: d.year }));
-    const legends = [[-100, "−100%"], [0, "0%"], [100, "+100% ou mais"]];
-    const guide = svg.append("g").attr("transform", "translate(" + Math.max(7, width - 261) + "," + (height - 16) + ")");
+    const legends = [[-100, "Menor que a mediana"], [100, "Maior que a mediana"]];
+    const guide = svg.append("g");
+    let cursor = 0;
     legends.forEach(([value, title], i) => {
-      const offset = [0, 74, 128][i];
-      guide.append("rect").attr("x", offset).attr("y", -10).attr("width", 12).attr("height", 12)
+      if (i) cursor += 14;
+      guide.append("rect").attr("x", cursor).attr("y", -10).attr("width", 12).attr("height", 12)
         .attr("rx", 2).attr("fill", fill(value));
-      text(guide, offset + 16, 1, title, "chart-legend");
+      const labelNode = text(guide, cursor + 16, 1, title, "chart-legend").node();
+      cursor += 16 + labelNode.getComputedTextLength();
     });
+    const available = width - 14;
+    const scale = cursor > available ? available / cursor : 1;
+    guide.attr("transform", "translate(" + Math.max(7, width - cursor * scale - 8) + "," + (height - 16) + ")" +
+      (scale < 1 ? " scale(" + scale + ")" : ""));
   }
 
   function geographicMap(id, geography, entries, target, apply) {
@@ -338,7 +331,7 @@ const DashboardCharts = (() => {
       d => m.classLabel(d.classCode) + " · " + institutions[d.institution] + "\n" + m.number(d.count) + " comparações",
       d => apply({ classCode: d.classCode, institution: d.institution }));
     edge.append("path").attr("class", "hit").attr("d", line).attr("fill", "none")
-      .attr("stroke", connectionColor).attr("stroke-width", d => scale(d.count));
+      .attr("stroke", connectionColor).attr("stroke-opacity", .42).attr("stroke-width", d => scale(d.count));
     edge.append("path").attr("class", "link-hit").attr("d", line);
     text(svg, start - 12, 18, "Classes").attr("text-anchor", "end").attr("font-weight", 700);
     text(svg, end + 12, 18, "Universidades").attr("font-weight", 700);
@@ -364,7 +357,7 @@ const DashboardCharts = (() => {
       year, ...Object.fromEntries(keys.map(key => [key, group.get(key) || 0])),
     }));
     const { svg, width, height } = frame(id, 243, "Barras empilhadas de cobertura por ano");
-    const fills = categoricalFills(svg, id);
+    const fills = categoryColors;
     const left = width > 420 ? 92 : 73, right = 12, bottom = 49;
     const x = d3.scaleLinear().domain([0, d3.max(counts, d => d3.sum(keys, key => d[key]))])
       .nice().range([left, width - right]);
@@ -389,7 +382,7 @@ const DashboardCharts = (() => {
     const keys = Object.keys(m.triageNames);
     const data = d3.rollup(missing, group => group.length, r => r.triage);
     const { svg, width, height } = frame(id, 243, "Rosca de encaminhamento dos itens da triagem");
-    const fills = categoricalFills(svg, id);
+    const fills = categoryColors;
     const radius = Math.min(width * .26, 91);
     const center = [radius + 8, height / 2];
     const wedges = d3.pie().sort(null).value(d => d.count)(keys

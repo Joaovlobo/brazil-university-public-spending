@@ -10,4 +10,5 @@ dist/
 .env
 .env.example
 /data/
+/apresentacao/dados/base_consolidada_completa.parquet
 *.zip

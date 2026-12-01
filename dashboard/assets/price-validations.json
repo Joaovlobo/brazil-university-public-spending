@@ -1,0 +1,442 @@
+{
+  "66b54c26b1065837bbb1652a2b91f172fdeb32b4d17d85b41948f4ec0852f12f": {
+    "sample_sha256": "c47e69d6700731c776556a6ac1bb84c7a10d67b10fd80c029f95dde3b7593dd7",
+    "note": "Espátula por peça, de arame de aço inox, colher dupla e cerca de 20 cm, da marca Qualividros nas duas compras.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 144, página 14",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 67, página 17",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 144",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/144/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 67",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/67/resultados"
+      }
+    ]
+  },
+  "0e55a9b5dbca28dcd4f137a0c887fb89627335319c5b98706f5f56651bfe6022": {
+    "sample_sha256": "65b9244a3db5c55358c4c4d4ea5d5ff101936e190f9634172ee162be32425793",
+    "note": "Manga Tommy in natura por quilograma. A UFC homologou 3 kg e a UFPB homologou uma quantidade maior.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 64, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 200, página 19",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 64",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/64/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 200",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/200/resultados"
+      }
+    ]
+  },
+  "4a13b1c9c147d728777e1edcdd42b0c1eb2d78286625480df412132eba40107d": {
+    "sample_sha256": "6536ea0c5c93d865118f80ad16537b9f8d91dc3376d03a9cc4925999f456b65c",
+    "note": "Maxixe in natura por quilograma.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 66, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 187, página 18",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 66",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/66/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 187",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/187/resultados"
+      }
+    ]
+  },
+  "dd90e09e52327c1c990a367bc5a765ad0770e2de71f76648c38b1d1e854e0448": {
+    "sample_sha256": "0bb36efff06262d3d82bced13fc164465473733a7b30cbcdf0ea94708b4d95f3",
+    "note": "Farinha de mandioca seca, branca, fina, tipo 1, por quilograma nas duas unidades de cotação.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 127, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 78, página 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 127",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/127/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 78",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/78/resultados"
+      }
+    ]
+  },
+  "505eff9dd444369cb53365bf8bbe4dbea53827ca3d245834707cea2dbf829885": {
+    "sample_sha256": "fcd184115f44b18f513cc7136068c9109d2e365061de1b2078265d488b15400d",
+    "note": "Arroz branco polido, longo fino, tipo 1, por quilograma.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 98, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 87, página 9",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 98",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/98/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 87",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/87/resultados"
+      }
+    ]
+  },
+  "fe00785a5f0cef5248a0448bda4bb8d81869de4e9a0ac54250dbfec148c65dae": {
+    "sample_sha256": "04e4a884588cc4de6e3236e889de6262a2f5401cd2fffd77925865006045c8a9",
+    "note": "Sal refinado alimentício por quilograma, com teor mínimo de 98,5% de cloreto de sódio.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 174, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 58, página 6",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 174",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/174/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 58",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/58/resultados"
+      }
+    ]
+  },
+  "e17264aab78d559e436f4c3da9558ebbb8d14c8bd8cd8f5fd80a27775e3cff3f": {
+    "sample_sha256": "243ba6a453f40cac6ee49a6b8960932724d8577210ac805db1dbac362460b349",
+    "note": "Repolho branco ou verde fresco por quilograma.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 78, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 219, página 19",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 78",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/78/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 219",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/219/resultados"
+      }
+    ]
+  },
+  "ff23efcaf415b6a38c5bc4e175bfd010942f6d0bc749fff90265eaca5249fd4d": {
+    "sample_sha256": "603aa54a40297ba73b5c4051ddca1fe4323f0880de45aa9a2f7113519a50e07b",
+    "note": "Molho inglês líquido tradicional em frasco de 150 mL.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 150, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 134, página 19",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2023/27/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 150",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/150/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 134",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/16888315000157/compras/2023/27/itens/134/resultados"
+      }
+    ]
+  },
+  "05b2f3793916578a8668b2881f0a2e810492af99b96aaa9d532656f6cd570737": {
+    "sample_sha256": "3dd3104bb4759beb62b2913c4f8dd80c83097d7c30c78f41cf7f54d56e800b32",
+    "note": "Amido de milho em embalagem de 500 g.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 96, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 89, página 9",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 96",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/96/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 89",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/89/resultados"
+      }
+    ]
+  },
+  "958b17f952b3afee75157e92aeda4993e8165f4133ce17f2116fae69c55f9f13": {
+    "sample_sha256": "b4a9c98527dd725214ab67452d32e9911f3b0b00ff3c520d72c141f37128dc5e",
+    "note": "Cravo-da-índia em flor por quilograma.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 123, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 131, página 14",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 123",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/123/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 131",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/131/resultados"
+      }
+    ]
+  },
+  "1fd489ab6cfb141345c995e8f672c519ac42c2b2c763c0119ae9d5090af624ab": {
+    "sample_sha256": "0f7f1dee4c743cdf281558fc7de4d2fc745e159245683cfd868332d14a4958db",
+    "note": "Aveia branca em flocos finos, com glúten, em embalagem de 200 g.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 100, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 85, página 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 100",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/100/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 85",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/85/resultados"
+      }
+    ]
+  },
+  "40fd1c2ed3091186078d5299a904f97ec3572a07c34f6a8933199efa15fc5876": {
+    "sample_sha256": "12cb11ccbfff626f243024cd6c7067382abbf5586445c2a48d8abdb59f1aedc1",
+    "note": "Canela em pau por quilograma.",
+    "sources": [
+      {
+        "label": "Ato e TR da UFC, item 114, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 139, página 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 114",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/114/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 139",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/139/resultados"
+      }
+    ]
+  },
+  "99d89f179342739e60b19a6c2e81d4f1b4cb5ed1f5610ed5c1924b8445f26f23": {
+    "sample_sha256": "e92ade105d6457b066f40ee7eac66b1cb94d658b4123e6314dffbb1830d8472e",
+    "note": "Proveta graduada de 2.000 mL, em polipropileno, com base e bico, cotada por peça.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 295, página 28",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 673, página 66",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 295",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/295/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 673",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/673/resultados"
+      }
+    ]
+  },
+  "d94aff6e4835d51d0f41e56a6b2a51d90ec2055a0c352464829b86e3c499948e": {
+    "sample_sha256": "9d12f81aa8d19d47708439db69fc7e0b04a4d94348cf08864c3807b158704228",
+    "note": "Béquer baixo de polipropileno, graduado, com bico, de 50 mL, cotado por peça.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 72, página 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 376, página 37",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 72",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/72/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 376",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/376/resultados"
+      }
+    ]
+  },
+  "2860a5568a3dc0a82df98625ac277f1100e4485f19409f04f85f51025c12a1eb": {
+    "sample_sha256": "f32889db3f9e8ed9a2303c78fec974ac4755592a64a629b80eae8007751a78de",
+    "note": "Béquer baixo de polipropileno, graduado, com bico, de 500 mL, cotado por peça.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 74, página 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 685, página 67",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 74",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/74/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 685",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/685/resultados"
+      }
+    ]
+  },
+  "be14188034a3b402f9078a6051396738b2d69efd347f3b2abbee1cf186ed7bd3": {
+    "sample_sha256": "1644017bd413d525e701cb4eb50f22ff3788a1bf1dfc79484a558f8748626e09",
+    "note": "Pinça dupla tipo Castaloy para bureta, com mufa e cerca de 25 cm, cotada por peça.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 242, página 23",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 695, página 68",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 242",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/242/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 695",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/695/resultados"
+      }
+    ]
+  },
+  "e9347b9729ca2f4d1959982144bfe7a68b0325158a68a1ca516f79103db43349": {
+    "sample_sha256": "8b8ef7270d14c5de9341f953672270731d7bead9b7c22ae219fda77880a525c6",
+    "note": "Carbonato de sódio decahidratado, grau P.A. e pureza mínima de 99%, cotado por grama.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 50, página 7",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Termo da referência, item 18, página 53",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/128/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 50",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/50/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 18",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/128/itens/18/resultados"
+      }
+    ]
+  },
+  "19a9b7b7ac6a19778f432ea7377dc6b681035aa535ad0b42b8886d5eceb43fe6": {
+    "sample_sha256": "e34c73e9e83ef8113e130d7096a5068969053957b60975f23d374760962cd8ed",
+    "note": "Água oxigenada de 10 volumes em frasco de 100 mL.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 24, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+      },
+      {
+        "label": "Termo da referência, item 57, página 10",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/22078679000174/compras/2025/70/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 24",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2026/3/itens/24/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 57",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/22078679000174/compras/2025/70/itens/57/resultados"
+      }
+    ]
+  },
+  "e8408015bda76597989a2634888dcf4cfec39291d4f3ea1c11c612d267dfe27b": {
+    "sample_sha256": "d0d75bab3cdd461aa1927474844e9c634261ad7903caf1da0c8cd8d7fc92f02c",
+    "note": "Acrilamida para eletroforese, pureza mínima de 99%, cotada por grama.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 25, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Termo do período anterior, item 23, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/20/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 25",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/25/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 23",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2024/20/itens/23/resultados"
+      }
+    ]
+  },
+  "dd46db9dac4ba0343e6b6cce356b3a102d6159738f575399f776b173d809af6f": {
+    "sample_sha256": "d9a8249e00eab50ce80f216ea1c7584ebf0dd31d45e8c595c3769acef4c34cbe",
+    "note": "EDTA trissódico líquido a 20%, cotado por frasco de 20 mL nos dois termos de referência.",
+    "sources": [
+      {
+        "label": "Termo da UFC, item 13, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/5/arquivos/1"
+      },
+      {
+        "label": "Termo do período anterior, item 38, página 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/22/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP, item 13",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/5/itens/13/resultados"
+      },
+      {
+        "label": "Resultado PNCP, item 38",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2024/22/itens/38/resultados"
+      }
+    ]
+  }
+}

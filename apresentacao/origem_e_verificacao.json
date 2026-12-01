@@ -1,0 +1,45 @@
+{
+  "data_dos_snapshots": "2026-11-22",
+  "preparado_para": "2026-11-23",
+  "fontes_sha256": {
+    "data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451/analysis_observations.parquet": "d61ed0d27c55bd2b6e8ead0d328ce83f93f2c62e3a60eeda2ca993d7ba894139",
+    "data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451/target_coverage.csv": "30c570e9a9bfa6d1066b84bb5f8d06f579528b8eae30ed483a1ab2029d4a5e68",
+    "data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451/consolidation_summary.json": "f9080aaca1794fd694acd4f9d79c537dc74e4d8e63cf2556d97a2703971a6605",
+    "data/consolidated/7ddaf3a2a0f244e9aad3f8c6e09fc451/consolidation_manifest.json": "3dfd8c9737d0693a8a4a895b392023f63e748ce87c0638004529a0896ef34401",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/target_observations.parquet": "deea4a0c8e75e869cc912ce89ab8f471c43970de86ff295bfadbd75c343ab44a",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/reference_observations.parquet": "473d6fdabf16d1b8f0079c999c7af8d05b5476563bb814046e6c8dae27cdfae8",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/university_disparities.parquet": "7e2b291d63c46251f8c5f6d059414cfd1990e1e51935046c22c114181e2f3d3e",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/historical_disparities.parquet": "e0cf43bdcfedef69cbc1fa455049ab71d5d82fbe63f8d6fae11bb8978f5e8b29",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/university_disparities.csv": "a937ba26c85d880ef062b509fd8f69450dfcbfb9a0a379a2b8dfef382f88b8fb",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/historical_disparities.csv": "6c3719868a025f609f1c758ed6029098dd29765ef6a5dae9ec2b00132a3df127",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/summary.json": "6c66f63dbd8325bad7dfdb8694861f0a79cef95e5cfff3b65ac884ec67e4f273",
+    "data/disparities/6cdcca694e2e4aa4adcd453c770fcba9/disparity_manifest.json": "74e76fac0a73c60a42cdc9dd46c6426f8da9a035dc2285e1896cb17de5dd8a92",
+    "docs/figures/exploration-20261122/01_coverage.png": "b6d81066e84cb7e97fb0eac6bae965f933ee59e9d6e64da47c4e2a32686c8dde"
+  },
+  "artefatos_sha256": {
+    "README.md": "699292f316517b4e82b7096c8a307067b291200e1e3e0f64f5e754d94299eddf",
+    "abrir.html": "2737937c837d0d951260e03fc9d650850bbd1b28788777bfe9a4fb274213e9c8",
+    "dados/base_consolidada_completa.parquet": "f90a53d9320ba4924813d9fbf7e6342fabf02bcb0e9f737e1cf6c20d8d17d2b2",
+    "dados/cobertura_ufc.csv": "30c570e9a9bfa6d1066b84bb5f8d06f579528b8eae30ed483a1ab2029d4a5e68",
+    "dados/comparacoes_entre_anos.csv": "6c3719868a025f609f1c758ed6029098dd29765ef6a5dae9ec2b00132a3df127",
+    "dados/comparacoes_entre_universidades.csv": "a937ba26c85d880ef062b509fd8f69450dfcbfb9a0a379a2b8dfef382f88b8fb",
+    "dados/observacoes_dos_exemplos.csv": "64919fbb360de9067285a0d34885ca8d26ee132162c4d934ea6fb4f7bedd6436",
+    "dados/tabela_para_exibir.csv": "83023bb1f945b6e6556155d7d48b1c4f20846541385ec63ffcca3862b51df6db",
+    "dados/ufc_consolidada.csv": "243432837f48482607d6f804d85028f69d7e8eedead296e25640d47c9307b935",
+    "dados/ufc_consolidada.parquet": "313a346ea3130b4731ea0f128be9ee86d7e8c3b5cc1dbaf8d311220e28f5013f",
+    "figuras/01_cobertura.png": "b6d81066e84cb7e97fb0eac6bae965f933ee59e9d6e64da47c4e2a32686c8dde",
+    "figuras/02_entre_universidades.png": "43daca6b45462c11be6629090ffe81e030fd1aa56870f893bde506a0d2387f1c",
+    "figuras/02_entre_universidades.svg": "e36560fa9df677e00c9d47964b6858783d2383e3d9d6c3d2877cc94796bacf0d",
+    "figuras/03_entre_anos.png": "6031088e1a669b4dc573258bdfeaa107a7addd6ab6eeaa123156a6849b2c8ec3",
+    "figuras/03_entre_anos.svg": "f846faa5c535d4d6b51c1237a340449b2f0772e5fafb5171d7bfeaa2d436ff89",
+    "gerar_artefatos.py": "537a9db8fd9ba12171361f9d2c086744400b287ad975d9c031fe35282e1e77fd",
+    "roteiro_3_minutos.md": "002c5d1ed7417a977ada7d25bcc16f06a082b42a4efd2f6038d92168274c917d"
+  },
+  "linhas": {
+    "base_completa": 278231,
+    "ufc": 3246,
+    "comparacoes_externas": 1064,
+    "comparacoes_entre_anos": 337
+  },
+  "verificacao": "Fontes conferidas contra manifestos; Parquets iguais em valores, tipos, colunas e ordem; cópias CSV idênticas; contagens e percentuais externos conferidos."
+}

@@ -1,11 +1,14 @@
 """Revisão da apresentação comercial nas comparações exploratórias."""
 
+import json
 from decimal import Decimal, localcontext
+from hashlib import sha256
 from itertools import chain
 
 from public_spending.analysis.disparities import median, percent
 
 SCALE_LIMIT = 100
+LARGE_INCREASE_LIMIT = 100
 
 
 def export_price(row, name, value):
@@ -17,7 +20,33 @@ def normalized(observation):
     return Decimal(observation["price_normalized_exact"])
 
 
-def review_comparisons(external, history, observations, evidence):
+def sample_signature(row, observations):
+    """Vincula o parecer ao preço, à unidade e à composição examinados."""
+    links = [(m.get("periodRole", "reference"), m["id"]) for m in row["members"]]
+    if "olderYear" not in row:
+        links.append(("target", row["observation"]))
+    fields = (
+        "purchase_id",
+        "item_id",
+        "price_original",
+        "price_type",
+        "price_date",
+        "quantity",
+        "unit_original",
+        "conversion_factor",
+        "price_normalized_exact",
+        "description_original",
+        "brand_original",
+    )
+    sample = [
+        [role, identifier, *(str(observations[identifier].get(key)) for key in fields)]
+        for role, identifier in sorted(links)
+    ]
+    contents = json.dumps(sample, ensure_ascii=False, separators=(",", ":"))
+    return sha256(contents.encode()).hexdigest()
+
+
+def review_comparisons(external, history, observations, evidence, validations=None):
     """Conserva os valores de origem e limita o cálculo às amostras utilizáveis."""
     for row in chain(external, history):
         historical = "olderYear" in row
@@ -26,12 +55,38 @@ def review_comparisons(external, history, observations, evidence):
         usable = []
         excluded = []
         reasons = []
-        target_review = evidence.get(row["item"]) if not historical else None
+        target_review = (
+            evidence.get(row["observation"], evidence.get(row["item"], {}))
+            if not historical
+            else {}
+        )
+        if target_review.get("incompatibleWith"):
+            target_review = {}
+        historical_items = {}
+        if historical:
+            historical_items = {
+                role: {
+                    member["item"]
+                    for member in row["members"]
+                    if member["periodRole"] == role
+                }
+                for role in ("older", "newer")
+            }
         with localcontext() as context:
             context.prec = 50
             for member in row["members"]:
                 record = observations[member["id"]]
-                review = evidence.get(member["item"])
+                review = evidence.get(member["id"], evidence.get(member["item"]))
+                if review and (incompatible := review.get("incompatibleWith")):
+                    compared_items = (
+                        historical_items[
+                            "newer" if member["periodRole"] == "older" else "older"
+                        ]
+                        if historical
+                        else {row["item"]}
+                    )
+                    if compared_items.isdisjoint(incompatible):
+                        review = None
                 if review:
                     member["unitReview"] = review
                     excluded.append(member)
@@ -41,7 +96,11 @@ def review_comparisons(external, history, observations, evidence):
 
             if target_review:
                 row["unitReview"] = target_review
-                reasons.append("documented_target_unit")
+                reasons.append(
+                    "documented_target_result"
+                    if target_review.get("resultIssue")
+                    else "documented_target_unit"
+                )
             if excluded:
                 row["excludedMembers"] = excluded
                 row["members"] = [member for member, _ in usable]
@@ -90,9 +149,23 @@ def review_comparisons(external, history, observations, evidence):
             if not reference or not current:
                 reasons.append("missing_comparable_sample")
             else:
-                prices = reference + current
-                if max(prices) >= min(prices) * SCALE_LIMIT:
-                    reasons.append("price_scale_review")
+                earlier, later = median(reference), median(current)
+                validated = validations and validations.get(row["id"])
+                if (
+                    validated
+                    and not reasons
+                    and validated["sample_sha256"]
+                    == sample_signature(row, observations)
+                ):
+                    row["documentaryValidation"] = {
+                        key: validated[key] for key in ("note", "sources")
+                    }
+                else:
+                    prices = reference + current
+                    if max(prices) >= min(prices) * SCALE_LIMIT:
+                        reasons.append("price_scale_review")
+                    if (later - earlier) * 100 > earlier * LARGE_INCREASE_LIMIT:
+                        reasons.append("large_increase_documentary_review")
 
             if not reasons and not excluded:
                 continue
@@ -116,7 +189,6 @@ def review_comparisons(external, history, observations, evidence):
                     row["mean"] = None
                 continue
 
-            earlier, later = median(reference), median(current)
             export_price(row, "baseline", earlier * factor)
             export_price(row, "delta", percent(later, earlier))
             if historical:

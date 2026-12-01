@@ -155,7 +155,8 @@ const DashboardModel = (catalog => {
       (!filters.product || row.product === filters.product) &&
       (!filters.coverage || row.coverage === filters.coverage) &&
       (!filters.triage || row.triage === filters.triage) &&
-      (!filters.quality || (filters.quality === "pending") === (row.delta == null)) &&
+      (!filters.quality || (filters.quality === "documented" ? Boolean(row.documentaryValidation) :
+        (filters.quality === "pending") === (row.delta == null))) &&
       (!filters.strong || sampleLarge(row)) &&
       (!query || searchText(row).includes(query)));
   }

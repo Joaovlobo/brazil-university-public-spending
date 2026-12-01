@@ -1,4 +1,4 @@
-from public_spending.analysis.price_review import review_comparisons
+from public_spending.analysis.price_review import review_comparisons, sample_signature
 
 
 def comparison():
@@ -92,3 +92,55 @@ def test_history_suspends_both_medians_when_old_period_loses_its_reference():
     review_comparisons([], [row], records, {"b": {"note": "100 mL"}})
     assert row["price"] is None and row["baseline"] is None and row["delta"] is None
     assert row["newerCount"] == 1 and row["refCount"] == 0
+
+
+def test_large_increase_requires_documentary_review_above_100_percent():
+    for price, reviewed in (("400", False), ("400.01", True)):
+        row, records = comparison()
+        row["members"].pop()
+        records["ufc"]["price_normalized_exact"] = price
+        review_comparisons([row], [], records, {})
+        assert ("qualityReasons" in row) is reviewed
+        if reviewed:
+            assert row["qualityReasons"] == ["large_increase_documentary_review"]
+            assert row["delta"] is None and row["baseline"] is None
+            assert row["originalComparison"]["deltaExact"] == "-99.89"
+
+
+def test_documented_incompatibility_applies_only_to_the_named_pair():
+    evidence = {"a": {"note": "Produtos distintos", "incompatibleWith": ["item-ufc"]}}
+    row, records = comparison()
+    row["members"].pop()
+    review_comparisons([row], [], records, evidence)
+    assert row["members"] == []
+    assert row["excludedMembers"][0]["id"] == "a"
+
+    other, records = comparison()
+    other["item"] = "item-diferente"
+    other["members"].pop()
+    review_comparisons([other], [], records, evidence)
+    assert len(other["members"]) == 1 and "excludedMembers" not in other
+
+
+def test_documentary_validation_requires_exact_unchanged_sample():
+    row, records = comparison()
+    row["id"] = "verified"
+    row["members"].pop()
+    row.update(delta=125, deltaExact="125")
+    records["ufc"].update(price_original="450", price_normalized_exact="450")
+    validated = {
+        row["id"]: {
+            "sample_sha256": sample_signature(row, records),
+            "note": "mesma unidade",
+            "sources": [{"label": "Termo", "url": "https://pncp.gov.br/"}],
+        }
+    }
+    other = {**row, "members": [dict(row["members"][0])]}
+    review_comparisons([row], [], records, {}, validated)
+    assert row["delta"] == 125
+    assert row["documentaryValidation"]["note"] == "mesma unidade"
+
+    records["ufc"]["quantity"] = "4"
+    review_comparisons([other], [], records, {}, validated)
+    assert other["qualityReasons"] == ["large_increase_documentary_review"]
+    assert "documentaryValidation" not in other

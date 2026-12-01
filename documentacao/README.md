@@ -9,6 +9,8 @@ As análises usam dados da UASG 153045 da UFC e referências de outras universid
 | [Preço por estado](precos-por-estado.md) | Em quantos produtos há compras suficientes para apresentar medianas estaduais. |
 | [Ampliação para 2022 a 2026](incremento-2022-2026.md) | Os dados coletados nos dois anos adicionais, as comparações recuperadas e os arquivos da base ampliada. |
 | [Auditoria de unidade e escala](auditoria-escala-precos.md) | Origem dos valores extremos, as quatro referências retiradas, as medianas recalculadas e a regra para novas pendências. |
+| [Auditoria de diferenças acima de +100%](auditoria-diferencas-acima-100.md) | Conferência com os registros brutos, conflitos documentais confirmados e comparações em revisão. |
+| [Revisão documental da fila de preços](revisao-documental-painel.md) | Comparações validadas, conflitos documentados e pendências após o cruzamento com o PNCP e os termos de referência. |
 
 **Prioridade da análise.** Recuperar comparações úteis em toda a base. A cobertura por estado é uma aplicação posterior que depende do número de compras comparáveis encontrado.
 

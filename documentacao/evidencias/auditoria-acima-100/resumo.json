@@ -1,0 +1,29 @@
+{
+  "dashboard_sha256": "9bafc7d2439e182d978c547ab8cee8ff79d9331447cd550c6321d3c59c953ce3",
+  "snapshots": {
+    "consolidated": "7ddaf3a2a0f244e9aad3f8c6e09fc451",
+    "disparities": "6cdcca694e2e4aa4adcd453c770fcba9",
+    "triage": "496135512e3246e3a693b569ebbd3114",
+    "increment": "71c2937bfffc48ad893b7e39da91f91c"
+  },
+  "source_files": 225,
+  "observations": 796,
+  "links": 811,
+  "observation_differences": 0,
+  "source_flags": {},
+  "comparisons": {
+    "external": 231,
+    "history": 28
+  },
+  "documentary_conflicts": {
+    "external": 17,
+    "history": 6
+  },
+  "displayed_above_100": {},
+  "comparison_flags": {
+    "fatores_distintos": 15,
+    "uma_referencia_externa": 133,
+    "marcas_ou_modelos_registrados_distintos": 222,
+    "marca_ou_modelo_ausente": 33
+  }
+}

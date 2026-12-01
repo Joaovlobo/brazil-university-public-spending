@@ -1,0 +1,19 @@
+{
+  "fila_original": 402,
+  "observacoes": 1774,
+  "pareceres": {
+    "validada_documentalmente": 20,
+    "conflito_documentado": 35,
+    "pendente": 347
+  },
+  "anexos": 176,
+  "contratacoes_pncp": 166,
+  "verificacao_pncp": {
+    "preco_quantidade_e_unidade_coincidem_pncp": 785,
+    "sem_vinculo_pncp": 987,
+    "resultado_inativo_pncp": 1,
+    "preco_ou_quantidade_divergente_pncp": 1
+  },
+  "pendencias_sem_vinculo_pncp_para_algum_registro": 156,
+  "pendencias_com_anexos_localizados_em_toda_amostra": 191
+}

@@ -18,8 +18,6 @@
   --below: #245a88;
   --above: #963e17;
   --zero: #535464;
-  --excluded: #815910;
-  --pattern: #fffefa;
   --heat-low: #b7d4ed;
   --heat-neutral: #f4f1eb;
   --heat-high: #f0c299;
@@ -60,8 +58,6 @@
   --below: #9ac7fa;
   --above: #f7ac7d;
   --zero: #b7aec7;
-  --excluded: #e3b766;
-  --pattern: #171517;
   --heat-low: #274a6d;
   --heat-neutral: #332c30;
   --heat-high: #704622;
@@ -111,8 +107,23 @@ button:disabled { cursor: default; opacity: .62; }
 .masthead nav { display: flex; flex-wrap: wrap; gap: .65rem 1.45rem; }
 .masthead a { color: var(--ink); font-size: .875rem; font-weight: 630; padding-block: .27rem; }
 .masthead a:hover { color: var(--accent); }
-.theme-control { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
-.theme-control select { width: auto; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.theme-toggle:hover { color: var(--accent); background: var(--wash); }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .identity { color: var(--ink); font: 700 clamp(1.18rem, 2.3vw, 1.55rem)/1.13 var(--heading); letter-spacing: -.035em; }
 .identity span { font-style: italic; font-weight: 400; }
 
@@ -269,8 +280,6 @@ select {
 .legend .legend-up { background: var(--above); clip-path: polygon(50% 3%, 99% 93%, 1% 93%); }
 .legend .legend-down { background: var(--below); clip-path: polygon(1% 7%, 99% 7%, 50% 97%); }
 .legend .legend-zero { background: var(--zero); border-radius: 50%; }
-.legend .legend-stripes { background: repeating-linear-gradient(135deg, var(--excluded) 0 3px, var(--pattern) 3px 4px, var(--excluded) 4px 6px); }
-.legend .legend-dots { background: radial-gradient(circle, var(--pattern) 1px, transparent 1.3px) 0 0 / 5px 5px var(--zero); }
 .plot { min-width: 0; margin-top: .9rem; overflow: auto; }
 .plot svg { display: block; width: 100%; overflow: hidden; }
 .plot .axis .domain, .plot .axis .tick line { stroke: var(--outline); }

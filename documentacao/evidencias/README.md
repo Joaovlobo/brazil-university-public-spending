@@ -1,0 +1,23 @@
+# Evidências das auditorias de preços
+
+## Auditoria de diferenças acima de +100%
+
+- [259 comparações auditadas](auditoria-acima-100/comparacoes.csv)
+- [Composição das comparações](auditoria-acima-100/composicao.csv)
+- [796 observações e localizadores oficiais](auditoria-acima-100/observacoes.csv)
+- [Resumo da execução](auditoria-acima-100/resumo.json)
+
+[Relatório da auditoria](../auditoria-diferencas-acima-100.md)
+
+## Revisão documental da fila
+
+- [402 pareceres](revisao-documental/pareceres.csv)
+- [20 comparações validadas](revisao-documental/comparacoes-validadas.csv)
+- [Conferência das observações no PNCP](revisao-documental/conferencia-pncp.csv)
+- [Anexos oficiais, URLs e hashes SHA-256](revisao-documental/anexos-sha256.csv)
+- [Resumo da revisão](revisao-documental/resumo-documental.json)
+- [Conferência dos arquivos brutos](revisao-documental/conferencia-arquivos-brutos/)
+
+Na planilha pública de observações dos arquivos brutos, um CPF de fornecedor foi omitido da chave de origem. A observação, seus valores e os localizadores do arquivo oficial continuam na planilha.
+
+[Relatório da revisão](../revisao-documental-painel.md)

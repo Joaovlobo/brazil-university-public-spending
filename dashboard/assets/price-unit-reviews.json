@@ -14,5 +14,108 @@
   "1540690590014202600003": {
     "note": "A UFSJ cadastrou Mililitro. O termo de referência indica duas unidades de 100 mL (página 23, item 3).",
     "source": "https://ufsj.edu.br/portal2-repositorio/File/dimap/Divulgacao%20PE%2090014_2026.zip"
+  },
+  "1530450590005202400087": {
+    "note": "O cadastro do manitol registra Quilograma. O anexo do edital 90005/2024 e a relação de itens especificam 3.500 gramas (item 87, página 21).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/20/arquivos/1"
+  },
+  "1530450590029202500055": {
+    "note": "A Pesquisa de Preços registra Grama. O termo de referência da UFC especifica frasco de 100 g para o cloranfenicol (item 55, página 8).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+  },
+  "1530450590029202500163": {
+    "note": "A Pesquisa de Preços registra Grama. O termo de referência da UFC especifica frasco de 25 g e estima R$ 395,00 por frasco (item 163, página 19).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+  },
+  "1530450590029202500241": {
+    "note": "O cadastro e a ata da UFC registram Grama. O termo de referência especifica frasco de 500 g para a caseína (item 241, página 28).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+  },
+  "1530450590037202500048": {
+    "note": "O resultado registra Unidade. O termo de referência define a unidade de cotação do fio de seda como uma caixa de 24 envelopes (item 48, página 11).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/142/arquivos/1"
+  },
+  "1530450590001202600003": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 500 g (item 3, página 2).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600023": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 500 g (item 23, página 4).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600047": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 500 g (item 47, página 9).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600056": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 250 g e estima R$ 294,13 por frasco (item 56, página 10).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600062": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica 37 frascos de 100 g de galactose (item 62, página 11).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600070": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 500 g e estima R$ 49,62 por frasco (item 70, página 12).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530450590001202600077": {
+    "note": "O registro de preço usa Grama. O termo de referência retificado especifica frasco de 5 g e estima R$ 73,06 por frasco (item 77, página 13).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/3/arquivos/2"
+  },
+  "1530360590014202500079": {
+    "note": "O cadastro da UFVJM informa Frasco de 25 g para o corante. O termo retificado usa 25 gramas e estima R$ 4,32 por grama (item 79, página 8).",
+    "source": "https://pncp.gov.br/api/pncp/v1/orgaos/16888315000157/compras/2025/34/arquivos/3"
+  },
+  "1531640590101202500237": {
+    "note": "O cadastro da UFSM registra Saco de 25 kg. O anexo do termo de referência manda cotar o preço por quilo e estima R$ 3,64/kg (item 237, página 24).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/385/arquivos/1"
+  },
+  "1540430590017202500015": {
+    "incompatibleWith": ["1530450590043202400005"],
+    "note": "O item 15 da UFU é um manequim de RCP com feedback luminoso e pilhas (página 52). O item 5 da UFC exige simulador de corpo inteiro com respiração espontânea e controle por tablet.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/25648387000118/compras/2025/87/arquivos/1"
+  },
+  "1530300590019202500005": {
+    "incompatibleWith": ["1530450590028202400018"],
+    "note": "O item 5 da UNIFEI é uma fonte para Raspberry Pi 4B (página 25). O item 18 da UFC é uma fonte de bancada com ajuste de corrente e tensão (termo de referência, páginas 6–7).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/21040001000130/compras/2025/103/arquivos/2"
+  },
+  "1530450590013202400053": {
+    "incompatibleWith": ["1530450590013202400003"],
+    "note": "O termo de referência descreve uma entalhadeira no item 53 (página 13) e uma máquina de ensaio de torção no item 3 (página 1). Os dois itens usam o mesmo CATMAT.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/30/arquivos/1"
+  },
+  "1530450590037202500004": {
+    "note": "O resultado de alginato tipo I usa Grama, enquanto o termo de referência define pacote de 454 g como unidade de cotação (item 4, página 2).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/142/arquivos/1"
+  },
+  "1530450590037202500005": {
+    "note": "O resultado de alginato tipo II usa Grama, enquanto o termo de referência define pacote de 410 g como unidade de cotação (item 5, página 2).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/142/arquivos/1"
+  },
+  "1530450590005202600004": {
+    "note": "A unidade do item 4 de 2026 é uma embalagem com dez caixas de cinco bastões (termo de referência, página 2). O item 63 de 2024 é uma caixa de cinco bastões.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2026/22/arquivos/2"
+  },
+  "1530450590006202400026": {
+    "incompatibleWith": ["1530450590037202500150"],
+    "note": "O item 26 de 2024 é um clicker de cimento resinoso de 4,5 g (termo, página 6). O item 150 de 2025 pede kit de pasta-base e catalisador de 4 g cada, mais clicker.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/22/arquivos/1"
+  },
+  "1540430590017202500011": {
+    "incompatibleWith": ["1530450590013202400052"],
+    "note": "A UFU pede microscópio binocular de contraste de fases (item 11, página 51). A UFC especifica microscópio metalográfico trinocular (item 52, ETP, página 22).",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/25648387000118/compras/2025/87/arquivos/1"
+  },
+  "1530360600007202300181": {
+    "incompatibleWith": ["1530450600026202300176"],
+    "note": "A UFVJM cotou vinagre de vinho branco macio, acidez 4,5% (item 181, página 25). A UFC pediu tipo neutro, acidez 4% (item 176, página 5). Ambos usam frasco de 750 mL.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2023/27/arquivos/1"
+  },
+  "d32cd77afd46ad629df53dceeb51d56091889c15d83378728ea4238647a2b74c": {
+    "resultIssue": true,
+    "note": "A Pesquisa de Preços reproduz R$ 0,09 e a quantidade do resultado do item 21, mas o PNCP indica cancelamento desse resultado em 19/06/2026.",
+    "source": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/120/itens/21/resultados"
   }
 }

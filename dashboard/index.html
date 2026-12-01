@@ -22,13 +22,15 @@
   <header class="site-header">
     <div class="shell masthead">
       <div class="identity">Observatório <span>de preços</span></div>
-      <label class="theme-control" hidden id="theme-control">Tema
-        <select id="theme-select">
-          <option value="system">Sistema</option>
-          <option value="light">Claro</option>
-          <option value="dark">Escuro</option>
-        </select>
-      </label>
+      <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="Alternar tema" title="Alternar tema">
+        <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
       <nav aria-label="Atalhos do painel">
         <a href="#registros">Registros</a>
         <a href="#metodologia">Metodologia e fontes</a>
@@ -80,7 +82,7 @@
               <label id="type-field" hidden>Tipo de preço <select id="type-filter"></select></label>
               <label id="coverage-field" hidden>Situação na base <select id="coverage-filter"></select></label>
               <label id="unit-field">Unidade de fornecimento <select id="unit-filter"></select></label>
-              <label id="quality-field">Revisão de preços <select id="quality-filter"><option value="">Todas as comparações</option><option value="usable">Com mediana</option><option value="pending">Em revisão</option></select></label>
+              <label id="quality-field">Revisão de preços <select id="quality-filter"><option value="">Todas as comparações</option><option value="usable">Com mediana</option><option value="pending">Em revisão</option><option value="documented">Validação documental</option></select></label>
               <label id="strength-field" class="checkbox"><input type="checkbox" id="strength-filter"> Pelo menos 3 referências de 2 universidades</label>
             </div>
             <p id="category-help" class="filter-help">A categoria reúne classes de material. Por exemplo, em Alimentos e bebidas você encontra a classe Frutas, verduras e legumes.</p>
@@ -130,7 +132,7 @@
             <article class="card">
               <h2>Cobertura por ano do preço</h2><p>Observações incluídas, excluídas e sem valor observado.</p>
               <div class="plot" id="coverage-chart"></div>
-              <div class="legend"><span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span><span><i class="legend-stripes" aria-hidden="true"></i>Excluída com preço</span><span><i class="legend-dots" aria-hidden="true"></i>Sem preço</span></div>
+              <div class="legend"><span><i style="--swatch:var(--data)" aria-hidden="true"></i>Incluída</span><span><i style="--swatch:var(--above)" aria-hidden="true"></i>Excluída com preço</span><span><i style="--swatch:var(--zero)" aria-hidden="true"></i>Sem preço</span></div>
             </article>
             <article class="card">
               <h2>Encaminhamento dos itens sem preço</h2><p>Vínculos de evidência encontrados na coleta e no Portal.</p>

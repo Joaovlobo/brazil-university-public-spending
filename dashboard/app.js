@@ -2,19 +2,31 @@
 
 (() => {
   const $ = id => document.getElementById(id);
-  const theme = $("theme-select");
+  const themeToggle = $("theme-toggle");
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-  const applyTheme = () => {
-    const root = document.documentElement;
-    root.dataset.theme = theme.value === "system" ? (systemTheme.matches ? "dark" : "light") : theme.value;
+  const root = document.documentElement;
+  const syncThemeButton = () => {
+    const isDark = root.dataset.theme === "dark";
+    const label = isDark ? "Ativar tema claro" : "Ativar tema escuro";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+    themeToggle.setAttribute("aria-pressed", String(isDark));
   };
-  theme.value = document.documentElement.dataset.themeChoice || "system";
-  systemTheme.addEventListener("change", applyTheme);
-  theme.addEventListener("change", () => {
-    applyTheme();
-    try { localStorage.setItem("ufc-color-theme", theme.value); } catch {}
+  systemTheme.addEventListener("change", () => {
+    if (root.dataset.themeChoice === "system") {
+      root.dataset.theme = systemTheme.matches ? "dark" : "light";
+      syncThemeButton();
+    }
   });
-  $("theme-control").hidden = false;
+  themeToggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    root.dataset.themeChoice = next;
+    try { localStorage.setItem("ufc-color-theme", next); } catch {}
+    syncThemeButton();
+  });
+  syncThemeButton();
+  themeToggle.hidden = false;
   if (typeof DASHBOARD_DATA === "undefined" || typeof d3 === "undefined") {
     $("loading").textContent = "Gere o painel com scripts/build_dashboard.py e abra o HTML produzido em data/dashboard.";
     return;
@@ -169,7 +181,7 @@
       product: key => (productLabels.get(key) || key).slice(0, 52),
       coverage: key => m.coverageNames[key],
       triage: key => m.triageNames[key], strong: () => "3 referências / 2 universidades",
-      quality: key => key === "pending" ? "Em revisão" : "Com mediana",
+      quality: key => ({ pending: "Em revisão", usable: "Com mediana", documented: "Validação documental" })[key],
     };
     for (const [key, read] of Object.entries(chips)) {
       if (!filters[key]) continue;
@@ -475,16 +487,24 @@
       if (row.qualityReasons) {
         const reasons = {
           documented_target_unit: "A unidade do preço da UFC precisa de confirmação documental.",
+          documented_target_result: "O resultado da UFC tem uma divergência documentada na fonte.",
           missing_comparable_sample: "Faltam registros comparáveis para calcular a mediana.",
           price_scale_review: "Os valores na mesma unidade diferem em pelo menos " + data.metadata.priceScaleReviewLimit + " vezes.",
+          large_increase_documentary_review: "A diferença supera +100%. A unidade, a embalagem e a equivalência dos itens exigem confirmação documental.",
         };
         add("Situação", "Em revisão");
         add("Motivos", row.qualityReasons.map(reason => reasons[reason]).join(" "));
       }
       if (row.excludedMembers?.length) add("Registros retirados do cálculo", m.number(row.excludedMembers.length));
       if (row.unitReview) {
-        add("Conflito na unidade do preço", row.unitReview.note);
+        add("Conflito documentado", row.unitReview.note);
         auditLink(body, row.unitReview.source, "Abrir documento da revisão");
+      }
+      if (row.documentaryValidation) {
+        add("Validação documental", row.documentaryValidation.note);
+        for (const source of row.documentaryValidation.sources) {
+          auditLink(body, source.url, source.label);
+        }
       }
       add(history ? "Mediana posterior" : "Preço da UFC", m.money(row.price));
       add(history ? "Mediana anterior" : "Mediana externa", m.money(row.baseline));
@@ -499,6 +519,7 @@
       add("Observação UFC", row.observation);
       if (row.originalComparison) {
         add("Mediana calculada antes da revisão", m.money(Number(row.originalComparison.baselineExact)) + " / " + row.unit);
+        add("Diferença calculada antes da revisão", m.pct(Number(row.originalComparison.deltaExact)));
       }
     } else {
       add("Preço unitário", m.money(row.price));
@@ -618,6 +639,15 @@
     const columns = tableColumns().map(col =>
       ["price", "baseline", "delta", "total", "quantity"].includes(col.key) ?
         { ...col, read: row => row[col.key + "Exact"] ? { exact: row[col.key + "Exact"] } : row[col.key] } : col);
+    if (modelType() === "comparison") {
+      columns.push({
+        label: "Diferença calculada antes da revisão (%)",
+        read: row => row.originalComparison ? { exact: row.originalComparison.deltaExact } : null,
+      }, {
+        label: "Validação documental",
+        read: row => row.documentaryValidation?.note,
+      });
+    }
     const extra = [...info, ...more].filter(([key]) => !columns.some(col => col.key === key));
     const catalogColumns = [
       { label: "Categoria de material", read: row => m.categoryName(m.categoryCode(materialClass(row))) },

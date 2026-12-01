@@ -4,9 +4,9 @@ Pipeline Python e painel interativo em D3 para analisar compras da UFC de **2022
 
 ## Painel interativo
 
-Na página do arquivo HTML no GitHub, use **Download raw file** e abra o arquivo baixado no navegador. A versão inicial funciona offline e inclui gráficos coordenados, mapa de cobertura por estado, categorias por nome, unidades de fornecimento padronizadas e exportação CSV. O código da interface está em `dashboard/`. [Painel em HTML](docs/painel/index.html) · [Resultados, reprodução e verificação](docs/next_steps.md#painel-entregue-para-a-disciplina)
+Na página do arquivo HTML no GitHub, use **Download raw file** e abra o arquivo baixado no navegador. O painel funciona offline e inclui gráficos coordenados, mapa de cobertura por estado, categorias por nome, unidades de fornecimento padronizadas e exportação CSV. O código da interface está em `dashboard/`. [Painel em HTML](docs/painel/index.html) · [Resultados, reprodução e verificação](docs/next_steps.md#painel-entregue-para-a-disciplina)
 
-A revisão de unidade e escala disponível na versão local retirou quatro referências com divergência documental. As 161 comparações externas e seis históricas pendentes podem ser consultadas pelo filtro **Revisão de preços**. [Diagnóstico, evidências e resultados corrigidos](documentacao/auditoria-escala-precos.md)
+A revisão documental da fila de 402 comparações confirmou 20, identificou 35 com conflito documentado e manteve 347 pendentes. Use **Revisão de preços → Validação documental** para consultar as comparações confirmadas. [Relatório da revisão](documentacao/revisao-documental-painel.md) · [Planilhas e evidências](documentacao/evidencias/README.md) · [Materiais da apresentação de andamento](apresentacao/README.md)
 
 ## Exploração e primeiras visualizações concluídas
 
