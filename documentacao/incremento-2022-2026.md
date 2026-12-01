@@ -14,6 +14,8 @@ Em 2022, as 529 observações da UFC vieram da Pesquisa de Preços. Em 2026, **1
 
 As comparações externas passaram de 1.064 para **2.247**. As 396 novas comparações de 2022 usam preços da pesquisa. Em 2026, há **244 comparações com preços homologados** e **543 com preços da pesquisa**. Entre as novas comparações, 496 têm pelo menos três referências e duas universidades. O histórico da UFC passou a **404 pares de anos**.
 
+Essas contagens descrevem as tabelas do snapshot ampliado. Na versão local do painel, a revisão posterior de unidade e escala reduziu a **2.086** as comparações externas com mediana e a **398** os pares históricos com mediana. [Auditoria e resultados revisados](auditoria-escala-precos.md)
+
 ## Fontes e critérios
 
 O Compras.gov.br forneceu a coleta da UFC por publicação e ano do aviso. A auditoria verificou **1.729 consultas completas** e **1.735 respostas brutas**, com zero divergências de unidade ou identificador de compra.

@@ -4,6 +4,8 @@
 
 **Revisado para publicação em 23/11/2026.** Este é o relatório inicial das análises exploratórias, com resultados, método, limites e comandos de reprodução. As tabelas deste documento e a evidência JSON são versionadas e podem ser consultadas no GitHub; os snapshots completos em `data/` permanecem locais.
 
+Os números abaixo descrevem o snapshot inicial de 2023 a 2025. Os resultados do painel ampliado após a revisão documental de unidade e a triagem de escala estão no relatório posterior. [Auditoria de unidade e escala](../documentacao/auditoria-escala-precos.md)
+
 ## Síntese inicial
 
 A avaliação encontrou diferenças expressivas em preços cadastrados, mas também extremos associados a possíveis conflitos de unidade, embalagem ou modelo. Para uma primeira conferência, destacam-se o suporte para extintor (**652,04% acima da mediana externa**), a mostarda de 200 g (**302,96%**) e o açúcar demerara de 1 kg em 2023 (**214,14%**), com comparadores de quantidade próxima à da UFC.
