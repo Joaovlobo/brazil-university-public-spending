@@ -30,6 +30,7 @@ def zip_pdfs(
     tool: Path | None = None,
     checks: list | None = None,
 ) -> list[tuple[str, bytes]]:
+    # Verifica tamanho declarado e integridade do ZIP antes de abrir os membros.
     entries = [i for i in archive.infolist() if not i.is_dir()]
     if sum(i.file_size for i in entries) > 1024**3 or any(
         i.file_size > LIMIT for i in entries
@@ -38,6 +39,8 @@ def zip_pdfs(
     if archive.testzip():
         raise ValueError("CRC inválido")
     pdfs = []
+    # Lê os membros em memória e preserva a localização de cada PDF, inclusive em arquivos
+    # aninhados.
     for entry in entries:
         if entry.filename.lower().endswith(".pdf"):
             pdfs.append((entry.filename, archive.read(entry)))
@@ -73,6 +76,7 @@ def zip_pdfs(
 
 def pdf_text(job: tuple[str, str]) -> dict:
     source, destination = map(Path, job)
+    # Associa a extração ao PDF pelo hash e mantém a numeração original das páginas.
     result = {"pdf_path": str(source), "pdf_sha256": digest(source)}
     pages = []
     try:
@@ -104,6 +108,7 @@ def pdf_text(job: tuple[str, str]) -> dict:
 def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]]]:
     with path.open("rb") as stream:
         header = stream.read(16)
+    # Escolhe o leitor pela assinatura do arquivo, independentemente da extensão.
     if header.startswith(b"%PDF"):
         if path.stat().st_size > LIMIT:
             return {"format": "pdf", "state": "size_limit"}, []
@@ -135,6 +140,7 @@ def members(path: Path, tool: Path | None) -> tuple[dict, list[tuple[str, bytes]
     )
     if tool is None or kind == "other":
         return {"format": kind, "state": "format_not_checked"}, []
+    # Quando há um leitor auxiliar, testa o contêiner antes de listar e ler PDFs.
     checked = subprocess.run(
         [str(tool), "t", "-p", str(path)], capture_output=True, timeout=120
     )
@@ -176,6 +182,7 @@ def extract(
     packet: Path, output: Path, plan: Path, archive_tool: Path | None = None
 ) -> dict:
     packet, output = packet.resolve(), output.resolve()
+    # Fixa o pacote, o plano e os documentos usados para que a extração possa ser auditada.
     manifest_path = packet / "packet_manifest.json"
     parent = json.loads(manifest_path.read_text())
     for name, checksum in parent["outputs_sha256"].items():
@@ -190,6 +197,8 @@ def extract(
         raise ValueError(
             "Plano dirigido exige pares, lacunas e justificativa de cada documento"
         )
+    # Confere que cada documento pedido pertence ao pacote e se relaciona ao controle PNCP de um
+    # dos membros do par.
     known_pairs = {
         p["pair_id"]: p
         for name in ("evaluation_cases.json", "development_cases.json")
@@ -227,6 +236,7 @@ def extract(
         archive_tool = archive_tool.resolve()
         inputs[str(archive_tool)] = digest(archive_tool)
     index, jobs, cache = [], {}, {}
+    # Usa o hash para conferir os originais e reaproveitar a leitura do mesmo anexo.
     for doc in docs:
         path = Path(doc["path"])
         if digest(path) != doc["sha256"]:
@@ -254,6 +264,8 @@ def extract(
                     "pdfs": [],
                 }
         index.append({**doc, **cache[doc["sha256"]]})
+    # Indexa o texto por página no SQLite e preserva os vínculos de origem em um registro
+    # separado.
     results = [pdf_text(job) for job in jobs.values()]
     db = sqlite3.connect(dest / "search.sqlite")
     db.execute(
@@ -269,6 +281,7 @@ def extract(
     db.close()
     (dest / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2))
     (dest / "pdfs.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
+    # Volta a conferir as entradas para detectar alterações ocorridas durante a extração.
     if any(digest(Path(p)) != checksum for p, checksum in inputs.items()):
         raise ValueError("Entrada alterada durante extração")
     manifest = {

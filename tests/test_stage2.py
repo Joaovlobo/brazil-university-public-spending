@@ -23,6 +23,7 @@ def save(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, default=str))
 
 
+# Gera um parecer de teste com cinco dimensões de evidência para cada membro do par.
 def review(tmp_path: Path, decision: str = "accepted", author: str = "primary") -> dict:
     proof = tmp_path / "official.json"
     proof.write_text('{"item":"i1","unit":"litro"}')
@@ -57,6 +58,8 @@ def review(tmp_path: Path, decision: str = "accepted", author: str = "primary") 
     }
 
 
+# Retira uma evidência da referência para conferir se a validação exige cobertura dos dois
+# membros.
 def test_acceptance_requires_both_members_and_all_dimensions(tmp_path):
     row = review(tmp_path)
     row["evidence"] = [
@@ -68,6 +71,8 @@ def test_acceptance_requires_both_members_and_all_dimensions(tmp_path):
         validate_review(row, row, {})
 
 
+# A avaliação da dimensão também precisa ser positiva. A presença de um anexo por si só não
+# autoriza a aceitação.
 @pytest.mark.parametrize("side", ["target", "reference", "comparison"])
 def test_presence_of_evidence_does_not_override_negative_assessment(tmp_path, side):
     row = review(tmp_path)
@@ -79,6 +84,7 @@ def test_presence_of_evidence_does_not_override_negative_assessment(tmp_path, si
         validate_review(row, row, {})
 
 
+# Verifica que o documento precisa manter o hash e que o parecer precisa apontar para o mesmo par.
 def test_evidence_tampering_and_pair_substitution_are_rejected(tmp_path):
     row = review(tmp_path)
     Path(row["evidence"][0]["path"]).write_text("alterado")
@@ -95,6 +101,7 @@ def test_structured_page_locator_is_preserved_in_independent_evidence(tmp_path):
     validate_review(row, row, {})
 
 
+# O consenso só é avaliado entre revisores distintos. Decisões divergentes ficam pendentes.
 def test_distinct_reviewers_and_unresolved_disagreement(tmp_path):
     a = review(tmp_path)
     with pytest.raises(ValueError, match="distintos"):
@@ -113,6 +120,8 @@ def test_coverage_does_not_label_unreviewed_pairs_as_documentary_findings():
     )
 
 
+# Monta a análise, o pacote e os pareceres congelados com hashes coerentes para testar a
+# publicação.
 @pytest.fixture
 def snapshot(tmp_path):
     analysis, packet, text = (
@@ -258,6 +267,8 @@ def snapshot(tmp_path):
     }
 
 
+# Atualiza também o hash congelado para testar o efeito da decisão em si, sem simular corrupção do
+# arquivo.
 def change_decision(snapshot: dict, decision: str) -> None:
     directory = snapshot["independent_directory"]
     rows = json.loads((directory / "decisions.json").read_text())
@@ -268,6 +279,8 @@ def change_decision(snapshot: dict, decision: str) -> None:
     save(directory / "freeze.json", pin)
 
 
+# Confere os tipos e preços liberados no par e a presença do alvo que ficou fora do piloto na
+# cobertura.
 def test_release_is_individual_keeps_prices_types_and_full_target_coverage(snapshot):
     result = finalize(**snapshot)
     dest = Path(result["directory"])
@@ -292,6 +305,7 @@ def test_release_is_individual_keeps_prices_types_and_full_target_coverage(snaps
     )
 
 
+# Um desacordo bloqueia a conclusão. A tabela sem pares liberados ainda deve ser legível.
 def test_disagreement_blocks_stage_completion_and_empty_release_has_schema(snapshot):
     change_decision(snapshot, "insufficient_evidence")
     result = finalize(**snapshot)
@@ -301,6 +315,7 @@ def test_disagreement_blocks_stage_completion_and_empty_release_has_schema(snaps
     assert list(records(Path(result["directory"]) / "validated_pairs.parquet")) == []
 
 
+# Alterar o parecer sem atualizar o hash congelado simula uma quebra de integridade.
 def test_changed_frozen_review_is_rejected_before_publication(snapshot):
     (snapshot["independent_directory"] / "decisions.json").write_text("[]")
     with pytest.raises(ValueError, match="congelada alterada"):

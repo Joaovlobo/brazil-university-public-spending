@@ -44,6 +44,7 @@ CHECK_FIELDS = (
 )
 
 
+# Preços e quantidades úteis à conferência precisam ser decimais finitos e positivos.
 def positive(value: Any) -> bool:
     try:
         number = Decimal(str(value))
@@ -52,6 +53,8 @@ def positive(value: Any) -> bool:
         return False
 
 
+# Compara valores de fontes diferentes com representação decimal, sem tolerância de
+# arredondamento.
 def equal_number(left: Any, right: Any) -> bool:
     try:
         a, b = Decimal(str(left)), Decimal(str(right))
@@ -71,6 +74,8 @@ def check_reference(
     pid, iid, supplier = (
         reference[k] for k in ("purchase_id", "item_id", "supplier_id")
     )
+    # Procura o item pela identidade completa e acrescenta o fornecedor para conferir o resultado
+    # homologado.
     matched_items = [
         r
         for r in items
@@ -89,6 +94,8 @@ def check_reference(
         r for r in institutions if str(r.get("codigoUasg")) == reference["uasg"]
     ]
     institution = cadastro[0] if len(cadastro) == 1 else {}
+    # Registra ausências e ambiguidades como pendências, junto com divergências de catálogo,
+    # unidade e resultado.
     issues = []
     if len(matched_items) != 1:
         issues.append("item_missing_or_ambiguous")
@@ -121,6 +128,7 @@ def check_reference(
             or result_date[:4] != reference["analysis_year"]
         ):
             issues.append("official_date_outside_stratum")
+    # Confere o órgão do registro de pesquisa com o órgão do cadastro da UASG.
     institutional_status = "not_demonstrated"
     if institution:
         institutional_status = (
@@ -130,6 +138,8 @@ def check_reference(
         )
     if institutional_status != "code_matches":
         issues.append("institution_" + institutional_status)
+    # Mantém o preço original e os registros oficiais para conferência posterior da origem e do
+    # significado do valor.
     return {
         "reference_observation_id": reference["observation_id"],
         **{
@@ -182,6 +192,8 @@ def enrich_pilot(
     manifest_path = source / "analysis_manifest.json"
     manifest_hash = digest(manifest_path)
     manifest = verified_analysis(source)
+    # O universo do enriquecimento são as referências dos pares do piloto com escopo externo
+    # conhecido.
     reference_ids = {
         p["reference_observation_id"]
         for p in records(source / "comparison_pairs.parquet")
@@ -191,6 +203,7 @@ def enrich_pilot(
     for r in records(source / "price_observations.parquet"):
         if r["role"] == "reference" and r["observation_id"] in reference_ids:
             by_year[r["analysis_year"]].append(r)
+    # Intercala referências de anos diferentes antes de aplicar o limite da execução.
     ordered = [
         r
         for batch in zip_longest(
@@ -227,6 +240,8 @@ def enrich_pilot(
     responses: dict[tuple[str, str], list[dict[str, Any]]] = {}
     failures: dict[tuple[str, str], str] = {}
     try:
+        # Reaproveita respostas e falhas por recurso e identificador de compra ou UASG durante a
+        # execução.
         for reference in selected:
             returned = {}
             request_errors = []
@@ -272,6 +287,7 @@ def enrich_pilot(
         write_rows(dest / "price_semantics_checks.parquet", checks, CHECK_FIELDS)
         export_csv(dest / "price_semantics_checks.parquet")
         by_id = {c["reference_observation_id"]: c for c in checks}
+        # Conserva na fila as referências ainda não consultadas por causa do limite.
         tasks = [
             {
                 "reference_observation_id": r["observation_id"],
@@ -298,6 +314,8 @@ def enrich_pilot(
             ),
         )
         export_csv(dest / "enrichment_queue.parquet")
+        # Registra hashes das respostas usadas e volta a conferir a análise antes de fechar o
+        # manifesto.
         documents = {
             p: digest(cache / p)
             for (p,) in store.db.execute(

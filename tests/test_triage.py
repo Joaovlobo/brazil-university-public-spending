@@ -10,6 +10,8 @@ from public_spending.analysis.triage import (
 )
 
 
+# Exercita valores unitários, totais publicados e repetições da mesma observação em arquivos
+# mensais.
 def test_portal_unit_total_and_repeated_contract_observations():
     item = {
         "item_id": "I-1",
@@ -76,6 +78,8 @@ def test_portal_unit_total_and_repeated_contract_observations():
     ]
 
 
+# Dois registros do mesmo contrato com conteúdo conflitante precisam de conferência antes de
+# seguir para a fila.
 def test_conflicting_versions_of_a_contract_require_review():
     first = {
         "event_id": "event",
@@ -97,6 +101,8 @@ def test_conflicting_versions_of_a_contract_require_review():
     assert all(r["reasons"] == ["contract_versions_differ"] for r in rows)
 
 
+# Usa registros de compras diferentes e varia descrição e tipo de preço para testar o agrupamento
+# de candidatos.
 def test_candidate_groups_depend_on_text_price_type_and_distinct_purchases(
     tmp_path: Path,
 ):

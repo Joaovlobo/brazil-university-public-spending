@@ -2,6 +2,8 @@
 
 (() => {
   const $ = id => document.getElementById(id);
+  // O HTML aplica o tema antes da primeira pintura. Aqui, o seletor passa a acompanhar as mudanças do sistema
+  // e do usuário.
   const theme = $("theme-select");
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
   const applyTheme = () => {
@@ -20,8 +22,10 @@
     return;
   }
 
+  // Os dados e as bibliotecas vêm incorporados ao HTML gerado, o que permite abrir o painel offline.
   const data = DASHBOARD_DATA, m = DashboardModel, charts = DashboardCharts;
   const years = d3.range(+data.metadata.start.slice(0, 4), +data.metadata.end.slice(0, 4) + 1).map(String);
+  // Cada visão guarda seus próprios filtros para restaurá-los ao voltar a ela.
   const states = { external: {}, history: {}, coverage: {} };
   const itemKind = { service: "Serviço", material: "Material", unknown: "Categoria a conferir" };
   const formatDate = value => value ? value.slice(0, 10).split("-").reverse().join("/") : "—";
@@ -49,6 +53,7 @@
   let mode = "external", page = 0, sort = "up", recordsView = "coverage", renderedRows = [];
   let lastDialogFocus = null;
 
+  // Cria índices usados nos rótulos e no vínculo entre observações de cobertura e evidências de triagem.
   const productLabels = new Map([...data.external, ...data.history].map(row => [row.product, row.description]));
   const stateNames = Object.fromEntries(data.geography.features.map(({ properties }) =>
     [properties.uf, properties.name]));
@@ -76,6 +81,7 @@
       ...values.map(([key, value]) => new Option(value, key)));
   }
 
+  // Restringe as classes à categoria selecionada ou agrupa todas por categoria no seletor.
   function classOptions() {
     const category = state().category;
     const select = $("class-filter");
@@ -96,6 +102,7 @@
     }));
   }
 
+  // Troca os controles, os gráficos e os textos conforme o recorte da visão.
   function configureMode() {
     const coverageMode = mode === "coverage";
     const history = mode === "history";
@@ -143,6 +150,7 @@
     configureSort();
   }
 
+  // Cada tipo de registro tem opções de ordenação próprias e uma opção inicial válida.
   function configureSort() {
     const options = sortOptions[modelType()];
     if (!options.some(([value]) => value === sort)) sort = options[0][0];
@@ -150,6 +158,7 @@
     $("sort-filter").value = sort;
   }
 
+  // Mantém os controles e a lista de filtros aplicados sincronizados com a seleção.
   function syncFilters() {
     const filters = state();
     if ($("class-filter").dataset.category !== String(filters.category || "") ||
@@ -190,6 +199,8 @@
     $("reset-filters").disabled = !Object.values(filters).some(Boolean);
   }
 
+  // Clique na mesma marca novamente para remover o filtro. Campos dependentes são limpos quando perdem o
+  // contexto.
   function apply(patch, fromChart = true) {
     const filters = state();
     const entries = Object.entries(patch);
@@ -203,6 +214,7 @@
       if (toggle || !value) delete filters[key];
       else filters[key] = value;
     }
+    // Selecionar itens prontos para triagem também abre a fila na tabela.
     if (patch.triage === "triage_ready" && !toggle) {
       recordsView = "triage";
       $("records-view").value = recordsView;
@@ -215,6 +227,7 @@
     }
   }
 
+  // Os indicadores contam observações, pares de anos ou comparações, conforme a visão.
   function metrics(rows) {
     let values;
     if (mode === "coverage") {
@@ -246,6 +259,8 @@
     }));
   }
 
+  // Os gráficos de preços usam somente comparações com diferença calculada. A cobertura usa todas as
+  // observações filtradas.
   function draw(rows) {
     if (mode === "coverage") {
       charts.coverageBars("coverage-chart", rows, apply);
@@ -266,6 +281,7 @@
     }
   }
 
+  // A lista oferece o mesmo filtro por UF sem depender de enxergar as regiões ou distinguir as cores do mapa.
   function mapSummary({ entries, unlocated }) {
     const summary = $("map-summary");
     const legend = el("div", null, "legend");
@@ -317,6 +333,7 @@
     return { key, label, read: row => format(row[key], row) };
   }
 
+  // As colunas mudam conforme a tabela mostra comparações, observações de cobertura ou evidências de triagem.
   function tableColumns() {
     if (modelType() === "triage") return [
       tableColumn("description", "Item"), tableColumn("year", "Ano da evidência"),
@@ -349,6 +366,7 @@
     return value || DASH;
   }
 
+  // Mostra apenas a página atual e atualiza a disponibilidade dos botões de navegação.
   function renderTable() {
     const columns = tableColumns();
     const heading = $("table-head");
@@ -400,6 +418,7 @@
     $("download").disabled = !renderedRows.length;
   }
 
+  // Reaplica os filtros aos dados e redesenha indicadores, gráficos e tabela a partir da mesma seleção.
   function refresh(resetPage = true) {
     if (resetPage) page = 0;
     syncFilters();
@@ -409,6 +428,7 @@
       "A seleção inclui comparações com referências que correspondem aos filtros de universidade e estado. Cada mediana usa a amostra completa disponível após a revisão." :
       "Selecione uma marca em qualquer gráfico para filtrar as demais visões e a tabela.";
     const rows = m.filter(sourceRows(), state());
+    // Os registros ainda em revisão continuam consultáveis na tabela, mesmo sem mediana para os indicadores.
     const available = mode === "coverage" ? rows : rows.filter(row => row.delta != null);
     const pending = rows.length - available.length;
     const reviewNote = $("price-review-note");
@@ -427,6 +447,7 @@
     }
     metrics(available);
     draw(rows);
+    // A fila da triagem acompanha os filtros da cobertura pelo identificador da observação vinculada.
     const allowed = new Set(rows.map(row => row.id));
     const tableRows = modelType() === "triage" ? triageRows.filter(row => allowed.has(coverageId(row))) : rows;
     renderedRows = [...tableRows].sort((a, b) => Number(Boolean(a.qualityReasons)) - Number(Boolean(b.qualityReasons)) ||
@@ -434,6 +455,7 @@
     renderTable();
   }
 
+  // Restringe os links externos a HTTP e HTTPS e isola a aba aberta da página do painel.
   function auditLink(target, url, label) {
     if (!url) return;
     let address;
@@ -458,6 +480,7 @@
     target.append(list);
   }
 
+  // O diálogo apresenta os valores, as razões de revisão e o caminho até os dados de origem do registro.
   function details(row) {
     const dialog = $("detail-dialog"), body = $("detail-body");
     const kind = modelType();
@@ -501,6 +524,8 @@
         add("Mediana calculada antes da revisão", m.money(Number(row.originalComparison.baselineExact)) + " / " + row.unit);
       }
     } else {
+      // Observações e evidências têm campos próprios, incluindo o valor publicado e a localização no arquivo
+      // de origem.
       add("Preço unitário", m.money(row.price));
       add("Valor total", m.money(row.total));
       if (row.totalOrigin === "unit_price_times_quantity") add("Origem do total", "Preço unitário × quantidade");
@@ -535,6 +560,7 @@
     add("Registro no CSV de origem", row.csvRecord);
     body.append(definition);
     if (kind === "comparison") renderMembers(body, row, history);
+    // Na visão de cobertura, uma observação pode reunir vários registros da coleta e do Portal.
     if (evidenceItems.length) {
       body.append(el("h3", "Registros vinculados"));
       for (const evidence of evidenceItems) {
@@ -567,6 +593,8 @@
     $("close-dialog").focus();
   }
 
+  // A lista de referências mantém visíveis inclusive os registros retirados do cálculo, com a justificativa
+  // quando disponível.
   function renderMembers(body, row, history) {
     body.append(el("h3", history ? "Observações dos dois períodos" : "Referências da comparação"));
     for (const ref of [...row.members, ...(row.excludedMembers || [])]) {
@@ -594,6 +622,7 @@
     }
   }
 
+  // A exportação usa toda a seleção ordenada e acrescenta campos de auditoria além das colunas visíveis.
   function download() {
     const info = [
       ["id", "ID do registro"], ["item", "ID do item"], ["purchase", "ID da compra"],
@@ -615,6 +644,7 @@
     if (modelType() === "comparison") {
       more.push(["qualityReasons", "Motivos de revisão da comparação"]);
     }
+    // Usa o decimal exato do arquivo de dados quando disponível, para evitar arredondamento no CSV.
     const columns = tableColumns().map(col =>
       ["price", "baseline", "delta", "total", "quantity"].includes(col.key) ?
         { ...col, read: row => row[col.key + "Exact"] ? { exact: row[col.key + "Exact"] } : row[col.key] } : col);
@@ -632,6 +662,7 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  // Liga os controles a uma atualização da visão, dos filtros ou somente da página da tabela.
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       mode = button.dataset.mode;
@@ -668,12 +699,14 @@
     });
   }
   $("download").addEventListener("click", download);
+  // Ao fechar a evidência, devolve o foco ao controle que a abriu quando ele ainda estiver na página.
   $("detail-dialog").addEventListener("close", () => {
     if (lastDialogFocus?.isConnected) lastDialogFocus.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") charts.hideTooltip();
   });
+  // Exibe os identificadores dos conjuntos de dados e o período efetivo informado na geração do painel.
   const snapshotLabels = {
     consolidated: "Consolidação", disparities: "Disparidades", triage: "Triagem",
     increment: "Ampliação do período",
@@ -692,6 +725,8 @@
     $("coverage-scope").hidden = false;
   }
   let resizeTimer;
+  // Aguarda o fim do redimensionamento para redesenhar os gráficos e tenta restaurar a marca que estava em
+  // foco.
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {

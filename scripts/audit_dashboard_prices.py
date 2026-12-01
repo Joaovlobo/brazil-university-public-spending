@@ -13,6 +13,7 @@ from public_spending.analysis.disparities import median
 
 
 def observations(directory: Path, table: str) -> dict:
+    # Lê apenas os campos necessários para refazer as conversões e indexa por observação.
     columns = [
         "observation_id",
         "price_original",
@@ -30,6 +31,8 @@ def observations(directory: Path, table: str) -> dict:
 
 
 def snapshot_price(row: dict) -> Decimal:
+    # Preço unitário e quantidade se transformam em sentidos opostos ao mudar a unidade de
+    # referência.
     factor = Decimal(row["conversion_factor"])
     price = Decimal(row["price_original"]) / factor
     quantity = Decimal(row["quantity"]) * factor
@@ -49,6 +52,8 @@ def check_comparisons(payload: dict, records: dict) -> tuple[list[dict], dict]:
             count: Counter = Counter()
             counts[section] = count
             for row in payload[section]:
+                # Inclui os membros excluídos na revisão para reconstituir o cálculo original
+                # publicado.
                 original = row.get("originalComparison", row)
                 target = records[row["observation"]]
                 factor = Decimal(target["conversion_factor"])
@@ -60,6 +65,8 @@ def check_comparisons(payload: dict, records: dict) -> tuple[list[dict], dict]:
                     )
                     for member in row["members"] + row.get("excludedMembers", [])
                 ]
+                # Na comparação externa, confronta a UFC com a mediana das referências. No
+                # histórico, compara duas medianas anuais.
                 if section == "external":
                     current = snapshot_price(target)
                     baseline = median([price for _, _, price in prices])
@@ -88,6 +95,8 @@ def check_comparisons(payload: dict, records: dict) -> tuple[list[dict], dict]:
                     Decimal(original[key])
                     for key in ("priceExact", "baselineExact", "deltaExact")
                 )
+                # Confere os valores na unidade exibida pelo painel e recalcula a variação com os
+                # valores normalizados.
                 calculated = (
                     Decimal(target["price_original"])
                     if section == "external"
@@ -101,6 +110,8 @@ def check_comparisons(payload: dict, records: dict) -> tuple[list[dict], dict]:
                     Decimal(record["conversion_factor"]) != factor
                     for _, record, _ in prices
                 )
+                # A razão é simétrica. Assim, a auditoria captura diferenças grandes em qualquer
+                # direção.
                 ratio = max(current, baseline) / min(current, baseline)
                 count["checked"] += 1
                 count["different_conversion_factors"] += int(mixed)
@@ -161,6 +172,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     payload = json.loads(args.dashboard.read_text())
+    # Exige os mesmos conjuntos de dados usados na publicação para que os identificadores sejam
+    # comparáveis.
     snapshots = payload["metadata"]["snapshots"]
     if (
         snapshots["disparities"] != args.disparities.name

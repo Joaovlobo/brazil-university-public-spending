@@ -18,6 +18,7 @@ from public_spending.pipeline.prepare import records
 
 
 def verify(directory: Path) -> dict:
+    # Seleciona a conferência conforme o tipo de manifesto presente na pasta.
     if (directory / TRIAGE_MANIFEST).is_file():
         return verify_triage(directory)
     if (directory / "exploration_manifest.json").is_file():
@@ -41,6 +42,7 @@ def verify(directory: Path) -> dict:
         raise ValueError(
             "Esperado um manifesto de revisão, enriquecimento ou documentos"
         )
+    # Algumas etapas admitem cobertura parcial, desde que o conteúdo publicado seja verificável.
     manifest = json.loads(manifests[0].read_text())
     if manifest["state"] not in {"complete", "partial"}:
         raise ValueError("Snapshot incompleto ou falho")
@@ -50,6 +52,8 @@ def verify(directory: Path) -> dict:
         return verify_documents(directory, manifest)
     if manifests[0].name == "document_content_manifest.json":
         return verify_document_content(directory, manifest)
+    # Para enriquecimentos e revisões, confere primeiro a filiação à análise e a integridade dos
+    # arquivos.
     source = Path(manifest["source_directory"])
     analysis = verified_analysis(source)
     if (
@@ -67,6 +71,8 @@ def verify(directory: Path) -> dict:
         if digest(cache / name) != checksum:
             raise ValueError(f"Documento alterado: {name}")
     if manifests[0].name == "comparability_manifest.json":
+        # Refaz a revisão ativa a partir do histórico e verifica a decisão e a cobertura
+        # registradas na saída.
         history_path = Path(manifest["review_file"])
         if digest(history_path) != manifest["review_file_sha256"]:
             raise ValueError("Histórico de entrada alterado")
@@ -111,6 +117,8 @@ def verify(directory: Path) -> dict:
             "reviewed_pairs": len(active),
         }
     else:
+        # A fila representa o universo planejado. As checagens precisam corresponder à parte
+        # efetivamente executada.
         checks = list(records(directory / "price_semantics_checks.parquet"))
         queue = list(records(directory / "enrichment_queue.parquet"))
         ids = {r["reference_observation_id"] for r in checks}
@@ -154,6 +162,7 @@ def verify(directory: Path) -> dict:
 
 
 def verify_documents(directory: Path, manifest: dict) -> dict:
+    # Confere se a aquisição documental pertence à mesma análise e ao enriquecimento declarado.
     analysis = verified_analysis(Path(manifest["analysis_directory"]))
     extra = verify(Path(manifest["enrichment_directory"]))
     if (
@@ -170,6 +179,7 @@ def verify_documents(directory: Path, manifest: dict) -> dict:
     for name, checksum in manifest["documents_sha256"].items():
         if digest(Path(name)) != checksum:
             raise ValueError(f"Documento ou cache alterado: {name}")
+    # Reconstitui a fila esperada a partir dos alvos do piloto e das referências externas.
     inventory = list(records(directory / "document_inventory.parquet"))
     queue = list(records(directory / "document_acquisition_queue.parquet"))
     source = Path(manifest["analysis_directory"])
@@ -199,6 +209,8 @@ def verify_documents(directory: Path, manifest: dict) -> dict:
         or len(queue) != manifest["observations_queued"]
     ):
         raise ValueError("Denominadores documentais divergentes")
+    # Cada sequência de documento é única dentro do controle PNCP e precisa apontar para o arquivo
+    # preservado.
     if len({(r["pncp_control"], r["document_sequence"]) for r in inventory}) != len(
         inventory
     ):
@@ -227,6 +239,8 @@ def verify_documents(directory: Path, manifest: dict) -> dict:
 
 
 def verify_document_content(directory: Path, manifest: dict) -> dict:
+    # Usa o inventário anterior para verificar se cada anexo recebeu exatamente uma conferência de
+    # conteúdo.
     source = Path(manifest["source_directory"])
     upstream = verify(source)
     if upstream["analysis_run_id"] != manifest["analysis_run_id"]:
@@ -248,6 +262,8 @@ def verify_document_content(directory: Path, manifest: dict) -> dict:
         or len(rows) != manifest["documents_checked"]
     ):
         raise ValueError("Universo de anexos da conferência divergente")
+    # Reconta os resultados de formato e confere se o manifesto registra as mesmas limitações da
+    # tabela.
     if (
         dict(Counter(r["format_check"] for r in rows))
         != manifest["format_check_counts"]
@@ -272,6 +288,8 @@ def verify_document_content(directory: Path, manifest: dict) -> dict:
 
 
 def verify_legacy(directory: Path, manifest: dict) -> dict:
+    # Confere que a recuperação do legado deriva da mesma análise, do enriquecimento e da fila
+    # documental.
     analysis = Path(manifest["analysis_directory"])
     enrichment = Path(manifest["enrichment_directory"])
     documents = Path(manifest["documents_directory"])
@@ -285,6 +303,7 @@ def verify_legacy(directory: Path, manifest: dict) -> dict:
             raise ValueError("Entrada do legado alterada")
     if digest(directory / "api_contract.json") != manifest["contract_sha256"]:
         raise ValueError("Contrato de API preservado divergente")
+    # A cobertura precisa manter todos os membros da fila, inclusive os que ficaram sem checagem.
     checks = list(records(directory / "legacy_checks.parquet"))
     coverage = list(records(directory / "legacy_coverage.parquet"))
     queue = list(records(documents / "document_acquisition_queue.parquet"))
@@ -308,6 +327,8 @@ def verify_legacy(directory: Path, manifest: dict) -> dict:
         != manifest["recovery_counts"]
     ):
         raise ValueError("Estados de recuperação divergentes")
+    # Compara os registros legados com as observações originais para verificar preservação de
+    # identidade e valores.
     originals = {
         r["observation_id"]: r
         for r in records(analysis / "price_observations.parquet")
@@ -352,6 +373,8 @@ def verify_legacy(directory: Path, manifest: dict) -> dict:
                     raise ValueError("Regra de identidade alternativa inválida")
             elif row["purchase_identity_rule"] != "original_identifier":
                 raise ValueError("Regra de identidade original inválida")
+        # A recuperação registra evidência para a revisão posterior e mantém pendente a semântica
+        # dos preços.
         if row["price_semantics_decision"] != "pending_documentary_review":
             raise ValueError("Legado não pode promover semântica sem revisão")
     if manifest["statistical_analysis_ready"]:

@@ -17,6 +17,8 @@ from public_spending.storage import now
 
 
 def inspect(path: Path, max_uncompressed: int) -> dict:
+    # Identifica o formato pela assinatura dos bytes. Para PDF, a presença de marcadores é uma
+    # conferência preliminar.
     with path.open("rb") as stream:
         header = stream.read(16)
         if header.startswith(b"%PDF"):
@@ -31,6 +33,7 @@ def inspect(path: Path, max_uncompressed: int) -> dict:
                 "limitation": "Cabeçalho e marcador final não certificam leitura integral do PDF.",
             }
     if header.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")):
+        # O ZIP é conferido dentro do próprio contêiner, com limite para o tamanho descompactado.
         try:
             with zipfile.ZipFile(path) as archive:
                 entries = [
@@ -75,6 +78,8 @@ def inspect(path: Path, max_uncompressed: int) -> dict:
                 "contained_files": [],
                 "limitation": str(exc),
             }
+    # Os formatos RAR e 7z são reconhecidos pela assinatura e recebem uma indicação de conferência
+    # pendente.
     other_format = (
         "7z"
         if header.startswith(b"7z\xbc\xaf\x27\x1c")
@@ -94,6 +99,7 @@ def check(source: Path, output: Path, max_uncompressed_mb: int = 1024) -> dict:
     source, output = source.resolve(), output.resolve()
     if output == source or source in output.parents or max_uncompressed_mb < 1:
         raise ValueError("Saída deve ficar fora do snapshot; limite deve ser positivo")
+    # Confere a origem do inventário e gera a nova auditoria fora da pasta de aquisição.
     verified = verify(source)
     if not (source / "document_manifest.json").is_file():
         raise ValueError("Esperado snapshot de documentos")
@@ -121,6 +127,8 @@ def check(source: Path, output: Path, max_uncompressed_mb: int = 1024) -> dict:
     }
     cache, rows = {}, []
     try:
+        # Reaproveita o resultado por hash quando o mesmo conteúdo está vinculado a mais de um
+        # registro documental.
         for document in records(source / "document_inventory.parquet"):
             checksum = document["sha256"]
             if checksum not in cache:
@@ -152,6 +160,7 @@ def check(source: Path, output: Path, max_uncompressed_mb: int = 1024) -> dict:
         )
         export_csv(dest / "document_content_checks.parquet")
         verify(source)
+        # Confere novamente as entradas antes de declarar a verificação completa.
         if digest(script) != code_hash or any(
             digest(Path(p)) != h for p, h in inputs.items()
         ):

@@ -10,6 +10,7 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import now
 
 ROOT = Path(__file__).resolve().parents[1]
+# Os caminhos identificam as versões da análise e dos enriquecimentos que alimentam a revisão.
 ANALYSIS = ROOT / "data/analysis/9ebe8c97ed2a43029f05a6296c313b13"
 ENRICHMENT = ROOT / "data/enrichment/0a1c9550d1b7451a968f95d21f628e38"
 DOCUMENTS = ROOT / "data/documents/22181a9883134615828d6c680355315d"
@@ -48,6 +49,8 @@ def prepare() -> dict:
         for r in records(ANALYSIS / "pilot_selection.parquet")
     }
     original_pairs = list(records(ANALYSIS / "comparison_pairs.parquet"))
+    # Seleciona apenas a identidade do par, a versão da regra e a partição, mantendo decisões e
+    # razões fora do pacote.
     pair_fields = (
         "pair_id",
         "target_observation_id",
@@ -71,6 +74,7 @@ def prepare() -> dict:
         for r in records(ANALYSIS / "price_observations.parquet")
         if r["observation_id"] in ids
     }
+    # Preserva também os alvos selecionados que ficaram sem par.
     for oid in selection:
         if oid not in observations:
             row = next(
@@ -79,6 +83,7 @@ def prepare() -> dict:
                 if r["observation_id"] == oid
             )
             observations[oid] = {k: row.get(k) for k in FIELDS}
+    # Anexa os registros oficiais modernos e legados aos itens já representados no pacote.
     for r in records(ENRICHMENT / "price_semantics_checks.parquet"):
         if r["reference_observation_id"] in observations:
             observations[r["reference_observation_id"]]["modern_source_records"] = {
@@ -91,6 +96,8 @@ def prepare() -> dict:
                 k: json.loads(r[k])
                 for k in ("legacy_item", "legacy_award", "purchase_identity_evidence")
             }
+    # Reconstitui o vínculo com o JSON bruto a partir dos identificadores das observações ou dos
+    # itens.
     source = Path(base["source_directory"])
     processed = source / "processed" / base["extraction_run_id"]
     by_item = {}
@@ -122,6 +129,7 @@ def prepare() -> dict:
     for obs in observations.values():
         if obs["role"] == "target":
             obs["target_source_records"] = by_item.get(obs["item_id"], [])
+    # Associa o controle PNCP e relaciona os anexos que o revisor pode consultar.
     for r in records(DOCUMENTS / "document_acquisition_queue.parquet"):
         if r["observation_id"] in observations:
             observations[r["observation_id"]]["pncp_control"] = r["pncp_control"]
@@ -143,6 +151,7 @@ def prepare() -> dict:
     dest = ROOT / "data/stage2-review" / uuid4().hex
     dest.mkdir(parents=True)
     (dest / "policy.json").write_bytes(policy.read_bytes())
+    # Mantém os casos de desenvolvimento separados dos casos de avaliação.
     for filename, value in (
         ("observations.json", observations),
         ("documents.json", inventory),
@@ -155,6 +164,7 @@ def prepare() -> dict:
         (dest / filename).write_text(
             json.dumps(value, ensure_ascii=False, indent=2, default=str)
         )
+    # Os hashes permitem conferir os arquivos do pacote antes da revisão.
     manifest = {
         "created_at": now(),
         "analysis_run_id": base["analysis_run_id"],

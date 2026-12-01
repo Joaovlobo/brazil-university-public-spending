@@ -17,6 +17,8 @@ DIMENSIONS = ("identity", "product", "unit", "conditions", "price_semantics")
 
 
 def evidence(obs: dict, root: Path) -> list[dict]:
+    # Reúne o registro do alvo, a pesquisa de preços e as cópias oficiais recuperadas pelos
+    # enriquecimentos.
     sources = list(obs.get("target_source_records", []))
     research = obs.get("research_source_record")
     if research:
@@ -38,6 +40,7 @@ def evidence(obs: dict, root: Path) -> list[dict]:
                     }
                 )
     results = []
+    # Agrupa campos que o revisor pode localizar na resposta original para cada dimensão.
     fields = {
         "identity": (
             "idCompra",
@@ -75,6 +78,8 @@ def evidence(obs: dict, root: Path) -> list[dict]:
             "valor_homologado_item",
         ),
     }
+    # Confere que o recorte do pacote corresponde a um registro no JSON preservado antes de
+    # citá-lo.
     for source in sources:
         path = Path(source["path"])
         document = json.loads(path.read_text(), parse_float=Decimal)
@@ -82,6 +87,8 @@ def evidence(obs: dict, root: Path) -> list[dict]:
         record = source["record"]
         clean = {k: v for k, v in record.items() if not k.startswith("_")}
 
+        # O pacote pode guardar decimais como texto. A igualdade é verificada sem converter para
+        # ponto flutuante.
         def same(original: object, normalized: object) -> bool:
             if isinstance(original, Decimal) and isinstance(normalized, str):
                 try:
@@ -92,6 +99,7 @@ def evidence(obs: dict, root: Path) -> list[dict]:
 
         if not any(all(same(row.get(k), v) for k, v in clean.items()) for row in rows):
             raise ValueError(f"Registro do pacote difere do original: {path}")
+        # Registra a localização dos campos e o hash do arquivo que sustenta o trecho citado.
         for dimension, keys in fields.items():
             selected = {k: record[k] for k in keys if k in record}
             if selected:
@@ -110,6 +118,7 @@ def evidence(obs: dict, root: Path) -> list[dict]:
 
 
 def assess(packet: Path, cases_path: Path | None = None) -> list[dict]:
+    # Verifica a integridade dos arquivos do pacote antes de montar os pareceres.
     manifest = json.loads((packet / "packet_manifest.json").read_text())
     for name, checksum in manifest["outputs_sha256"].items():
         if digest(packet / name) != checksum:
@@ -123,6 +132,8 @@ def assess(packet: Path, cases_path: Path | None = None) -> list[dict]:
         for oid in (pair["target_observation_id"], pair["reference_observation_id"])
     }
     reviews = []
+    # Para cada par, registra o que foi localizado nos dois lados e o que ainda exige conferência
+    # documental.
     for pair in cases:
         assessments = {}
         for side in ("target", "reference"):

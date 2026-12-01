@@ -19,6 +19,8 @@ parser.add_argument(
 )
 args = parser.parse_args()
 root = args.output_dir
+# Abre os metadados em modo de leitura para identificar a execução. Sem ID informado, usa a mais
+# recente.
 with sqlite3.connect(f"file:{root / 'state.sqlite'}?mode=ro", uri=True) as metadata:
     run = (
         args.run_id
@@ -32,6 +34,7 @@ expected_state = "target_complete" if args.target_only else "complete"
 assert report["state"] == expected_state and not report["errors"]
 checks: collections.Counter[str] = collections.Counter()
 seen = set()
+# Confere o conteúdo bruto pelo hash gravado no nome do arquivo, uma vez por cópia.
 for request in report["requests"]:
     path = root / request["raw_path"]
     if request["raw_path"] not in seen:
@@ -44,6 +47,7 @@ for request in report["requests"]:
     envelope = json.loads(body)
     resource = request["resource"]
     params = request["parameters"]
+    # A resposta da API é confrontada com os filtros efetivamente enviados na consulta.
     if resource == "references":
         assert not args.target_only, (
             "Uma coleta somente da UFC não deve conter referências"
@@ -76,6 +80,7 @@ for request in report["requests"]:
             checks["target_purchase_id_filter_mismatch"] += str(
                 row.get("idCompra")
             ) != str(params["codigo"])
+# Verifica as contagens dos arquivos Parquet usando os metadados, sem carregar todas as linhas.
 for resource, count in report["counts"].items():
     assert pq.ParquetFile(dest / f"{resource}.parquet").metadata.num_rows == count, (
         resource
@@ -87,12 +92,16 @@ if report["source_links"]:
         == report["source_links"]
     )
     checks["parquet_row_counts_verified"] += 1
+# A tabela analítica precisa ter o mesmo total de observações de preço indicado no relatório de
+# preparação.
 ready = json.load(open(root / "reports" / f"{run}-readiness.json"))
 assert (
     pq.ParquetFile(dest / "target_price_observations.parquet").metadata.num_rows
     == ready["target_price_observations"]
 )
 checks["parquet_row_counts_verified"] += 1
+# Confere se a paginação terminou e se a quantidade recebida corresponde à esperada quando
+# informada.
 c = sqlite3.connect(root / "state.sqlite")
 checks["complete_queries"] = c.execute(
     "select count(*) from query_status where run_id=? and state='complete'", (run,)
@@ -109,6 +118,7 @@ assert (
     checks["target_unit_filter_mismatch"] == 0
     and checks["target_purchase_id_filter_mismatch"] == 0
 )
+# Registra o resultado da auditoria junto aos relatórios da própria execução.
 result = {"run_id": run, "checks": dict(checks), "status": "verified"}
 (root / "reports" / f"{run}-integrity.json").write_text(json.dumps(result, indent=2))
 print(json.dumps(result))

@@ -10,6 +10,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+# As listas abaixo definem os tipos das colunas compartilhados pelas tabelas analíticas.
 DECIMALS = {
     "observed_unit_price",
     "reference_unit_price",
@@ -178,11 +179,13 @@ PAIR_FIELDS = (
 )
 
 
+# Calcula a impressão digital do arquivo para conferência de integridade.
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+# Gera um identificador estável a partir das partes da chave na ordem recebida.
 def identifier(*parts: Any) -> str:
     return hashlib.sha256(
         json.dumps(parts, default=str, ensure_ascii=False).encode()
@@ -192,6 +195,7 @@ def identifier(*parts: Any) -> str:
 def write_rows(
     path: Path, rows: Iterable[dict[str, Any]], fields: tuple[str, ...]
 ) -> None:
+    # O esquema explícito mantém os tipos corretos até quando a tabela fica vazia.
     schema = pa.schema(
         [
             (
@@ -207,6 +211,7 @@ def write_rows(
             for key in fields
         ]
     )
+    # Processa mil registros por vez e serializa as estruturas compostas em JSON.
     iterator = iter(rows)
     with pq.ParquetWriter(path, schema) as writer:
         while batch := list(islice(iterator, 1000)):
@@ -228,6 +233,7 @@ def write_rows(
             writer.write_table(pa.Table.from_pylist(clean, schema=schema))
 
 
+# Guarda os campos que permitem remontar o caminho da observação até a resposta original.
 def provenance(row: dict[str, Any]) -> dict[str, Any]:
     return {
         key: row.get(key)

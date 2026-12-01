@@ -71,7 +71,7 @@
   --map-2: #3e7781;
   --map-3: #65aab3;
   --map-4: #9bdae0;
-  --map-edge: #d8d0cd;
+  --map-edge: #f5efe7;
   --backdrop: #0b090bd0;
 }
 
@@ -291,6 +291,12 @@ select {
 #heat-chart .mark-text { font-size: 12px; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(220px, .62fr); gap: clamp(.5rem, 2vw, 1.55rem); align-items: start; }
 #map-chart svg { height: auto; }
+[data-theme="dark"] :is(.map-state, .map-district) { stroke-width: 1.8px; }
+/* Nas duas faixas mais claras, contorno e foco precisam de tons escuros. */
+[data-theme="dark"] :is(.map-state, .map-district):is([fill="var(--map-3)"], [fill="var(--map-4)"]) {
+  --map-edge: #171517;
+  --focus: #653c19;
+}
 .map-summary { padding: .35rem 0 .35rem 1rem; margin-top: .9rem; border-left: 1px solid var(--line); min-width: 0; }
 .map-summary h3 { font: 700 1.08rem/1.35 var(--heading); }
 .map-summary .legend { margin: .65rem 0 .85rem; }

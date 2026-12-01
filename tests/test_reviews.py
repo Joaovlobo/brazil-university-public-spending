@@ -6,6 +6,8 @@ from public_spending.analysis.reviews import DIMENSIONS, validate_reviews
 from public_spending.analysis.tables import digest
 
 
+# Cria um par e um parecer com documento, identificadores e dimensões que podem ser alterados em
+# cada cenário.
 @pytest.fixture
 def case(tmp_path):
     document = tmp_path / "result.txt"
@@ -48,6 +50,7 @@ def case(tmp_path):
     return pair, manifest, review, tmp_path
 
 
+# Retira parte da evidência de um dos lados para verificar o bloqueio de uma aceitação incompleta.
 def test_accept_requires_both_sides_and_all_dimensions(case):
     pair, manifest, review, base = case
     active, documents = validate_reviews([pair], [review], manifest, base)
@@ -64,6 +67,7 @@ def test_review_history_requires_json_objects(case):
         validate_reviews([pair], ["invalid"], manifest, base)
 
 
+# Exercita requisitos de identidade, data e vocabulário com um campo inválido por vez.
 @pytest.mark.parametrize(
     "field,value",
     [
@@ -84,6 +88,8 @@ def test_invalid_review(case, field, value):
         validate_reviews([pair], [review], manifest, base)
 
 
+# Verifica que o parecer vigente substitui explicitamente o anterior e que revisões simultâneas ou
+# duplicadas são rejeitadas.
 def test_history_is_explicit_and_preserved(case):
     pair, manifest, review, base = case
     second = copy.deepcopy(review)
@@ -103,6 +109,8 @@ def test_history_is_explicit_and_preserved(case):
         validate_reviews([pair], [review, review], manifest, base)
 
 
+# Exercita a recusa de referência sem escopo externo e a detecção de alteração no arquivo de
+# evidência.
 def test_document_tampering_and_internal_reference(case):
     pair, manifest, review, base = case
     pair["scope"] = "target_institution"

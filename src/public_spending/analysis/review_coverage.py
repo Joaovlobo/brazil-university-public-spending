@@ -17,6 +17,8 @@ def write_review_coverage(
     active: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     by_target: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    # Agrupa os pares por observação alvo para relacionar a revisão documental ao universo da
+    # análise.
     for pair in pairs:
         by_target[pair["target_observation_id"]].append(pair)
     selected = {
@@ -24,10 +26,14 @@ def write_review_coverage(
     }
     selected.update(by_target)
     rows = []
+    # Percorre toda a tabela de elegibilidade. Assim, o relatório inclui observações de fora do
+    # piloto.
     for target in records(source / "eligibility.parquet"):
         target_pairs = by_target[target["observation_id"]]
         reviews = [active[p["pair_id"]] for p in target_pairs if p["pair_id"] in active]
         decisions = Counter(r["review_decision"] for r in reviews)
+        # O estado de cobertura depende da elegibilidade, da seleção no piloto e das decisões
+        # ativas.
         status = "outside_pilot"
         if not target["eligible"]:
             status = "ineligible"
@@ -77,6 +83,8 @@ def write_review_coverage(
         ),
     )
     export_csv(dest / "comparability_coverage.parquet")
+    # Resume os denominadores por observação e por par para permitir conferir o tamanho da
+    # revisão.
     summary = {
         "target_observations": len(rows),
         "status_counts": dict(Counter(r["comparability_status"] for r in rows)),

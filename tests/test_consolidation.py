@@ -25,6 +25,7 @@ PARAMETERS = {
 }
 
 
+# Cria um registro analítico da UFC ou de referência. Cada teste informa as variações relevantes.
 def canonical(oid="t1", role="target", **updates):
     factory = reference if role == "reference" else observation
     row = observation_record(
@@ -44,6 +45,8 @@ def save(path, data):
     path.write_text(json.dumps(data))
 
 
+# Monta os arquivos mínimos da coleta, da análise e da etapa documental dentro de um diretório
+# temporário.
 @pytest.fixture
 def inputs(tmp_path):
     analysis, stage2 = tmp_path / "analysis", tmp_path / "stage2"
@@ -96,6 +99,8 @@ def inputs(tmp_path):
     return analysis, stage2
 
 
+# Confere a publicação com cobertura parcial e verifica que cada observação ainda tem um estado na
+# base.
 def test_partial_data_is_released_with_full_coverage_and_without_false_approval(
     inputs, tmp_path
 ):
@@ -126,6 +131,8 @@ def test_partial_data_is_released_with_full_coverage_and_without_false_approval(
     )
 
 
+# Exercita diferentes causas de exclusão para confirmar que a falha de uma observação fica
+# restrita a ela.
 @pytest.mark.parametrize(
     ("updates", "reason"),
     [
@@ -144,6 +151,8 @@ def test_material_failures_remain_local_exclusions(updates, reason):
     assert not row["eligible"] and reason in row["reasons"]
 
 
+# A consolidação precisa manter separados eventos de preço, anos e apresentações comerciais
+# distintos.
 def test_price_concepts_years_and_packaging_stay_separate(inputs, tmp_path):
     analysis, stage2 = inputs
     rows = [
@@ -168,6 +177,7 @@ def test_price_concepts_years_and_packaging_stay_separate(inputs, tmp_path):
     assert summary["validated_benchmarks"] == 0
 
 
+# Compara a repetição idêntica de um evento com uma repetição em que os valores divergem.
 @pytest.mark.parametrize("conflict", [False, True])
 def test_repeated_event_is_never_counted_twice_and_conflicts_are_excluded(
     inputs, tmp_path, conflict
@@ -189,6 +199,7 @@ def test_repeated_event_is_never_counted_twice_and_conflicts_are_excluded(
         assert result["counts"]["target_included"] == 1
 
 
+# Altera saídas e entradas em sequência para verificar que a auditoria detecta as duas situações.
 def test_verification_detects_changed_outputs_and_inputs(inputs, tmp_path):
     analysis, stage2 = inputs
     result = consolidate(analysis, stage2, tmp_path / "output")
@@ -204,6 +215,8 @@ def test_verification_detects_changed_outputs_and_inputs(inputs, tmp_path):
         verify_consolidation(dest)
 
 
+# Garante que a consolidação preserve a pasta de aquisição e rejeite uma etapa documental de outra
+# análise.
 def test_output_cannot_modify_acquisition_and_stage2_must_match(inputs, tmp_path):
     analysis, stage2 = inputs
     with pytest.raises(ValueError, match="fora das entradas"):

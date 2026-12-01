@@ -11,6 +11,8 @@ from public_spending.analysis.disparities import (
 )
 
 
+# A diferença percentual usa a referência como base. Valores iguais dão 0% e uma base zero é
+# inválida.
 def test_percent_is_excess_not_price_ratio_and_uses_decimal():
     assert percent(Decimal("400"), Decimal("100")) == 300
     assert percent(Decimal("50"), Decimal("100")) == -50
@@ -34,6 +36,8 @@ def test_external_mean_median_and_sample_do_not_mix_years_or_hospitals():
         "price_normalized_exact": "20",
     }
     c = {**a, "observation_id": "r3", "price_normalized_exact": "300"}
+    # Inclui dois valores fora do escopo para demonstrar que eles ficam fora da média, da mediana
+    # e da amostra.
     hospital = {**a, "scope": "hospital_or_ebserh", "price_normalized_exact": "0.01"}
     other_year = {**a, "analysis_year": "2024", "price_normalized_exact": "0.02"}
     rows, members = compare_universities([t], [a, b, c, hospital, other_year])
@@ -45,6 +49,7 @@ def test_external_mean_median_and_sample_do_not_mix_years_or_hospitals():
     assert row["above_mean_pct_exact"] < 0
 
 
+# Uma divergência de apresentação ou descrição já impede formar o par de comparação.
 def test_different_supply_sizes_and_descriptions_are_not_merged():
     t = canonical()
     ref = {**canonical("r1", "reference"), "price_type": "homologado"}
@@ -54,6 +59,7 @@ def test_different_supply_sizes_and_descriptions_are_not_merged():
     )[0]
 
 
+# Confere a conversão das duas medianas anuais para a unidade de fornecimento do ano posterior.
 def test_history_compares_annual_medians_in_a_common_supply_unit():
     old = canonical("a")
     old.update(

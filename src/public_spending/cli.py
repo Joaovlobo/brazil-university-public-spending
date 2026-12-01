@@ -23,6 +23,8 @@ from public_spending.storage import Store
 
 
 def main() -> None:
+    # Configura o comando public-spending e as opções compartilhadas entre coleta, preparação e
+    # análise.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
@@ -99,6 +101,7 @@ def main() -> None:
         help="Coletar todas as fontes ou somente compras/itens/resultados UFC",
     )
     args = parser.parse_args()
+    # Só as etapas com cache de fontes aceitam o modo offline explícito.
     if args.offline and args.command not in {
         "portal",
         "enrich-pilot",
@@ -111,6 +114,8 @@ def main() -> None:
             "--offline é uma opção de portal, enrich-pilot, enrich-legacy, consolidate, explore ou triage"
         )
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # As etapas abaixo trabalham sobre conjuntos locais e gravam seus resultados em pastas
+    # próprias.
     if args.command == "triage":
         if not args.consolidated_directory or not args.portal_directory or args.refresh:
             parser.error(
@@ -164,6 +169,7 @@ def main() -> None:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # Carrega as definições de ambiente para as etapas que dependem da configuração da coleta.
     config = Config.from_env()
     if args.command == "enrich-legacy":
         if (
@@ -208,6 +214,7 @@ def main() -> None:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # A coleta complementar do Portal fica vinculada a uma execução já identificada da UFC.
     if args.command == "portal":
         if not args.run_id or args.refresh:
             parser.error(
@@ -218,6 +225,8 @@ def main() -> None:
         )
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # A análise parte da extração indicada e usa os limites e a estratégia escolhidos para o
+    # piloto.
     if args.command == "analyze":
         if not args.run_id:
             parser.error("analyze exige --run-id para fixar o snapshot de entrada")
@@ -237,6 +246,8 @@ def main() -> None:
             parser.error(str(exc))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
+    # Confirma a identidade da unidade compradora antes de uma coleta real e encerra os recursos
+    # abertos.
     if args.command == "check":
         store, http = Store(config.output), HttpClient(config)
         try:
@@ -263,6 +274,8 @@ def main() -> None:
             http.close()
             store.db.close()
         return
+    # Coleta uma amostra ou toda a execução solicitada. Os demais comandos finais reaproveitam uma
+    # coleta existente.
     if args.command in ("sample", "collect"):
         try:
             run_id = collect(config, args.command == "sample", args.refresh, args.stage)
@@ -272,6 +285,7 @@ def main() -> None:
             raise SystemExit(1) from None
     else:
         run_id = args.run_id
+    # Normaliza o bruto e prepara as junções e métricas de cobertura para as próximas etapas.
     report = normalize(config, run_id)
     prepare(config, report)
     print(json.dumps(report, indent=2, ensure_ascii=False))

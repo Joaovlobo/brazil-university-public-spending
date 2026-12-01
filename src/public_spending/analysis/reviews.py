@@ -52,6 +52,7 @@ def validate_reviews(
     manifest: dict[str, Any],
     base: Path,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    # Indexa os pares e valida que cada revisão aponta para os membros e as execuções originais.
     index = {p["pair_id"]: p for p in pairs}
     if len(index) != len(pairs):
         raise ValueError("Identidade de par duplicada")
@@ -85,6 +86,8 @@ def validate_reviews(
             raise ValueError("Decisão inválida")
         if review["review_method"] not in {"human", "assisted", "automated"}:
             raise ValueError("Método inválido")
+        # A revisão precisa ter data com fuso e indicar explicitamente qual decisão anterior
+        # substitui.
         date = datetime.fromisoformat(review["reviewed_at"])
         if date.tzinfo is None or date.utcoffset() is None:
             raise ValueError("Data da revisão deve incluir fuso")
@@ -95,6 +98,7 @@ def validate_reviews(
             raise ValueError("Revisão concorrente ou substituição inválida")
         if previous and date < datetime.fromisoformat(previous["reviewed_at"]):
             raise ValueError("Substituição anterior à revisão precedente")
+        # Valida o vocabulário dos motivos e sua compatibilidade com a decisão declarada.
         reasons = review["reason_codes"]
         if (
             not isinstance(reasons, list)
@@ -107,6 +111,8 @@ def validate_reviews(
             decision != "accepted" and "equivalence_demonstrated" in reasons
         ):
             raise ValueError("Decisão e motivos contraditórios")
+        # Cada evidência identifica a observação e a dimensão, localiza o trecho citado e aponta
+        # para o arquivo preservado.
         evidence = review["evidence"]
         if not isinstance(evidence, list) or (
             decision != "needs_review" and not evidence
@@ -137,6 +143,8 @@ def validate_reviews(
                 raise ValueError("Documento ausente ou hash divergente")
             documents[str(path)] = entry["sha256"]
             coverage.add((entry["observation_id"], entry["dimension"]))
+        # Uma aceitação exige evidência para cada dimensão nos dois membros e identificação do
+        # escopo externo.
         if decision == "accepted":
             required = {
                 (pair[f"{role}_observation_id"], d)
@@ -160,6 +168,7 @@ def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]
         review_file.resolve(),
         output.resolve(),
     )
+    # Grava a incorporação em outra pasta para preservar a versão original da análise.
     if output == source or source in output.parents:
         raise ValueError("Revisões devem ficar fora do snapshot de análise")
     manifest_path = source / "analysis_manifest.json"
@@ -172,6 +181,8 @@ def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]
     pairs = list(records(source / "comparison_pairs.parquet"))
     active, documents = validate_reviews(pairs, history, manifest, review_file.parent)
     code = source_inventory()
+    # Mantém todos os pares e registra separadamente o resultado automático e a decisão documental
+    # vigente.
     rows = []
     for pair in pairs:
         review = active.get(pair["pair_id"])
@@ -203,6 +214,8 @@ def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]
     }
     try:
         write_rows(dest / "review_decisions.parquet", history, REVIEW_FIELDS)
+        # Escreve o histórico e as decisões em tabelas que podem ser conferidas sem reexecutar a
+        # análise.
         with (dest / "review_decisions.csv").open("w", newline="") as stream:
             writer = csv.DictWriter(
                 stream, fieldnames=REVIEW_FIELDS, extrasaction="ignore"
@@ -229,6 +242,8 @@ def incorporate(source: Path, review_file: Path, output: Path) -> dict[str, Any]
             ),
         )
         quality = write_review_coverage(source, dest, rows, active)
+        # Antes de concluir, confirma que a análise, as revisões e o código permaneceram iguais
+        # durante a execução.
         if (
             digest(manifest_path) != manifest_hash
             or digest(review_file) != review_hash

@@ -1,3 +1,4 @@
+# Define o pacote Python e as dependências necessárias para consultar as fontes e processar os dados.
 [project]
 name = "university-public-spending"
 version = "0.1.0"
@@ -12,9 +13,11 @@ dependencies = [
 ]
 
 [project.scripts]
+# Expõe a função main como o comando public-spending após a instalação do pacote.
 public-spending = "public_spending.cli:main"
 
 [dependency-groups]
+# As ferramentas de teste e análise estática são dependências de desenvolvimento.
 dev = ["pytest>=8", "ruff>=0.11", "mypy>=1.15"]
 
 [build-system]
@@ -22,9 +25,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
+# O pacote instalado é montado a partir do código localizado sob src.
 packages = ["src/public_spending"]
 
 [tool.pytest.ini_options]
+# Adiciona src à busca dos testes para importar os módulos no checkout local.
 pythonpath = ["src"]
 
 [tool.mypy]

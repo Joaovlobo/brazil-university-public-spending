@@ -1,6 +1,7 @@
 "use strict";
 
 const DashboardModel = (catalog => {
+  // Centraliza rótulos e formatos da interface em português. Preços podem exibir mais casas decimais.
   const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const precise = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 8 });
   const compact = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
@@ -57,6 +58,7 @@ const DashboardModel = (catalog => {
     tender_total_context_only: "Total da licitação disponível para contexto",
     compras_item_status_conflict: "Situação do item diverge do resultado",
   };
+  // Os formatadores distinguem dados ausentes de zero. A busca ignora caixa e acentos.
   const number = value => value == null ? "—" : decimal.format(value);
   const money = value => value == null ? "—" : "R$ " + precise.format(value);
   const pct = value => value == null ? "—" : (value > 0 ? "+" : "") + number(value) + "%";
@@ -64,6 +66,8 @@ const DashboardModel = (catalog => {
   const norm = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("pt-BR").trim();
   const readable = value => value.toLocaleLowerCase("pt-BR").replace(/^\p{L}/u, letter =>
     letter.toLocaleUpperCase("pt-BR")).replace(/\btic\b/gu, "TIC").replace(/\s+/gu, " ");
+  // O catálogo relaciona classes de material às categorias. Alguns nomes são abreviados para caber nos
+  // gráficos.
   const categoryCode = code => catalog.classes[code]?.[0] || "unknown";
   const categoryName = code => friendlyGroups[code] ||
     (catalog.groups[code] ? readable(catalog.groups[code]) : "Sem categoria de material");
@@ -80,6 +84,7 @@ const DashboardModel = (catalog => {
   const catalogSearch = "https://catalogo.compras.gov.br/cnbs-web/busca";
   const transparency = "https://portaldatransparencia.gov.br";
 
+  // Monta os caminhos de conferência da compra a partir dos identificadores e da fonte disponíveis.
   function sourceLinks(row) {
     const parts = /^(\d{6})\d{2}(\d{5})(\d{4})$/.exec(row.purchase || "");
     const item = parts && row.item?.startsWith(row.purchase) && /^\d{5}$/.test(row.item.slice(17)) ?
@@ -98,6 +103,7 @@ const DashboardModel = (catalog => {
       links.push([transparency + "/licitacoes/consulta", "Consultar licitação no Portal da Transparência",
         parts ? `Use o filtro Número da Licitação com ${parts[2]}/${parts[3]} e selecione o órgão.` : "Use os filtros Órgão e Número da Licitação."]);
     }
+    // Um controle PNCP válido permite abrir diretamente a compra. As demais fontes usam páginas de consulta.
     const control = /^(\d{14})-1-(\d{6,})\/(\d{4})$/.exec(row.pncp || "");
     if (control) {
       links.push([`https://pncp.gov.br/app/editais/${control[1]}/${control[3]}/${Number(control[2])}`,
@@ -112,6 +118,7 @@ const DashboardModel = (catalog => {
         catalogFilter ? "Em Pesquisa de Preços em Dados Abertos, busque " + catalogFilter + "." : "Em Pesquisa de Preços em Dados Abertos, busque pela descrição."]);
     }
     if (catalogFilter) links.push([catalogSearch, "Buscar no catálogo do Compras.gov.br", "Pesquise por " + catalogFilter + "."]);
+    // Acrescenta parâmetros somente às rotas conhecidas, para direcionar a consulta ao registro.
     if (row.source) {
       const api = new URL(row.source);
       let label = archive ? "Baixar arquivo mensal da fonte (ZIP)" : "Abrir endereço da API de origem";
@@ -128,6 +135,7 @@ const DashboardModel = (catalog => {
     }
     return links;
   }
+  // A busca combina a descrição com os identificadores e os nomes exibidos no catálogo.
   const searchText = row => norm([
     row.description, row.catmat, row.catalog, row.item, row.purchase, row.model, row.contract,
     classLabel(row.classCode), categoryName(categoryCode(row.classCode)),
@@ -141,6 +149,8 @@ const DashboardModel = (catalog => {
   const matchReference = (ref, { institution, state }) =>
     (!institution || ref.institution === institution) && (!state || ref.uf === state);
 
+  // Combina os filtros da visão atual. Estado e universidade precisam coincidir na mesma referência quando
+  // ambos são selecionados.
   function filter(rows, filters) {
     const query = norm(filters.query);
     return rows.filter(row =>
@@ -160,6 +170,7 @@ const DashboardModel = (catalog => {
       (!query || searchText(row).includes(query)));
   }
 
+  // Soma comparações, referências e universidades distintas por UF. Uma comparação pode contar em várias UFs.
   function stateCoverage(rows, filters) {
     const states = new Map();
     let unlocated = 0;
@@ -171,6 +182,7 @@ const DashboardModel = (catalog => {
           continue;
         }
         if (!states.has(ref.uf)) states.set(ref.uf, {
+          // Os conjuntos evitam contar o mesmo identificador duas vezes dentro de um estado.
           uf: ref.uf, comparisons: new Set(), references: new Set(), universities: new Set(),
         });
         const entry = states.get(ref.uf);
@@ -186,6 +198,7 @@ const DashboardModel = (catalog => {
     return { entries, unlocated };
   }
 
+  // Cada comparação conta uma vez para cada universidade que a sustenta, mesmo com várias referências dela.
   function network(rows, filters) {
     const links = new Map();
     const universityCounts = new Map();
@@ -202,6 +215,7 @@ const DashboardModel = (catalog => {
     });
     const ordered = counts => [...counts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    // Limita a rede às classes e universidades mais frequentes e deixa apenas os vínculos visíveis.
     const topClasses = ordered(classCounts).slice(0, 6);
     const topUniversities = ordered(universityCounts).slice(0, 8);
     const visible = [...links.values()].filter(link =>
@@ -214,6 +228,8 @@ const DashboardModel = (catalog => {
     };
   }
 
+  // Exporta decimais com vírgula e separa campos por ponto e vírgula. O marcador UTF-8 ajuda na abertura em
+  // planilhas.
   function csv(columns, rows) {
     const cell = value => {
       if (value == null) return "";
@@ -222,6 +238,7 @@ const DashboardModel = (catalog => {
         if (!/^-?\d+(?:\.\d+)?$/u.test(value.exact)) throw new Error("Decimal inválido no CSV");
         return value.exact.replace(".", ",");
       }
+      // Neutraliza textos que uma planilha poderia interpretar como fórmula e escapa aspas internas.
       const text = Array.isArray(value) ? value.join(" | ") : String(value);
       return '"' + (/^[\s\u0000-\u001f]*[=+\-@]/u.test(text) ? "'" : "") + text.replaceAll('"', '""') + '"';
     };

@@ -10,12 +10,16 @@ from pypdf import PdfWriter
 from public_spending.analysis.tables import digest
 
 
+# Inclui a pasta scripts no caminho de importação para que o teste possa chamar o extrator
+# diretamente.
 @pytest.fixture
 def extractor(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
     return importlib.import_module("extract_document_text")
 
 
+# Monta um pacote de revisão com inventário, hashes e vínculos de evidência controlados pelo
+# teste.
 @pytest.fixture
 def directed_packet(tmp_path):
     packet = tmp_path / "packet"
@@ -75,6 +79,7 @@ def directed_packet(tmp_path):
     return packet, plan
 
 
+# Verifica a localização do PDF e da página mesmo quando o nome interno do ZIP parece um caminho.
 def test_nested_pdf_keeps_container_and_page_without_using_member_path(
     extractor, directed_packet, tmp_path
 ):
@@ -90,6 +95,7 @@ def test_nested_pdf_keeps_container_and_page_without_using_member_path(
     assert not (tmp_path / "unexpected.pdf").exists()
 
 
+# Exercita as rejeições quando falta uma lacuna documental ou o par informado não está no pacote.
 def test_plan_requires_substantive_gap_and_pair_link(
     extractor, directed_packet, tmp_path
 ):
@@ -106,6 +112,7 @@ def test_plan_requires_substantive_gap_and_pair_link(
         extractor.extract(packet, tmp_path / "output", plan)
 
 
+# Muda os bytes do documento após montar o pacote para simular alteração da fonte.
 def test_changed_original_is_not_read_as_valid_evidence(
     extractor, directed_packet, tmp_path
 ):
@@ -116,6 +123,7 @@ def test_changed_original_is_not_read_as_valid_evidence(
         extractor.extract(packet, tmp_path / "output", plan)
 
 
+# O limite deve valer também para um ZIP lido de dentro de outro ZIP.
 def test_nested_zip_obeys_decompression_limit(extractor, monkeypatch):
     content = io.BytesIO()
     with zipfile.ZipFile(content, "w") as archive:

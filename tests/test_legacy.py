@@ -27,6 +27,8 @@ from public_spending.pipeline.prepare import records
 from public_spending.storage import Store
 
 
+# Prepara uma referência e seus registros oficiais correspondentes, com campos de fornecedor em
+# formatos distintos.
 @pytest.fixture
 def legacy_case():
     observation = observation_record(
@@ -59,6 +61,7 @@ def legacy_case():
     return observation, item, award
 
 
+# Valores ambíguos, não finitos ou não positivos ficam fora dos valores numéricos utilizáveis.
 @pytest.mark.parametrize(
     "value", ["6,91", "1.200,00", "NaN", "Infinity", "-1", "0", True, "R$ 6.91"]
 )
@@ -66,6 +69,7 @@ def test_legacy_numbers_do_not_guess_format(value):
     assert number(value) is None
 
 
+# CPF e CNPJ podem conter pontuação, mas precisam vir de um identificador explícito.
 def test_legacy_supplier_identifier_is_not_inferred_from_name():
     assert supplier_identifier("01.234.567/0001-89") == "01234567000189"
     assert supplier_identifier("123.456.789-01") == "12345678901"
@@ -73,6 +77,7 @@ def test_legacy_supplier_identifier_is_not_inferred_from_name():
     assert supplier_identifier("123") is None
 
 
+# A correção de um zero inicial exige evidência no bruto e confirmação na resposta oficial.
 def test_leading_zero_identity_requires_source_and_official_confirmation(legacy_case):
     observation, _, _ = legacy_case
     observation.update(
@@ -108,6 +113,8 @@ def test_leading_zero_identity_requires_source_and_official_confirmation(legacy_
     assert found["original_price"] == 90
 
 
+# Modifica os campos de evidência para verificar quando o zero inicial deve continuar sem
+# confirmação.
 @pytest.mark.parametrize(
     "field,value",
     [
@@ -133,6 +140,7 @@ def test_leading_zero_is_not_padded_without_matching_source_evidence(field, valu
     assert proposed_identity(observation, raw) == (observation["purchase_id"], {})
 
 
+# Exercita cenários aritméticos que não bastam para identificar o significado do valor legado.
 @pytest.mark.parametrize(
     "amount,quantity,relation",
     [
@@ -157,6 +165,7 @@ def test_legacy_amount_equality_never_promotes_price_type(
     assert check["price_semantics_decision"] == "pending_documentary_review"
 
 
+# Confere que fornecedor ausente ou identidade ambígua mantém a observação pendente.
 def test_legacy_missing_supplier_and_ambiguous_ids_remain_pending(legacy_case):
     observation, item, award = legacy_case
     item["cnpj_fornecedor"] = None
@@ -175,6 +184,7 @@ def test_legacy_missing_supplier_and_ambiguous_ids_remain_pending(legacy_case):
     )
 
 
+# Exercita datas inválidas e versões conflitantes sem escolher um resultado por aproximação.
 def test_legacy_conflicts_and_invalid_dates_are_not_cleared(legacy_case):
     observation, item, award = legacy_case
     item.update(
@@ -199,6 +209,7 @@ def test_legacy_conflicts_and_invalid_dates_are_not_cleared(legacy_case):
     )
 
 
+# Um valor estimado de compra direta não comprova um resultado homologado.
 def test_direct_purchase_estimate_is_not_used_as_award(legacy_case):
     observation, _, _ = legacy_case
     item = {
@@ -217,6 +228,8 @@ def test_direct_purchase_estimate_is_not_used_as_award(legacy_case):
     assert "legacy_award_route_not_available" in check["remaining_blockers"]
 
 
+# Uma resposta truncada de rota por identificador deve gerar erro, pois a rota não documenta
+# paginação.
 def test_legacy_award_id_route_never_adds_pagination(tmp_path):
     def handler(request):
         assert dict(request.url.params) == {"id_compra": "p"}
@@ -232,6 +245,7 @@ def test_legacy_award_id_route_never_adds_pagination(tmp_path):
     store.db.close()
 
 
+# Monta os dados da análise, do enriquecimento e da aquisição documental com respostas simuladas.
 def test_legacy_recovery_preserves_snapshots_and_replays_cache(tmp_path, monkeypatch):
     root = tmp_path / "source"
     snapshot(root)
@@ -313,6 +327,8 @@ def test_legacy_recovery_preserves_snapshots_and_replays_cache(tmp_path, monkeyp
         "item_and_award_recovered": 1,
     }
     assert online["blocker_counts"]["legacy_supplier_unverified"] == 2
+    # Repete a recuperação em modo offline e verifica o reaproveitamento das respostas e a
+    # integridade das entradas.
     offline = recover_legacy(
         analysis, enrichment, documents, output, config, offline=True
     )

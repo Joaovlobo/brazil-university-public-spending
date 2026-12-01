@@ -1,6 +1,8 @@
 from public_spending.analysis.price_review import review_comparisons
 
 
+# Prepara uma comparação com dois preços de referência e os dados de origem para recalcular a
+# amostra.
 def comparison():
     row = {
         "observation": "ufc",
@@ -37,6 +39,8 @@ def comparison():
     return row, records
 
 
+# Confirma que a exclusão por conflito de unidade muda o cálculo, mas conserva a mediana anterior
+# para auditoria.
 def test_documented_conflict_recalculates_using_only_remaining_members():
     row, records = comparison()
     review_comparisons([row], [], records, {"b": {"note": "100 mL"}})
@@ -51,6 +55,7 @@ def test_documented_conflict_recalculates_using_only_remaining_members():
     assert row["originalComparison"]["baselineExact"] == "173160"
 
 
+# Sem membros válidos, a comparação conserva o estado pendente e perde os valores calculados.
 def test_documented_conflict_with_no_references_suppresses_delta_and_median():
     row, records = comparison()
     row["members"].pop(0)
@@ -60,6 +65,7 @@ def test_documented_conflict_with_no_references_suppresses_delta_and_median():
     assert row["qualityReasons"] == ["missing_comparable_sample"]
 
 
+# Uma diferença de escala pode motivar revisão mesmo com fatores de conversão idênticos.
 def test_scale_guard_keeps_source_records_even_when_factors_are_equal():
     row, records = comparison()
     for record in records.values():
@@ -72,6 +78,7 @@ def test_scale_guard_keeps_source_records_even_when_factors_are_equal():
     assert "excludedMembers" not in row
 
 
+# Uma mediana próxima ao preço da UFC pode esconder um valor extremo entre os membros da amostra.
 def test_scale_guard_screens_members_even_when_median_is_near_target():
     row, records = comparison()
     row["members"].append(
@@ -84,6 +91,8 @@ def test_scale_guard_screens_members_even_when_median_is_near_target():
     assert row["originalComparison"]["baselineExact"] == "200"
 
 
+# A comparação histórica precisa de observações nos dois períodos para publicar as medianas e a
+# variação.
 def test_history_suspends_both_medians_when_old_period_loses_its_reference():
     row, records = comparison()
     row["olderYear"] = "2024"

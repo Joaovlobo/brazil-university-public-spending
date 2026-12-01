@@ -8,16 +8,21 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class Config:
+    # UASG identifica a unidade compradora da UFC, enquanto o código do órgão identifica a
+    # instituição.
     uasg: str = "153045"
     orgao: str = "26233"
     start: date = date(2023, 1, 1)
     end: date = date(2025, 12, 31)
     keywords: tuple[str, ...] = ()
     output: Path = Path("data")
+    # Controla tempo de resposta, novas tentativas, taxa de requisições por minuto e tamanho de
+    # página.
     timeout: float = 45
     retries: int = 3
     rate: float = 30
     page_size: int = 100
+    # Códigos de modalidade enviados às rotas de coleta que usam esse filtro.
     modalities: tuple[int, ...] = (
         1,
         2,
@@ -38,9 +43,11 @@ class Config:
         99,
     )
     pncp_enabled: bool = True
+    # Omite a credencial da representação textual da configuração.
     transparency_key: str = field(default="", repr=False)
 
     def __post_init__(self) -> None:
+        # Rejeita parâmetros inconsistentes no momento em que a configuração é criada.
         if self.start > self.end or self.timeout <= 0 or self.rate <= 0:
             raise ValueError("Datas, timeout ou taxa inválidos")
         if self.retries < 0 or not 10 <= self.page_size <= 500:
@@ -50,6 +57,8 @@ class Config:
 
     @classmethod
     def from_env(cls) -> "Config":
+        # Converte variáveis do ambiente para os tipos usados pela coleta, aplicando os padrões
+        # aos valores ausentes.
         e = os.environ
         return cls(
             uasg=e.get("UASG_CODE", "153045"),

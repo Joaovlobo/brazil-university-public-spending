@@ -10,6 +10,7 @@ from public_spending.pipeline.prepare import prepare, university_name
 from public_spending.storage import Store
 
 
+# Simula uma compra da UFC e três referências, incluindo outra unidade do mesmo órgão.
 def test_precise_price_join_and_other_university_scope(tmp_path):
     store = Store(tmp_path)
     effective = {
@@ -35,6 +36,8 @@ def test_precise_price_join_and_other_university_scope(tmp_path):
                 "valorUnitarioEstimado": 10,
             }
         ],
+        # O valor homologado é diferente do estimado para que o teste detecte se a junção pegar a
+        # coluna errada.
         "results": [
             {
                 "idCompra": "p",
@@ -85,6 +88,8 @@ def test_precise_price_join_and_other_university_scope(tmp_path):
             dataCompra="2025-02-01",
             dataResultado="2025-02-01",
         )
+    # Grava as respostas simuladas como páginas brutas da mesma execução para exercitar
+    # normalização e preparação.
     for resource, rows in resources.items():
         _, path = store.save(
             resource,
@@ -97,11 +102,15 @@ def test_precise_price_join_and_other_university_scope(tmp_path):
     config = Config(output=tmp_path, end=date(2025, 12, 31))
     report = normalize(config, "test")
     ready = prepare(config, report)
+    # A referência da outra UASG da UFC não deve contar como externa. A UFBA é a candidata
+    # esperada.
     assert report["counts"]["references"] == 3
     assert ready["material_items_with_positive_observed_price_in_period"] == 1
     assert ready["other_university_candidate_observations"] == 1
     assert ready["priced_items_with_other_university_candidates_same_catmat_year"] == 1
     assert ready["other_institution_candidate_observations"] == 1
+    # Confere o valor homologado, o estimado e a capacidade estruturada, com arquivos de origem
+    # distintos.
     row = pq.read_table(
         tmp_path / "processed/test/target_price_observations.parquet"
     ).to_pylist()[0]
@@ -113,6 +122,7 @@ def test_precise_price_join_and_other_university_scope(tmp_path):
     store.db.close()
 
 
+# O indicador de universidade é baseado no nome oficial e separa a instituição hospitalar.
 def test_university_indicator_uses_official_organ_name():
     assert university_name("UNIVERSIDADE FEDERAL DO CEARA")
     assert not university_name("EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES")

@@ -49,6 +49,8 @@ def eligibility_record(
     uasg: str,
     orgao: str,
 ) -> dict[str, Any]:
+    # Mantém o motivo de cada exclusão e o escopo institucional de cada observação para cálculo de
+    # cobertura.
     reasons = eligibility(row, start, end, reference=reference)
     scope, criterion = (
         institution(row, uasg, orgao)
@@ -70,6 +72,8 @@ def eligibility_record(
 
 
 def source_inventory() -> dict[str, Any]:
+    # Registra os hashes dos arquivos de código e, quando disponível, o commit que identifica a
+    # versão executada.
     root = Path(__file__).resolve().parents[3]
     paths = sorted((root / "src").rglob("*.py")) + [
         root / "pyproject.toml",
@@ -110,6 +114,8 @@ def analyze(
     source, output = source.resolve(), output.resolve()
     if output == source or source in output.parents:
         raise ValueError("A análise deve ficar fora do diretório de aquisição")
+    # A análise depende das tabelas de aquisição, de um relatório completo e da conferência de
+    # integridade.
     directory = source / "processed" / run_id
     for name in ("references", "target_price_observations"):
         if not (directory / f"{name}.parquet").is_file():
@@ -125,6 +131,8 @@ def analyze(
     for name, count in report["counts"].items():
         if pq.ParquetFile(directory / f"{name}.parquet").metadata.num_rows != count:
             raise ValueError(f"Contagem divergente: {name}")
+    # Fixa as entradas por hash e cria um identificador novo para que cada execução tenha saídas
+    # próprias.
     inputs = sorted(directory.glob("*.parquet")) + [report_path, integrity_path]
     readiness = source / "reports" / f"{run_id}-readiness.json"
     if readiness.exists():
@@ -133,6 +141,8 @@ def analyze(
     analysis_id = uuid4().hex
     dest = output / analysis_id
     dest.mkdir(parents=True, exist_ok=False)
+    # Usa os parâmetros efetivamente registrados na coleta para manter o mesmo recorte de datas e
+    # instituições.
     effective = report["effective_config"]
     start, end = effective["start"], effective["end"]
     uasg, orgao = effective["uasg"], effective["orgao"]
@@ -179,6 +189,7 @@ def analyze(
             pilot_per_stratum,
             references_per_target,
         )
+        # Volta a conferir as entradas e o código antes de publicar o manifesto como completo.
         if any(digest(source / name) != value for name, value in hashes.items()):
             raise ValueError("A entrada mudou durante a análise; execução invalidada")
         if source_inventory()["code_sha256"] != manifest["code"]["code_sha256"]:
@@ -214,6 +225,8 @@ def build(
     pilot_per_stratum: int = 1,
     references_per_target: int = 2,
 ) -> dict[str, Any]:
+    # Enriquece com o catálogo, calcula elegibilidade e prepara o conjunto de dados completo antes
+    # de avaliar o piloto.
     catalog = catalog_index(directory)
     rows = [enrich_catalog(r, catalog) for r in targets(directory)]
     eligible_rows = [
@@ -226,6 +239,8 @@ def build(
     planned_pairs: list[tuple[str, str]] = []
     selected_target_ids: set[str] | None = None
     selected_reference_ids: set[str] = set()
+    # O piloto estratificado fornece identificadores específicos de alvos e referências para
+    # formar pares.
     if pilot_strategy == "stratified":
         selection, planned_pairs = select_pilot(
             dest, pilot_per_stratum, references_per_target
@@ -239,6 +254,8 @@ def build(
     reference_reasons: Counter[str] = Counter()
     reference_counts: Counter[str] = Counter()
 
+    # Percorre a tabela completa para registrar a elegibilidade, mantendo em memória só as
+    # referências selecionadas.
     def reference_eligibility() -> Iterator[dict[str, Any]]:
         for ref in records(directory / "references.parquet"):
             ref["observation_id"] = identifier(
@@ -275,6 +292,7 @@ def build(
         reference_eligibility(),
         ELIGIBILITY_FIELDS,
     )
+    # Deduplica as referências e monta apenas os pares previstos pela estratégia de seleção.
     refs = deduplicate_references(selected_refs)
     pilot = [
         r
@@ -302,6 +320,8 @@ def build(
             for t, r in planned_pairs
         ]
     write_rows(dest / "comparison_pairs.parquet", pairs, PAIR_FIELDS)
+    # Mantém observações e conversões em tabelas separadas para rastrear os valores na unidade
+    # original.
     normalized = []
     conversions = []
     for role, observations in (("target", rows), ("reference", refs)):
@@ -383,6 +403,8 @@ def coverage(
     for pair in pairs:
         if pair["scope"] not in ("target_institution", "unknown"):
             by_target[pair["target_item_id"]].append(pair)
+    # O indicador de base usa a disponibilidade de referências no mesmo CATMAT e ano como ponto de
+    # partida.
     baseline = {
         r["item_id"]
         for r in rows
@@ -395,6 +417,8 @@ def coverage(
         and r.get("other_university_candidates_same_catmat_year")
     }
     item_coverage = []
+    # Registra a situação de todos os itens, inclusive os que não entraram no piloto ou ficaram
+    # sem par externo.
     for item_id, observations in sorted(by_item.items()):
         eligible = [r for r in observations if r["eligible"]]
         item_pairs = by_target[item_id]

@@ -3,6 +3,7 @@ import pytest
 from public_spending.analysis.unit_labels import supply_unit_labels
 
 
+# Cada caso compara o texto publicado, o rótulo exibido e o grupo usado no filtro do painel.
 @pytest.mark.parametrize(
     ("original", "label", "group"),
     [
@@ -31,6 +32,7 @@ def test_supply_unit_labels(original, label, group):
     assert supply_unit_labels({"unit_original": original}) == (label, group)
 
 
+# A capacidade estruturada permite exibir o volume que faltava no texto original da unidade.
 def test_supply_unit_uses_structured_content_when_available():
     assert supply_unit_labels(
         {
@@ -43,6 +45,7 @@ def test_supply_unit_uses_structured_content_when_available():
     ) == ("Frasco de 50 mL", "Frasco de 50 mL")
 
 
+# Quando os dados de apresentação divergem, o rótulo mantém a indicação de conferência pendente.
 def test_conflicting_unit_fields_are_kept_for_review():
     label, group = supply_unit_labels(
         {
