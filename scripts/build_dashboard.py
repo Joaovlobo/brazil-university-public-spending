@@ -32,6 +32,7 @@ CATALOG = SOURCE / "assets" / "catmat-classes.json"
 BRAZIL = SOURCE / "assets" / "brasil-ufs.geojson"
 PRICE_UNIT_REVIEWS = SOURCE / "assets" / "price-unit-reviews.json"
 PRICE_VALIDATIONS = SOURCE / "assets" / "price-validations.json"
+SERVICE_CONTRACT_DETAILS = SOURCE / "assets" / "service-contract-details.json"
 STATES = {
     "11": ("RO", "Rondônia"),
     "12": ("AC", "Acre"),
@@ -63,6 +64,17 @@ STATES = {
 }
 STATE_NAMES = dict(STATES.values())
 PNCP_CONTROL = re.compile(r"([0-9]{14})-1-([0-9]{6,})/([0-9]{4})")
+
+
+def add_service_contract_details(services: list[dict]) -> None:
+    details = {
+        (record["contract"], record["signed"], record["cnpj"]): record["id"]
+        for record in json.loads(SERVICE_CONTRACT_DETAILS.read_text())
+    }
+    for row in services:
+        contract_id = details.get((row["contract"], row["signed"], row["cnpj"]))
+        if contract_id is not None:
+            row["contractDetailId"] = contract_id
 
 
 def brazil_geography() -> dict:
@@ -610,6 +622,7 @@ def build(
         start=parameters["start"],
         end=parameters["end"],
     )
+    add_service_contract_details(services)
     start, end = parameters["start"], parameters["end"]
     snapshots = {
         "consolidated": verified["consolidation_run_id"],
@@ -812,6 +825,7 @@ def build(
                 BRAZIL,
                 PRICE_UNIT_REVIEWS,
                 PRICE_VALIDATIONS,
+                SERVICE_CONTRACT_DETAILS,
                 *sources,
                 *([increment_manifest_path] if increment_manifest_path else []),
             )
