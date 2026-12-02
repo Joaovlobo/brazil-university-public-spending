@@ -12,3 +12,4 @@ dist/
 /data/
 /apresentacao/dados/base_consolidada_completa.parquet
 *.zip
+/apresentacao_final/
