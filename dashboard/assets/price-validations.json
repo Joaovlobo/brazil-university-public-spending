@@ -672,5 +672,211 @@
         "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/16/resultados"
       }
     ]
+  },
+  "af9a8bb5c57953e99357176fc204558f598e4c86c9a8f55ff0cd1247a9bd8dad": {
+    "sample_sha256": "9c3558ac72267e3bc747c3b328ef5b50307a8bdaf785b98cec49927136033a13",
+    "note": "Béquer graduado de forma baixa, em polipropileno, de 100 mL, com bico, cotado por peça. A UFC homologou R$ 3,60 (229 peças). UFSM e UFV homologaram R$ 1,20 para 20 e 360 peças, respectivamente. As duas referências registram o modelo BK100-COR.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 67, p. 24",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 67",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/67/resultados"
+      },
+      {
+        "label": "Documento UFSM, item 375, p. 37",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFSM, item 375",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/375/resultados"
+      },
+      {
+        "label": "Documento UFV, item 32, p. 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFV, item 32",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/32/resultados"
+      },
+      {
+        "label": "Catálogo do modelo BK100-COR",
+        "url": "https://www.ionlab.com.br/plasticos/plastico-geral/copos-de-beckeres"
+      }
+    ]
+  },
+  "0d3908ec6195bb0fd03e19fcbace2c51125e70253a466e62080b06614a466a91": {
+    "sample_sha256": "dd7b86a3c902b527bbdd8768c89a5c8edd866ff85575fa16cb0e5e0031b4c763",
+    "note": "Barra magnética lisa, poligonal, revestida de PTFE, de cerca de 5 × 15 mm. A UFC homologou R$ 7,57 por peça (123 peças) e a UFV R$ 2,89 (330 peças). A mediana tem uma referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 59, p. 24",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 59",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/59/resultados"
+      },
+      {
+        "label": "Documento UFV, item 190, p. 24",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFV, item 190",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/190/resultados"
+      }
+    ]
+  },
+  "65e096b25dd652a4e3725a1d39f412fccd0ae3028b6cdfb0d81d2af878ca7986": {
+    "sample_sha256": "5e95079dc07498fc38006c0c53164c569a93ca1a8e9cbc91f5ee5ad7afc721e2",
+    "note": "Béquer graduado de forma baixa em polipropileno, de 250 mL, cotado por peça. A UFC homologou R$ 5,74 (186 peças). UFES e UFSM registram o modelo BK250-COR a R$ 2,31 (10 peças) e R$ 2,10 (40 peças).",
+    "sources": [
+      {
+        "label": "Documento UFC, item 71, p. 24",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 71",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/71/resultados"
+      },
+      {
+        "label": "Documento UFES, item 61, p. 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/32479123000143/compras/2025/152/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFES, item 61",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/32479123000143/compras/2025/152/itens/61/resultados"
+      },
+      {
+        "label": "Documento UFSM, item 684, p. 67",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFSM, item 684",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/684/resultados"
+      },
+      {
+        "label": "Catálogo do modelo BK250-COR",
+        "url": "https://www.ionlab.com.br/plasticos/plastico-geral/copos-de-beckeres"
+      }
+    ]
+  },
+  "64b0f4b6d497ac032c0a05718e5afda021100f748a6fcfba30cdb0f6d7b6a6f6": {
+    "sample_sha256": "7858003b981ef842a529fb1a09dd127df4a18c44bc26224b0eca755a3335c0fc",
+    "note": "Apresentador sem fio com USB, frequência de 2,4 GHz e alcance mínimo de 10 m, cotado por peça. UFC e UFRPE homologaram R$ 43,50 (8 peças) e R$ 19,90 (5 peças). A mediana tem uma referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 3, p. 21–22",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/26/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 3",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/26/itens/3/resultados"
+      },
+      {
+        "label": "Documento UFRPE, item 5, p. 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24416174000106/compras/2023/158/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFRPE, item 5",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24416174000106/compras/2023/158/itens/5/resultados"
+      }
+    ]
+  },
+  "9900c1b9391190a7e51a7c1e4cb7e940147071cc905e1c5dbd1049e622fd78fe": {
+    "sample_sha256": "80cd97532b9d27445fe676cb40fc5f9df7226d62d2e14e8879116ce1edb09cac",
+    "note": "Funil analítico liso de vidro, haste curta e 60 mL, cotado por peça. O catálogo Qualividros confirma 75 mm para essa configuração. A UFC homologou R$ 12,76 (26 peças) e as três referências custaram R$ 5,78, R$ 6,00 e R$ 9,00 por peça. A UFSM também registrou Qualividros.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 428, p. 44",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 428",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/428/resultados"
+      },
+      {
+        "label": "Documento UFPR, item 79, p. 79",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/75095679000149/compras/2025/356/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFPR, item 79",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/75095679000149/compras/2025/356/itens/79/resultados"
+      },
+      {
+        "label": "Documento UFSM, item 402, p. 39",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFSM, item 402",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/402/resultados"
+      },
+      {
+        "label": "Documento UFV, item 91, p. 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFV, item 91",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/91/resultados"
+      },
+      {
+        "label": "Ficha Qualividros, série VQA1504",
+        "url": "https://qualividros.com/uploads/produto_arquivos/2021071312114444_vqa1504.pdf"
+      }
+    ]
+  },
+  "ead88e6dc8175cc0ecb947ba106b7142e34b54ed2b0fb3170f02174a390f0f10": {
+    "sample_sha256": "9daf7ac291310b5282a4629415ceae889d8e75061ed4f0f782cff6a1b02698ce",
+    "note": "Punção de centro de aço cromo-vanádio, cabo de metal e dimensões de 5 × 120 mm, por peça. UFC R$ 41,00 para 20 peças, UTFPR R$ 17,15 para 50 peças e UFMS R$ 23,76 para 6 peças. A mediana exata é R$ 20,455.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 52, p. 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/238/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 52",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/238/itens/52/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE TECNOLOGICA FEDERAL DO PARANA, item 56, p. 17",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/75101873000190/compras/2025/695/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE TECNOLOGICA FEDERAL DO PARANA, item 56",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/75101873000190/compras/2025/695/itens/56/resultados"
+      },
+      {
+        "label": "Documento FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL, item 231, p. 68",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/15461510000133/compras/2026/5/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL, item 231",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/15461510000133/compras/2026/5/itens/231/resultados"
+      }
+    ]
+  },
+  "da42e0e371a2b6040b704a73291452ac098ca2831b63bb4b7b97ebee1c6d2352": {
+    "sample_sha256": "b817839873678d51cd56cd7098274270635662f9296f9f2236b5e1b567a395c9",
+    "note": "A UFC especificou vidro de relógio côncavo de cerca de 20 cm. O item 840 da UFSM tem 200 mm e marca Qualividros, também registrada pela UFC. Na comparação revista, o preço por peça é R$ 40,00 na UFC (239 peças) e R$ 24,00 na UFSM (20 peças). A referência de 180 mm ficou fora da mediana.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 362, p. 35",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 362",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/362/resultados"
+      },
+      {
+        "label": "Documento UFSM, item 840, p. 82",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFSM, item 840",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/840/resultados"
+      }
+    ]
   }
 }

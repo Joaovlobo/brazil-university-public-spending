@@ -27,13 +27,14 @@ Pipeline aberto em Python e painel interativo em **D3.js** desenvolvidos para a 
 |---|---:|
 | Recorte temporal das observações | **01/01/2022 a 30/11/2026** |
 | Observações da UFC na visão de cobertura | **10.434** (**6.371** incluídas na base limpa) |
-| Comparações **Entre universidades** (total / utilizáveis / em revisão) | **2.247** (**1.900** utilizáveis · **347** em revisão) |
+| Comparações **Entre universidades** (total / utilizáveis / em revisão) | **2.247** (**1.907** utilizáveis · **340** em revisão) |
 | Comparações **Histórico da UFC** (total / utilizáveis / em revisão) | **404** (**375** utilizáveis · **29** em revisão) |
 | Estados (UFs) com universidades de referência | **27** (0 referências sem UF) |
 | Itens sem preço consolidado na fila de triagem | **850** registros utilizáveis (**1.204** vínculos de evidência) |
 | Piloto **Contratos de serviços** (Portal da Transparência) | **52** contratos · **14** fornecedores · **10** grupos · **60** itens |
 | Revisão documental da fila original (402 comparações) | **20** confirmadas · **35** conflitos documentados · **347** pendentes |
 | Revalidação de aumentos acima de 100% (14 comparações) | **7** confirmadas · **7** em revisão |
+| Revalidação de itens não alimentícios (21 comparações) | **7** reincluídas · **14** em revisão |
 
 ---
 
@@ -168,7 +169,7 @@ A partir da fila de **402 comparações em revisão**, foram conferidos **251 ar
 | **Equivalência ainda pendente** (mantido fora dos indicadores) | 328 | 19 | **347** |
 | **Total revisado** | **372** | **30** | **402** |
 
-As 20 comparações validadas na rodada original retornaram aos indicadores. Uma nova revisão de 14 aumentos acima de 100% confirmou outras **7 comparações externas**. As **27 comparações confirmadas** podem ser isoladas no painel em **Mais filtros → Revisão de preços → Validação documental**. [Revisão documental da fila](documentacao/revisao-documental-painel.md) · [Revalidação de aumentos acima de 100%](documentacao/revalidacao-aumentos-acima-100.md) · [Evidências em CSV](documentacao/evidencias/README.md)
+As 20 comparações validadas na rodada original retornaram aos indicadores. Duas rodadas adicionais reincluíram **14 comparações externas**. Em um caso, a mediana foi recalculada com a referência de mesmo diâmetro. As **34 comparações validadas** podem ser isoladas no painel em **Mais filtros → Revisão de preços → Validação documental**. [Revisão documental da fila](documentacao/revisao-documental-painel.md) · [Revalidação de aumentos acima de 100%](documentacao/revalidacao-aumentos-acima-100.md) · [Revalidação de itens não alimentícios](documentacao/revalidacao-itens-nao-alimenticios.md) · [Evidências em CSV](documentacao/evidencias/README.md)
 
 ---
 

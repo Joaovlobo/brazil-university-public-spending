@@ -25,3 +25,7 @@ Na planilha pública de observações dos arquivos brutos, um CPF de fornecedor 
 ## Revalidação de aumentos acima de 100%
 
 [43 observações e seus documentos](revalidacao-aumentos-acima-100.csv) · [Relatório da revalidação](../revalidacao-aumentos-acima-100.md)
+
+## Revalidação de itens não alimentícios
+
+[56 observações e seus documentos](revalidacao-itens-nao-alimenticios.csv) · [Relatório da revalidação](../revalidacao-itens-nao-alimenticios.md)
