@@ -29,3 +29,7 @@ Na planilha pública de observações dos arquivos brutos, um CPF de fornecedor 
 ## Revalidação de itens não alimentícios
 
 [56 observações e seus documentos](revalidacao-itens-nao-alimenticios.csv) · [Relatório da revalidação](../revalidacao-itens-nao-alimenticios.md)
+
+## Revalidação de componentes, ferramentas e materiais de laboratório
+
+[56 observações e seus documentos](revalidacao-componentes-ferramentas.csv) · [Relatório do terceiro ciclo](../revalidacao-componentes-ferramentas.md)

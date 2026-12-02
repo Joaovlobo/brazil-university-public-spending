@@ -878,5 +878,115 @@
         "url": "https://pncp.gov.br/api/pncp/v1/orgaos/95591764000105/compras/2025/331/itens/840/resultados"
       }
     ]
+  },
+  "e322d25c8bba62eaebb979639dc318360732e85fce8685d29c7af9384323682d": {
+    "sample_sha256": "e55fc72f859a15a63a1856225d0346a6fbd22ff8d614ef096c882bbbd4beb9b6",
+    "note": "A UFC e a UFMS descrevem lâmina de aço flexível de 12 pol. por 1/2 pol., com 18 dentes por polegada. A UFC homologou R$ 9,16 (306 peças) e a UFMS R$ 1,92 (23 peças). A referência da UFRRJ ficou fora da mediana devido à divergência na largura especificada.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 26, p. 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/238/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 26",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/238/itens/26/resultados"
+      },
+      {
+        "label": "Documento FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL, item 183, p. 60",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/15461510000133/compras/2026/5/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL, item 183",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/15461510000133/compras/2026/5/itens/183/resultados"
+      }
+    ]
+  },
+  "631ab396c4cd543310981ece8ffeba0e2a975e723d549727ffe48fb1f3393c07": {
+    "sample_sha256": "4d38752fdbf2c2322c215979c31fbe00db72a248f4e62b6a630b08998e72c017",
+    "note": "Os documentos descrevem alicate de corte diagonal rebaixado de 5 pol., em aço cromo-vanádio, com cabo isolado. A UFC homologou R$ 77,95 por peça (94 peças) e a UFFS R$ 22,77 (2 peças). A mediana tem uma única referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 27, p. 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/238/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 27",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/238/itens/27/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DA FRONTEIRA SUL - UFFS, item 5, p. 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/11234780000150/compras/2025/79/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DA FRONTEIRA SUL - UFFS, item 5",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/11234780000150/compras/2025/79/itens/5/resultados"
+      }
+    ]
+  },
+  "a846d2726c89e65edc48bb595a89ec104162e20971f0879ed4810b228c57dc2a": {
+    "sample_sha256": "ab0659110efa3d7596f7318e9248f18abd29b148823846b0d077aad9d02bdb48",
+    "note": "A UFC e a Unifal especificam alicate universal de 8 pol. isolado a 1.000 V. A UFC homologou R$ 88,66 por peça (26 peças) e a Unifal R$ 30,59 (23 peças). A referência de 8½ pol. da UFRGS ficou fora da mediana.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 25, p. 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2024/31/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 25",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2024/31/itens/25/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE ALFENAS, item 15, p. 43",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/17879859000115/compras/2023/92/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE ALFENAS, item 15",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17879859000115/compras/2023/92/itens/15/resultados"
+      }
+    ]
+  },
+  "9ff82d88e353a1a21e8dc22f79f42ee7631d61b04ece1420146b0fca1f9a81db": {
+    "sample_sha256": "cde9c4ee5f00beeb278622925f5d55fe42068c3f1251fc48a6c72199bd815e2e",
+    "note": "O termo da UFC e a relação de itens da UFABC especificam diodo retificador 1N4007 por peça. A UFC homologou R$ 0,13 (1.250 peças) e a UFABC R$ 0,06 (50 peças). A mediana tem uma única referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 310, p. 30",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/238/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 310",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/238/itens/310/resultados"
+      },
+      {
+        "label": "Documento FUNDACAO UNIVERSIDADE FEDERAL DO ABC - UFABC, item 74, p. 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07722779000106/compras/2026/32/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP FUNDACAO UNIVERSIDADE FEDERAL DO ABC - UFABC, item 74",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07722779000106/compras/2026/32/itens/74/resultados"
+      }
+    ]
+  },
+  "e42f4565a333cb07dd8a3858dc1af2f0dd69d77885f19a90bd93cea0b8af449c": {
+    "sample_sha256": "b6598ccfc9d4e4e86809404840d92b5436bf9a3324d4f25b3f42c837886a716f",
+    "note": "A UFC e a UFV especificam tubo de vidro borossilicato de 25 × 250 mm, com orla, para bloco digestor. Os preços são R$ 8,00 (172 peças) na UFC e R$ 7,90 (390 peças) na UFV. O viscosímetro Cannon-Fenske da UFES ficou fora da mediana.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 340, p. 39",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 340",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/340/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE VICOSA, item 177, p. 23",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE VICOSA, item 177",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/177/resultados"
+      }
+    ]
   }
 }

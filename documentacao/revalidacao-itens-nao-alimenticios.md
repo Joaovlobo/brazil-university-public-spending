@@ -38,4 +38,4 @@ O **vidro de relógio** aparecia com **+105,13%**, com mediana de R$ 19,50 calcu
 | Headset | O termo da UFC descreve sistema de microfone sem fio. A referência é um headset USB com fio. |
 | Alicate de bico | Uma das duas referências pertence a compra gerenciada pela UFRRJ e tem destinação ao Batalhão Escola de Comunicações. A amostra precisa de referências com destinação universitária comprovada. |
 
-O painel tem **34 validações documentais** e **369 comparações em revisão**. Para consultar os pareceres, use **Mais filtros → Revisão de preços → Validação documental**. [Painel offline](../docs/painel/index.html) · [Pareceres vinculados às amostras](../dashboard/assets/price-validations.json)
+Este ciclo terminou com **34 validações documentais** e **369 comparações em revisão**. Os pareceres acumulados estão em **Mais filtros → Revisão de preços → Validação documental**. [Ciclo de componentes, ferramentas e materiais de laboratório](revalidacao-componentes-ferramentas.md) · [Painel offline](../docs/painel/index.html)

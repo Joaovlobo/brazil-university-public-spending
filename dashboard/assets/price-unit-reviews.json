@@ -122,5 +122,20 @@
     "note": "O item 652 da UFSM especifica 180 mm (anexo do termo de referência, página 64). A comparação de vidro de relógio da UFC usa o diâmetro nominal de 200 mm, confirmado na referência do item 840.",
     "source": "https://pncp.gov.br/pncp-api/v1/orgaos/95591764000105/compras/2025/331/arquivos/1",
     "incompatibleWith": ["1530450590016202500362"]
+  },
+  "b13acfa7172cb1f77919790d8b06295f22a6489dc9aa9431eb6a1d71f06ca640": {
+    "note": "O termo da UFRRJ escreve largura de 1,2 polegada no item 97 (página 32). UFC e UFMS especificam 1/2 polegada. A referência foi retirada desta comparação até a apresentação ser confirmada.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/29427465000105/compras/2025/55/arquivos/1",
+    "incompatibleWith": ["1530450590052202500026"]
+  },
+  "7b40e6aa3aa454517a108025b40f3d6620af96a8b5047b814a01b92d83e61f18": {
+    "note": "O termo da UFRGS descreve alicate de 8½ polegadas no item 20 (página 3). O item da UFC e a referência mantida especificam 8 polegadas.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/92969856000198/compras/2024/486/arquivos/1",
+    "incompatibleWith": ["1530450590010202400025"]
+  },
+  "0d75943d529d11891d5cb4263283f92dcc333db2b2458c890d626aac95e28a69": {
+    "note": "A UFES descreve um viscosímetro Cannon-Fenske nº 150 no item 94 (página 7). A UFC e a referência mantida descrevem tubo de vidro para bloco digestor.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/32479123000143/compras/2025/152/arquivos/1",
+    "incompatibleWith": ["1530450590016202500340"]
   }
 }
