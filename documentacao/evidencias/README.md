@@ -21,3 +21,7 @@
 Na planilha pública de observações dos arquivos brutos, um CPF de fornecedor foi omitido da chave de origem. A observação, seus valores e os localizadores do arquivo oficial continuam na planilha.
 
 [Relatório da revisão](../revisao-documental-painel.md)
+
+## Revalidação de aumentos acima de 100%
+
+[43 observações e seus documentos](revalidacao-aumentos-acima-100.csv) · [Relatório da revalidação](../revalidacao-aumentos-acima-100.md)

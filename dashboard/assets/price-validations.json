@@ -23,7 +23,7 @@
   },
   "0e55a9b5dbca28dcd4f137a0c887fb89627335319c5b98706f5f56651bfe6022": {
     "sample_sha256": "65b9244a3db5c55358c4c4d4ea5d5ff101936e190f9634172ee162be32425793",
-    "note": "Manga Tommy in natura por quilograma. A UFC homologou 3 kg e a UFPB homologou uma quantidade maior.",
+    "note": "Manga Tommy in natura por quilograma. A UFC homologou 3 kg e a UFAL homologou uma quantidade maior.",
     "sources": [
       {
         "label": "Ato e TR da UFC, item 64, página 2",
@@ -436,6 +436,240 @@
       {
         "label": "Resultado PNCP, item 38",
         "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2024/22/itens/38/resultados"
+      }
+    ]
+  },
+  "58d9d19c2d02026583b8050b305b1d9b7b6be7f0dc3a64b5b2e75e7b7732269c": {
+    "sample_sha256": "1bf608863d6cbd7f56d57aeb1a9c70baa69d07064f536123166b5fb58618a3fe",
+    "note": "Farinha de rosca em embalagem de 500 g nas duas compras. O PNCP confirma R$ 16,99 na UFC (3 embalagens) e R$ 3,99 na UFVJM (17 embalagens). A mediana representa uma única referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 129, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 129",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/129/resultados"
+      },
+      {
+        "label": "Documento UFVJM, item 78, página 12",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2023/27/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFVJM, item 78",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/16888315000157/compras/2023/27/itens/78/resultados"
+      }
+    ]
+  },
+  "f6bee81be25dc2026cfbcf4ea3efe142aee46edab1373526f30b60c98857b592": {
+    "sample_sha256": "fd7acc89349b6c44479d41962a602bef5d75e5e677a91ebf1b9be65fa41db304",
+    "note": "Açúcar demerara de coloração amarelada, a R$ 21,99 por 1 kg na UFC (5 kg). Os resultados da UFAL e da Unipampa variam de R$ 5,60 a R$ 7,50 por 1 kg, com quantidades de 2 a 30 kg. São três referências de duas universidades.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 91, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 91",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/91/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 143, página 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 143",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/143/resultados"
+      },
+      {
+        "label": "Documento Unipampa, item 39, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/09341233000122/compras/2023/25/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP Unipampa, item 39",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/09341233000122/compras/2023/25/itens/39/resultados"
+      },
+      {
+        "label": "Documento Unipampa, item 26, página 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/09341233000122/compras/2023/125/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP Unipampa, item 26",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/09341233000122/compras/2023/125/itens/26/resultados"
+      }
+    ]
+  },
+  "bdcf009545dede9d967129fa88d1a36622f9ce84aba40e9301b0af30128acf34": {
+    "sample_sha256": "81ee1fcc2fa0811eea1749bfdf277f471fb80f4e743d421c45a038fba9f21909",
+    "note": "Tomate salada in natura por quilograma. A UFC homologou R$ 9,60/kg para 31 kg. Duas cotas da UFAL, de 6.250 e 18.750 kg, pesam na mediana. A UFES homologou R$ 9,98/kg para 8 kg.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 85, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 85",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/85/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 30, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 30",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/30/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 222, página 20",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 222",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/222/resultados"
+      },
+      {
+        "label": "Documento UFES, item 82, página 7",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/32479123000143/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFES, item 82",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/32479123000143/compras/2023/21/itens/82/resultados"
+      }
+    ]
+  },
+  "580ff98b93144731ea8f5f0afef33ea0cfb4739f3b32851dcbba09318ed52cb2": {
+    "sample_sha256": "d216d79047fc7e5f807fe87c1d3a8257f809a9bd715a790ec842f542aae3075e",
+    "note": "Abacaxi pérola in natura por unidade. A UFC homologou R$ 8,75 para 9 unidades e a Unipampa R$ 8,50 para 6. Duas cotas da UFAL, de 4.500 e 13.500 unidades, pesam na mediana.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 27, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 27",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/27/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 28, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 28",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/28/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 205, página 19",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 205",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/205/resultados"
+      },
+      {
+        "label": "Documento Unipampa, item 1, página 1",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/09341233000122/compras/2023/25/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP Unipampa, item 1",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/09341233000122/compras/2023/25/itens/1/resultados"
+      }
+    ]
+  },
+  "3e6f29b5494bb0e7b9520ff03b480fa35dd5076bbe3589ab7762b73042c44ebe": {
+    "sample_sha256": "d8390294e27ee619e99a8c72627fbd5141de049869684f9f5be97c4663cca098",
+    "note": "Cebola branca in natura por quilograma. A UFC homologou R$ 9,30/kg para 50 kg. As cinco referências de três universidades variam de R$ 3,09 a R$ 6,50/kg. A UFAL responde por duas referências, com volumes de 7.500 e 22.500 kg.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 45, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2023/14/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 45",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2023/14/itens/45/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 14, página 2",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 14",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/14/resultados"
+      },
+      {
+        "label": "Documento UFAL, item 39, página 5",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24464109000148/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFAL, item 39",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/24464109000148/compras/2023/21/itens/39/resultados"
+      },
+      {
+        "label": "Documento UFES, item 20, página 3",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/32479123000143/compras/2023/21/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFES, item 20",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/32479123000143/compras/2023/21/itens/20/resultados"
+      },
+      {
+        "label": "Documento Unipampa, item 6, página 1",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/09341233000122/compras/2023/25/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP Unipampa, item 6",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/09341233000122/compras/2023/25/itens/6/resultados"
+      },
+      {
+        "label": "Documento Unipampa, item 3, página 1",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/09341233000122/compras/2023/125/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP Unipampa, item 3",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/09341233000122/compras/2023/125/itens/3/resultados"
+      }
+    ]
+  },
+  "c27dfec9eebbbd145f21d2caee62ea2649d54c0e244ca8136f2e2867e00044ef": {
+    "sample_sha256": "bef57974473e8cc0669df573b15b6dd406b0ae111956010f25caec7c69a691c4",
+    "note": "Frasco de vidro âmbar de 50 mL, graduado e com tampa de rosca e vedação. A UFC homologou R$ 28,68 por unidade (50 unidades) e a UFPR R$ 13,14 (92 unidades). A mediana representa uma única referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 423, página 44",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 423",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/423/resultados"
+      },
+      {
+        "label": "Documento UFPR, item 60, página 77",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/75095679000149/compras/2025/356/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFPR, item 60",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/75095679000149/compras/2025/356/itens/60/resultados"
+      }
+    ]
+  },
+  "123bff456b282e0218f38d1be3bbde704e2fbeff572342911fb6a67bbb0621da": {
+    "sample_sha256": "0869d81fee24b8e9471077c3c1305226ad9102add1d5f088baca22cec2106fb2",
+    "note": "Balão volumétrico de vidro de 50 mL, fundo chato e rolha de vidro. A UFC homologou R$ 20,00 por unidade (25 unidades) e a UFV R$ 9,99 (980 unidades). A mediana representa uma única referência.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 370, página 41",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/47/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 370",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/47/itens/370/resultados"
+      },
+      {
+        "label": "Documento UFV, item 16, página 7",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/9/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFV, item 16",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/16/resultados"
       }
     ]
   }

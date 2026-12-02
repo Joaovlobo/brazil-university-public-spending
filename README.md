@@ -27,12 +27,13 @@ Pipeline aberto em Python e painel interativo em **D3.js** desenvolvidos para a 
 |---|---:|
 | Recorte temporal das observações | **01/01/2022 a 30/11/2026** |
 | Observações da UFC na visão de cobertura | **10.434** (**6.371** incluídas na base limpa) |
-| Comparações **Entre universidades** (total / utilizáveis / em revisão) | **2.247** (**1.893** utilizáveis · **354** em revisão) |
+| Comparações **Entre universidades** (total / utilizáveis / em revisão) | **2.247** (**1.900** utilizáveis · **347** em revisão) |
 | Comparações **Histórico da UFC** (total / utilizáveis / em revisão) | **404** (**375** utilizáveis · **29** em revisão) |
 | Estados (UFs) com universidades de referência | **27** (0 referências sem UF) |
 | Itens sem preço consolidado na fila de triagem | **850** registros utilizáveis (**1.204** vínculos de evidência) |
 | Piloto **Contratos de serviços** (Portal da Transparência) | **52** contratos · **14** fornecedores · **10** grupos · **60** itens |
 | Revisão documental da fila original (402 comparações) | **20** confirmadas · **35** conflitos documentados · **347** pendentes |
+| Revalidação de aumentos acima de 100% (14 comparações) | **7** confirmadas · **7** em revisão |
 
 ---
 
@@ -150,9 +151,10 @@ Cada etapa (`collect`, `analyze`, `consolidate`, `explore`, `triage`, `build_per
 ### 2. Auditoria de unidade e escala de preços
 Ao inspecionar valores extremos, a auditoria identificou casos em que a unidade cadastrada no sistema oficial divergia da embalagem descrita no termo de referência — por exemplo, um frasco de 500 g de ácido cítrico cadastrado como `1 g`, ou um frasco de 100 mL de mercaptoetanol cadastrado como `1 mL`, distorcendo a conversão por quilo ou litro em até **1.000×**.
 
-A solução implementada em [`src/public_spending/analysis/price_review.py`](src/public_spending/analysis/price_review.py) aplica duas proteções automáticas:
+A solução implementada em [`src/public_spending/analysis/price_review.py`](src/public_spending/analysis/price_review.py) aplica três verificações:
 - **Registro explícito de conflitos (`dashboard/assets/price-unit-reviews.json`):** referências com divergência documental comprovada são retiradas da amostra por ID oficial do item, preservando a justificativa e o link do documento no painel.
 - **Guarda de dispersão (razão ≥ 100×):** após as retiradas, qualquer comparação cuja amostra inteira apresente razão de 100× ou mais entre o maior e o menor preço convertido é colocada automaticamente em **Em revisão** (fora dos gráficos e indicadores principais, mas consultável na tabela e no CSV).
+- **Aumento acima de 100%:** a comparação segue para revisão documental. Um parecer positivo para a mesma composição pode reincluir a diferença nos indicadores.
 
 Detalhes completos: [Auditoria de unidade e escala](documentacao/auditoria-escala-precos.md) · [Auditoria de diferenças acima de +100%](documentacao/auditoria-diferencas-acima-100.md)
 
@@ -166,7 +168,7 @@ A partir da fila de **402 comparações em revisão**, foram conferidos **251 ar
 | **Equivalência ainda pendente** (mantido fora dos indicadores) | 328 | 19 | **347** |
 | **Total revisado** | **372** | **30** | **402** |
 
-As **20 comparações validadas** retornaram aos indicadores e podem ser isoladas no painel em **Mais filtros → Revisão de preços → Validação documental**. Relatório e planilhas: [Revisão documental da fila](documentacao/revisao-documental-painel.md) · [Evidências em CSV](documentacao/evidencias/README.md)
+As 20 comparações validadas na rodada original retornaram aos indicadores. Uma nova revisão de 14 aumentos acima de 100% confirmou outras **7 comparações externas**. As **27 comparações confirmadas** podem ser isoladas no painel em **Mais filtros → Revisão de preços → Validação documental**. [Revisão documental da fila](documentacao/revisao-documental-painel.md) · [Revalidação de aumentos acima de 100%](documentacao/revalidacao-aumentos-acima-100.md) · [Evidências em CSV](documentacao/evidencias/README.md)
 
 ---
 
