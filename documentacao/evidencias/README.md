@@ -33,3 +33,7 @@ Na planilha pública de observações dos arquivos brutos, um CPF de fornecedor 
 ## Revalidação de componentes, ferramentas e materiais de laboratório
 
 [56 observações e seus documentos](revalidacao-componentes-ferramentas.csv) · [Relatório do terceiro ciclo](../revalidacao-componentes-ferramentas.md)
+
+## Revalidação de unidades e equipamentos de laboratório
+
+[33 observações e seus documentos](revalidacao-unidades-laboratorio.csv) · [Relatório do quarto ciclo](../revalidacao-unidades-laboratorio.md)

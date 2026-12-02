@@ -137,5 +137,30 @@
     "note": "A UFES descreve um viscosímetro Cannon-Fenske nº 150 no item 94 (página 7). A UFC e a referência mantida descrevem tubo de vidro para bloco digestor.",
     "source": "https://pncp.gov.br/pncp-api/v1/orgaos/32479123000143/compras/2025/152/arquivos/1",
     "incompatibleWith": ["1530450590016202500340"]
+  },
+  "d79df9cc45764d2dd03c86622f65c6bab124bd52043605f1e3132bce3cb48ad4": {
+    "note": "O termo retificado da UFVJM indica que o preço de referência do item 114 é por frasco de 500 g (página 11). O resultado registra grama. A referência saiu desta mediana por grama.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2025/34/arquivos/3",
+    "incompatibleWith": ["1530450590029202500128"]
+  },
+  "8bcf3686246db5af70ebbc96184b169c220459f6f91beecdbb91f84371053bb9": {
+    "note": "O termo retificado da UFVJM indica preço de referência por frasco de 500 g para o item 117 (páginas 11–12). O resultado registra grama. A referência saiu desta mediana por quilograma.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2025/34/arquivos/3",
+    "incompatibleWith": ["1530450590029202500130"]
+  },
+  "170e83b342779d4169c07ea0f808a0a553c681d60ba71dd65743c337b9594bab": {
+    "note": "O termo retificado da UFVJM indica preço de referência por frasco de 500 g para o item 61 (página 6). O resultado registra grama. A referência saiu desta mediana por grama.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2025/34/arquivos/3",
+    "incompatibleWith": ["1530450590029202500057"]
+  },
+  "1e859b5f8ec5b5bfc084ef3add524adc5c2776407f574f9cf9354c05e8afd318": {
+    "note": "O termo retificado da UFVJM indica preço de referência por frasco de 500 g para o item 26 (página 3). O resultado registra grama. A referência saiu desta mediana por grama.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2025/34/arquivos/3",
+    "incompatibleWith": ["1530450590029202500024"]
+  },
+  "fe6bb62a402760fed896ae4fe160b54fa372ddf1cdb65a3156e8e80028c7f876": {
+    "note": "O edital da UFSC descreve pHmetro portátil no item 22 (página 38). O item da UFC é um potenciostato. A referência saiu desta comparação.",
+    "source": "https://pncp.gov.br/pncp-api/v1/orgaos/83899526000182/compras/2025/134/arquivos/1",
+    "incompatibleWith": ["1530450590013202400021"]
   }
 }

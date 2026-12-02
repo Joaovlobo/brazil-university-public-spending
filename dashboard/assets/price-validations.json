@@ -988,5 +988,109 @@
         "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/9/itens/177/resultados"
       }
     ]
+  },
+  "0a77473fb2ff207693fc2df7d2138cc6dcae68a1fa58727b59cbe76e84c1a076": {
+    "sample_sha256": "bd5498a87de42ab04dad55338cb793e4241aa362051dff6c60f4368544d17db2",
+    "note": "Os documentos sustentam a cotação por grama para a UFC e três referências da UFVJM, UFPel e UFV, com pureza mínima de 99%. O item 114 da UFVJM ficou fora da mediana porque o termo indica preço por frasco de 500 g. A mediana das referências mantidas é R$ 0,05/g, igual ao preço da UFC.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 128, p. 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 128",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/128/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FED.VALES JEQUITINHONHA E MUCURI, item 115, p. 11",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/16888315000157/compras/2025/34/arquivos/3"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FED.VALES JEQUITINHONHA E MUCURI, item 115",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/16888315000157/compras/2025/34/itens/115/resultados"
+      },
+      {
+        "label": "Documento FUNDACAO UNIVERSIDADE FEDERAL DE PELOTAS, item 125, p. 28",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/92242080000100/compras/2024/330/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP FUNDACAO UNIVERSIDADE FEDERAL DE PELOTAS, item 125",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/92242080000100/compras/2024/330/itens/125/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE VICOSA, item 69, p. 63",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/128/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE VICOSA, item 69",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/128/itens/69/resultados"
+      }
+    ]
+  },
+  "4fc6ead3abdecbd25b31e2124dad12febfb95a57ee9873359a94be3011adbb6d": {
+    "sample_sha256": "b4f5c1b1e10c9ae0ef9f83b93754ed59ce91b3c8fab68b9db96d383d5c1ee02c",
+    "note": "Os termos da UFC e da UFV especificam fosfato monobásico anidro de grau P.A., com pureza mínima de 98%, cotado por quilograma. A UFC homologou R$ 58,00/kg e a UFV R$ 53,85/kg. O item 117 da UFVJM ficou fora da mediana porque o termo indica preço por frasco de 500 g.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 130, p. 15",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 130",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/130/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE VICOSA, item 70, p. 63",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/128/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE VICOSA, item 70",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/128/itens/70/resultados"
+      }
+    ]
+  },
+  "6dc5c61eabca4222ef0c689079c6c077f7056950685a354a132e8680ffb29fda": {
+    "sample_sha256": "010ada43dcbcbbd2dca495fe1abe224f62fa8b011397df9699f87d7cfaf2dfed",
+    "note": "A UFC e a UFV especificam cloreto de alumínio hexahidratado com pureza mínima de 95,5%, cotado por grama. Ambas homologaram R$ 0,10/g. O item 61 da UFVJM ficou fora da mediana porque o termo indica preço por frasco de 500 g.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 57, p. 8",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 57",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/57/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE VICOSA, item 23, p. 54",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/128/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE VICOSA, item 23",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/128/itens/23/resultados"
+      }
+    ]
+  },
+  "d850ec18ba9ed680fddc0581fbdcf9432d23d9632388b2a4c2fe24e4f3829786": {
+    "sample_sha256": "94d272eb1d7051cd2817e0dd49f7805aeb97b289720f0cde99f5a1ab1cd856dd",
+    "note": "A UFC e a UFV descrevem reagente P.A. de pureza mínima de 99%, cotado por grama. Os valores homologados foram R$ 0,13/g na UFC e R$ 0,24/g na UFV. O item 26 da UFVJM ficou fora da mediana porque o termo indica preço por frasco de 500 g.",
+    "sources": [
+      {
+        "label": "Documento UFC, item 24, p. 4",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/07272636000131/compras/2025/109/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UFC, item 24",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/07272636000131/compras/2025/109/itens/24/resultados"
+      },
+      {
+        "label": "Documento UNIVERSIDADE FEDERAL DE VICOSA, item 193, p. 88",
+        "url": "https://pncp.gov.br/pncp-api/v1/orgaos/25944455000196/compras/2025/128/arquivos/1"
+      },
+      {
+        "label": "Resultado PNCP UNIVERSIDADE FEDERAL DE VICOSA, item 193",
+        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25944455000196/compras/2025/128/itens/193/resultados"
+      }
+    ]
   }
 }

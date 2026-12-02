@@ -11,6 +11,7 @@ As análises usam dados da UASG 153045 da UFC e referências de outras universid
 | [Auditoria de unidade e escala](auditoria-escala-precos.md) | Origem dos valores extremos, as quatro referências retiradas, as medianas recalculadas e a regra para novas pendências. |
 | [Auditoria de diferenças acima de +100%](auditoria-diferencas-acima-100.md) | Conferência com os registros brutos, conflitos documentais confirmados e comparações em revisão. |
 | [Revisão documental da fila de preços](revisao-documental-painel.md) | Comparações validadas, conflitos documentados e pendências após o cruzamento com o PNCP e os termos de referência. |
+| [Como revalidamos os preços](metodo-revalidacao-precos.md) | Passo a passo e exemplos de confirmação, recálculo e manutenção em revisão. |
 
 ## Ciclos de revalidação
 
@@ -21,9 +22,10 @@ As 20 validações da fila original foram incorporadas antes dos ciclos abaixo. 
 | [1. Aumentos acima de 100%](revalidacao-aumentos-acima-100.md) | 14 | 7 | 7 | [43 observações](evidencias/revalidacao-aumentos-acima-100.csv) |
 | [2. Itens não alimentícios](revalidacao-itens-nao-alimenticios.md) | 21 | 7 | 14 | [56 observações](evidencias/revalidacao-itens-nao-alimenticios.csv) |
 | [3. Componentes, ferramentas e materiais de laboratório](revalidacao-componentes-ferramentas.md) | 17 | 5 | 12 | [56 observações](evidencias/revalidacao-componentes-ferramentas.csv) |
-| **Total dos ciclos** | **52** | **19** | **33** | |
+| [4. Unidades e equipamentos de laboratório](revalidacao-unidades-laboratorio.md) | 13 | 4 | 9 | [33 observações](evidencias/revalidacao-unidades-laboratorio.csv) |
+| **Total dos ciclos** | **65** | **23** | **42** | |
 
-O painel tem **39 validações documentais** e **364 comparações em revisão**, das quais 335 externas e 29 históricas. [Painel offline](../docs/painel/index.html)
+O painel tem **43 validações documentais** e **360 comparações em revisão**, das quais 331 externas e 29 históricas. [Painel offline](../docs/painel/index.html)
 
 **Prioridade da análise.** Recuperar comparações úteis em toda a base. A cobertura por estado é uma aplicação posterior que depende do número de compras comparáveis encontrado.
 

@@ -37,4 +37,4 @@ Cada comparação reincluída tem **uma referência homologada**. A diferença d
 | Pipeta Pasteur de 3 mL | O pacote de 500 da UFV foi cadastrado como unidade. O cenário documentado compara R$ 0,09 da UFC com R$ 0,07182 por peça da UFV e dá +25,31%. A reinclusão depende de registrar essa conversão no tratamento dos dados. |
 | Pérola de vidro de 3 mm | A UFSM especifica pacote de 1.000 g. O termo da UFC registra unidade e o resultado quilograma. Confirmar a apresentação ofertada pela UFC. |
 
-Os três recálculos publicados usam exclusões vinculadas ao par de itens. Os percentuais originais seguem disponíveis nos detalhes. O painel tem **39 validações documentais** e **364 comparações em revisão**. [Histórico dos ciclos](README.md#ciclos-de-revalidação) · [Painel offline](../docs/painel/index.html)
+Os três recálculos publicados usam exclusões vinculadas ao par de itens. Os percentuais originais seguem disponíveis nos detalhes. Este ciclo terminou com **39 validações documentais** e **364 comparações em revisão**. [Ciclo de unidades e equipamentos de laboratório](revalidacao-unidades-laboratorio.md) · [Histórico dos ciclos](README.md#ciclos-de-revalidação)
